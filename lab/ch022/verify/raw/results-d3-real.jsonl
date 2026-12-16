@@ -1,0 +1,6 @@
+{"case":"t1_normal_pagination","detail":"ok","dur_us":1309,"pass":true,"run":"d3-real","suite":"real","sut":"d3","utc":"2026-12-16T18:42:23.935421Z"}
+{"case":"t2_tenant_filter","detail":"ok","dur_us":605,"pass":true,"run":"d3-real","suite":"real","sut":"d3","utc":"2026-12-16T18:42:23.9517783Z"}
+{"case":"t3_empty_result","detail":"ok","dur_us":3607,"pass":true,"run":"d3-real","suite":"real","sut":"d3","utc":"2026-12-16T18:42:23.9590954Z"}
+{"case":"t4_combined_status_page","detail":"total mismatch: got=4 want=3","dur_us":1246,"pass":false,"run":"d3-real","suite":"real","sut":"d3","utc":"2026-12-16T18:42:23.9768225Z"}
+{"case":"t5_order_tiebreak","detail":"ok","dur_us":802,"pass":true,"run":"d3-real","suite":"real","sut":"d3","utc":"2026-12-16T18:42:23.9892302Z"}
+{"case":"t6_second_page","detail":"ok","dur_us":765,"pass":true,"run":"d3-real","suite":"real","sut":"d3","utc":"2026-12-16T18:42:24.0061229Z"}

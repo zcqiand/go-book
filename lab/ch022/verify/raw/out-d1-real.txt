@@ -1,0 +1,16 @@
+--- FAIL: TestRealSuite (0.16s)
+    --- FAIL: TestRealSuite/t1_normal_pagination (0.02s)
+        suite_test.go:138: RESULT run=d1-real suite=real sut=d1 case=t1_normal_pagination pass=false dur_us=1356
+        suite_test.go:140: case=t1_normal_pagination fail: total mismatch: got=5 want=4
+    --- FAIL: TestRealSuite/t2_tenant_filter (0.02s)
+        suite_test.go:138: RESULT run=d1-real suite=real sut=d1 case=t2_tenant_filter pass=false dur_us=646
+        suite_test.go:140: case=t2_tenant_filter fail: total mismatch: got=5 want=1
+    --- FAIL: TestRealSuite/t4_combined_status_page (0.02s)
+        suite_test.go:138: RESULT run=d1-real suite=real sut=d1 case=t4_combined_status_page pass=false dur_us=1072
+        suite_test.go:140: case=t4_combined_status_page fail: total mismatch: got=4 want=3
+    --- FAIL: TestRealSuite/t6_second_page (0.02s)
+        suite_test.go:138: RESULT run=d1-real suite=real sut=d1 case=t6_second_page pass=false dur_us=1443
+        suite_test.go:140: case=t6_second_page fail: total mismatch: got=5 want=4
+FAIL
+FAIL	x029-ch022-verify	0.174s
+FAIL

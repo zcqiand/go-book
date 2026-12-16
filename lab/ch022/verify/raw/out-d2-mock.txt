@@ -1,0 +1,10 @@
+--- FAIL: TestMockSuite (0.11s)
+    --- FAIL: TestMockSuite/t4_combined_status_page (0.00s)
+        mock_test.go:127: RESULT run=d2-mock suite=mock sut=d2 case=t4_combined_status_page pass=false dur_us=547
+        mock_test.go:132: case=t4_combined_status_page fail: items len: got=3 want=2
+    --- FAIL: TestMockSuite/t6_second_page (0.00s)
+        mock_test.go:127: RESULT run=d2-mock suite=mock sut=d2 case=t6_second_page pass=false dur_us=1065
+        mock_test.go:132: case=t6_second_page fail: items len: got=2 want=1
+FAIL
+FAIL	x029-ch022-verify	0.130s
+FAIL

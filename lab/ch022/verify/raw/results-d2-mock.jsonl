@@ -1,0 +1,6 @@
+{"case":"t1_normal_pagination","detail":"ok","dur_us":506,"pass":true,"run":"d2-mock","suite":"mock","sut":"d2","utc":"2026-12-16T18:42:22.9534382Z"}
+{"case":"t2_tenant_filter","detail":"ok","dur_us":550,"pass":true,"run":"d2-mock","suite":"mock","sut":"d2","utc":"2026-12-16T18:42:22.9539883Z"}
+{"case":"t3_empty_result","detail":"ok","dur_us":0,"pass":true,"run":"d2-mock","suite":"mock","sut":"d2","utc":"2026-12-16T18:42:22.9539883Z"}
+{"case":"t4_combined_status_page","detail":"items len: got=3 want=2","dur_us":547,"pass":false,"run":"d2-mock","suite":"mock","sut":"d2","utc":"2026-12-16T18:42:22.9545362Z"}
+{"case":"t5_order_tiebreak","detail":"ok","dur_us":0,"pass":true,"run":"d2-mock","suite":"mock","sut":"d2","utc":"2026-12-16T18:42:22.9545362Z"}
+{"case":"t6_second_page","detail":"items len: got=2 want=1","dur_us":1065,"pass":false,"run":"d2-mock","suite":"mock","sut":"d2","utc":"2026-12-16T18:42:23.0675096Z"}

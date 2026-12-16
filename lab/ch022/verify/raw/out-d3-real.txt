@@ -1,0 +1,7 @@
+--- FAIL: TestRealSuite (0.18s)
+    --- FAIL: TestRealSuite/t4_combined_status_page (0.02s)
+        suite_test.go:138: RESULT run=d3-real suite=real sut=d3 case=t4_combined_status_page pass=false dur_us=1246
+        suite_test.go:140: case=t4_combined_status_page fail: total mismatch: got=4 want=3
+FAIL
+FAIL	x029-ch022-verify	0.200s
+FAIL
