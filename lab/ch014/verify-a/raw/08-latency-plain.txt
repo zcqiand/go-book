@@ -1,0 +1,6 @@
+# plain: branch (alice), 5 reps, curl time_total s
+rep1 time_total=0.008246
+rep2 time_total=0.007669
+rep3 time_total=0.007733
+rep4 time_total=0.007274
+rep5 time_total=0.006605

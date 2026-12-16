@@ -1,0 +1,60 @@
+=== attempt 1: wrong password ===
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 13:19:14 GMT
+Content-Length: 63
+
+{"code":"INVALID_CREDENTIALS","message":"invalid credentials"}
+
+=== attempt 2: wrong password ===
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 13:19:14 GMT
+Content-Length: 63
+
+{"code":"INVALID_CREDENTIALS","message":"invalid credentials"}
+
+=== attempt 3: wrong password ===
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 13:19:14 GMT
+Content-Length: 63
+
+{"code":"INVALID_CREDENTIALS","message":"invalid credentials"}
+
+=== attempt 4: wrong password ===
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 13:19:14 GMT
+Content-Length: 63
+
+{"code":"INVALID_CREDENTIALS","message":"invalid credentials"}
+
+=== attempt 5: wrong password ===
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 13:19:14 GMT
+Content-Length: 63
+
+{"code":"INVALID_CREDENTIALS","message":"invalid credentials"}
+
+=== attempt 6: wrong password ===
+HTTP/1.1 423 Locked
+Date: Wed, 16 Dec 2026 13:19:14 GMT
+Content-Length: 0
+
+
+=== attempt 7: CORRECT password (locked window) ===
+HTTP/1.1 423 Locked
+Date: Wed, 16 Dec 2026 13:19:14 GMT
+Content-Length: 0
+
+
+=== attempt 8: unknown user after lock (存在性对照) ===
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 13:19:14 GMT
+Content-Length: 63
+
+{"code":"INVALID_CREDENTIALS","message":"invalid credentials"}
+

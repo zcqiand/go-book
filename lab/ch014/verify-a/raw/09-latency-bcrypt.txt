@@ -1,0 +1,6 @@
+# bcrypt branch (bob, cost=10), 5 reps, curl time_total s
+rep1 time_total=0.056527
+rep2 time_total=0.056138
+rep3 time_total=0.055633
+rep4 time_total=0.055465
+rep5 time_total=0.056877

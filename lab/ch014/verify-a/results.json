@@ -1,0 +1,106 @@
+{
+  "chapter": 14,
+  "arm": "A",
+  "task": "ch014 实测 A 臂：密码登录——双仓快照+bcrypt 源码底查+plain:/bcrypt 对照+隔离库起服实录",
+  "date": "2026-12-16",
+  "snapshot": {
+    "saas": {
+      "repo": "saas-identity-platform-go",
+      "tag": "v0.2.6-20261215",
+      "source_commit": "acd71a740df7769f710baa144d102078efb3d4be",
+      "export": "git archive | tar -x fresh 导出（卡面允许复制 ch013 快照，选 fresh 导出同 ch013 判例：免完整性判定负担；文件数 152/152 与 git tree 对上）",
+      "path": "output/xr-know-029/code/go-book/lab/ch014/saas-baseline/",
+      "worktree_drift": "仓工作树=tag+3 commit 越态，全程零触碰"
+    },
+    "lab": {
+      "repo": "lab-management-system-go",
+      "tag": "v0.2.6-20261210",
+      "source_commit": "b6b2d7f2c87e3010b62b1f68f6d92703382e4b76",
+      "export": "git archive | tar -x fresh 导出（按卡面落 ch014/lab-baseline/；文件数 162/162 与 git tree 对上）",
+      "path": "output/xr-know-029/code/go-book/lab/ch014/lab-baseline/",
+      "worktree_drift": "仓工作树 v0.2.7 越态禁读，全程走快照（与 ch013 不同：本次按卡面入库而非 _work scratch）"
+    }
+  },
+  "fn_bindings_check": {
+    "status": "all_in_place",
+    "files": [
+      "saas internal/impl/api/auth_impl.go",
+      "saas internal/impl/service/login_service.go",
+      "lab internal/impl/api/auth_impl.go",
+      "lab internal/impl/service/auth_service.go"
+    ],
+    "fn_id_comments": {
+      "M01.F04.I01": "saas auth_impl.go:17 SessionsLogin POST /api/v1/auth/login（密码登录）；login_service.go:24 LoginService（M01.F04.I01 注释在位）",
+      "M01.F05.I06": "lab auth_impl.go:53 原生登录注释在位；auth_service.go:73 Login（native-login 同口径，M01.F05.I06）注释在位"
+    },
+    "exec_deviation_registered": "exec fn 备注写 lab 侧「plain:/bcrypt 兜底双样本」，实码实况=lab 原生登录是**代理侧**（auth_service.go:81 s.saas.UserLogin→idp_client.go:96 HTTPClient.UserLogin POST saas /api/v1/auth/login），plain:/bcrypt 校验实码只在 saas password.go 单点。绑定面文件本身在位不触发停笔条款；口径偏差登记候 planner 勘误（写作期按实况：双仓对照=「saas 实现 plain:/bcrypt 校验，lab 代理消费+错误映射」），禁自行换绑"
+  },
+  "bcrypt_source_facts": {
+    "saas_impl_file": "internal/impl/auth/password.go（全仓唯一 bcrypt 引用点，非测试代码）",
+    "saas_verify_verbatim": "password.go:7-12 PasswordMatches(hash, raw)：if hash == \"plain:\"+raw → true（前缀直等）；兜底 bcrypt.CompareHashAndPassword([]byte(hash), []byte(raw)) == nil；非法 hash→false 不 panic（包注释：rails SysUser#password_matches? 同语义/家族 dev 种子约定）",
+    "saas_call_site": "login_service.go:74 auth.PasswordMatches(user.Password, s.Password)（verifyCredentials 内）",
+    "saas_generate_points": "全仓非测试代码**零 GenerateFromPassword**——仓内无注册/建户 bcrypt 生成面；密码唯一来源=shared 种子灌 plain:dev123456（saas-identity-platform-shared scripts/seed-db.mjs:205）；password_test.go 用 bcrypt.DefaultCost(=10) 隐含生成测试 hash",
+    "cost_factor_reading": "两仓均无代码级 cost 选参点：校验侧 cost 由存量 hash 字符串自带（$2a$10$ 前缀=cost 10，本轮实录 bob 即 cost10）；x/crypto 默认 DefaultCost=10（库常量，非仓内显式）",
+    "x_crypto_saas": "go.mod:35 golang.org/x/crypto v0.58.0 // indirect（version-lock v0.58.0 口径实锚对上）",
+    "x_crypto_lab": "lab go.mod **无 x/crypto**（只有 x/mod v0.41.0 / x/net v0.60.0 / x/sync v0.24.0 / x/sys v0.49.0 / x/text v0.43.0 / x/tools v0.51.0）——version-lock「lab 冻结 tag 暂无此依赖」实锚确认，禁冒述已引入；lab 代理形态下无需哈希依赖"
+  },
+  "lockout_source_facts": {
+    "location": "saas login_service.go（锁定合并进 M01.F04.I01 密码登录，非独立端点——注释逐字「registerFailure 失败计数（M01.F04.I01 合并的失败锁定）」）",
+    "constants": "LockoutThreshold=5 / LockoutMinutes=15（login_service.go:20-21）",
+    "flow": "错密→failed_attempts+1，达 5 置 locked_until=now+15min；verifyCredentials 先查 locked_until（锁窗口内正确密码也 423）再 PasswordMatches；成功登录清零（failed_attempts=0, locked_until=nil）",
+    "http_shape": "423 Locked=空体（errors.go:47 ErrLocked 注释：镜像 rails head :locked）；与 401 INVALID_CREDENTIALS 有 body 不同——锁定状态码独立透出 HTTP 层",
+    "no_unlock_endpoint": "全仓 Unlock 零命中；locked_until 只有登录链写入+family/member_views.go:103-104 只读透出——无存量解锁端点",
+    "d3_alignment": "M01.F04.I02 独立失败锁定端点在本 tag 已废弃（exec material_anchors 口径）与实况一致；但**锁定行为本体在登录链内是存量已上线行为**（本轮 423 实测）——正文按实况写：锁定在密码登录链内、无独立端点、无解锁端点"
+  },
+  "isolated_db": {
+    "name": "x029_ch014_verify",
+    "host": "127.0.0.1:54321（本机 PG，唯一准许宿主，未碰共享 PG）",
+    "user": "postgres/postgres",
+    "tables_public": 9,
+    "seed_rows_total": 145,
+    "seed_detail": {"tenant": 3, "oauth_client": 4, "sys_user": 5, "sys_role": 4, "tenant_member": 6, "tenant_member_role": 6, "tenant_application": 3, "sys_menu": 42, "sys_role_menu": 72},
+    "migration": "shared 仓 scripts/migrate-db.mjs（PG_* env），3 迁移 apply 成功（drizzle）",
+    "seed": "shared 仓 scripts/seed-db.mjs --reset（DATABASE_URL env；密码列=脚本内灌 plain:dev123456 家族约定）",
+    "shared_repo_head": "6b5b6a4（非冻结态；ch013 时为 47ad8c1，HEAD 已前移，如实登记；种子/migrate 脚本行为口径同源）",
+    "mutation": "bob password 改灌本轮 bench 产物 bcrypt cost10 hash（$2a$10$umSgmc19...KW9O）供 bcrypt 分支实录；alice 保持 plain:；carol 供锁定探针"
+  },
+  "bcrypt_curve": {
+    "raw": "00-bcrypt-curve.txt",
+    "env": "x/crypto v0.58.0（模块缓存离线 GOPROXY=off）；go1.27.3 windows/amd64；pw=dev123456",
+    "data": "cost 8→14 verify 中位 ms = 12.6 / 25.7 / 50.7 / 102.7 / 204.3 / 406.6 / 807.7（gen 中位同量级：12.2→796.0）；hash_len 恒 60；逐级近似翻倍规律成立",
+    "selection": "cost=10 ≈ 51ms/次校验，为本仓默认档（DefaultCost+种子约定背景）"
+  },
+  "server": {
+    "port": 5116,
+    "env": "SERVER_PORT=5116 + DATABASE_URL=...x029_ch014_verify + JWT 四键（同 ch013 值）+ SAAS_CORS_ALLOWED_ORIGINS",
+    "start": "快照目录 go build -o server.exe ./cmd/server → ./server.exe（GOFLAGS=-mod=mod GOPROXY=off 离线）→ listening addr=:5116",
+    "server_log": "raw/server.log：listening 一行+两条未知用户 GORM record not found（服务日志层留痕；HTTP 层不泄露）",
+    "shutdown": "本臂收尾即停（防端口残留）"
+  },
+  "probe_results": [
+    {"probe": "GET /health", "status": 200, "body": "{\"ok\":true,\"mode\":\"go\"}", "raw": "01-health.txt"},
+    {"probe": "POST /api/v1/auth/login alice/dev123456（plain: 分支实录）", "status": 200, "body": "accessToken(HS256 JWT)+refreshToken(rt_ 前缀)+currentTenantId+availableTenants(2)+expiresIn=3600+tokenType=Bearer+user{email,id,username}+userId+clientId=lab-management——九键与 ch013 同形", "raw": "02-login-alice-plain-ok.txt"},
+    {"probe": "POST /api/v1/auth/login alice/wrongpass", "status": 401, "body": "{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"invalid credentials\"}", "raw": "03-login-alice-wrong.txt"},
+    {"probe": "POST /api/v1/auth/login bob/dev123456（bcrypt cost10 分支实录，库内真 bcrypt hash）", "status": 200, "body": "同 alice 九键形状（tenants=1）——bcrypt.CompareHashAndPassword 分支 live 对上", "raw": "04-login-bob-bcrypt-ok.txt"},
+    {"probe": "carol 连续错密 6 次+锁窗口正确密码+未知用户对照", "reading": "错密 1-5 次=401 INVALID_CREDENTIALS；第 6 次请求（错密）=423 Locked 空体（阈值 5 达成后锁窗先行判定）；锁窗口内**正确密码**=423（源码注释「锁窗口内正确密码也 423」实测对上）；未知用户=401 不受影响。库态：carol failed_attempts=5+locked_until 已置（raw/07）；alice failed_attempts=1", "raw": "05-lockout-carol.txt + 07-lock-db-state.json"},
+    {"probe": "未知用户 nobody/nobody2", "status": 401, "body": "{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"invalid credentials\"}——与错密**完全同 body**（不泄露存在性）；服务日志层留 GORM record not found（server.log）", "raw": "06-unknown-user.txt + server.log"},
+    {"probe": "双分支登录耗时（HTTP 层 5 reps）", "reading": "plain: 分支 6.6-8.2ms；bcrypt cost10 分支 55.5-56.9ms——bench 曲线 51ms 校验成本在 HTTP 层透出（+~48ms）", "raw": "08-latency-plain.txt + 09-latency-bcrypt.txt"}
+  ],
+  "lab_proxy_facts": {
+    "native_login_chain": "lab auth_service.go:76 Login→:81 s.saas.UserLogin→saas/idp_client.go:96 HTTPClient.UserLogin POST <saas>/api/v1/auth/login {username,password,clientId=LAB_SAAS_CLIENT_ID}→映射 LoginResponse 七字段",
+    "error_mapping": "ErrUnauthorizedClient/ErrInvalidGrant→401 ErrInvalidCredentials；ErrUpstreamUnavailable→ErrSaasUnavailable（503 面）；空 username/password→400（auth_service.go:78-80）",
+    "plain_test_note": "本轮实录只起 saas 侧（卡面任务 4=alice 密码登录实录）；lab 侧起服未在本卡范围（B 臂/编排层裁决），plain: 回退实测已在 saas 侧完成（alice 即 plain: 存量样本）"
+  },
+  "three_line_reading": {
+    "绿": "双快照 fresh 导出文件数全对上（152/152+162/162）；fn 绑定面 4 path 在位注释对上；bcrypt 实码=saas password.go 唯一位+login_service.go:74 调用点；x/crypto v0.58.0 indirect 实锚+lab 无 x/crypto 实锚双向对上；cost 8-14 曲线实测（12.6→807.7ms 翻倍）；起服实录全绿（plain: 200/错密 401/bcrypt 200/锁定 423/未知用户 401 同 body）",
+    "黄": "exec 备注「lab plain:/bcrypt 兜底双样本」与实况有出入：lab 是代理侧、校验实码只在 saas 单点（偏差登记候 planner 勘误，写作按「saas 实现+lab 代理」实况）；saas 零 bcrypt 生成点（种子全 plain:，cost 由 hash 自带无代码选参点）；失败锁定=登录链内存量行为（5 次/15min/423 空体/锁窗正确密码也 423）但无独立端点无解锁端点（D3 口径按此写）；锁定 423 是独立状态码透出（不同于 ch013「细分错误不进 HTTP 层」）；未知用户服务日志层留 record not found；verifyCredentials 不查 status 列（代码读数，carol invited 未实测登录）",
+    "红": "无阻塞项"
+  },
+  "raw_files": [
+    "00-bcrypt-curve.txt", "01-health.txt", "02-login-alice-plain-ok.txt",
+    "03-login-alice-wrong.txt", "04-login-bob-bcrypt-ok.txt", "05-lockout-carol.txt",
+    "06-unknown-user.txt", "07-lock-db-state.json", "08-latency-plain.txt",
+    "09-latency-bcrypt.txt", "server.log"
+  ],
+  "cleanup": "隔离库 x029_ch014_verify 保留（批末清理挂账编排层，同 ch010/ch013 口径；carol 带锁态留证）；:5116 起服进程本臂收尾即停；server.exe/*.log 不入库（go-book .gitignore 已覆盖）"
+}

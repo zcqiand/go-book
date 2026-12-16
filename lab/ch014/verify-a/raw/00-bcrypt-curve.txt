@@ -1,0 +1,10 @@
+bcrypt-curve: x/crypto v0.58.0, pw=dev123456
+HASH10=$2a$10$umSgmc19j5jK5t1BJZa4T.4FMUPqnSrqOm3wB813lbd3uHvhiKW9O
+cost	hash_len	gen_median_ms	verify_median_ms
+8	60	12.2	12.6
+9	60	25.5	25.7
+10	60	50.9	50.7
+11	60	102.1	102.7
+12	60	210.7	204.3
+13	60	403.7	406.6
+14	60	796.0	807.7
