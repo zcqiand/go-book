@@ -5,3 +5,4 @@ lab/**/bin/
 lab/**/obj/
 lab/**/*.exe
 lab/**/*.log
+lab/ch001/toolchain-baseline/baseline/

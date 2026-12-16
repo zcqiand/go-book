@@ -1,0 +1,173 @@
+[
+  {
+    "case_id": "L-create",
+    "scenario": "合法基线创建",
+    "endpoint": "POST /api/contracts",
+    "payload": "6必填全+FK(specialty种子)",
+    "http_status": 200,
+    "response_body": "{\"buildingUnit\":null,\"clientUnit\":\"基线委托单位\",\"constructionUnit\":\"基线施工单位\",\"contactPerson\":null,\"contactPhone\":null,\"contractCode\":\"ct-ok-e3p\",\"createdAt\":\"2026-12-16T02:08:40+00:00\",\"entrustedDate\":null,",
+    "error_shape": "无错——基线形状: 成功创建 200（非 201），完整 DTO 回显"
+  },
+  {
+    "case_id": "L-detail",
+    "scenario": "合法基线详情",
+    "endpoint": "GET /api/contracts/C-5e919028-557e-4839-9f0e-903a10e904d6",
+    "payload": "基线id",
+    "http_status": 200,
+    "response_body": "{\"clientUnit\":\"基线委托单位\",\"constructionUnit\":\"基线施工单位\",\"contractCode\":\"ct-ok-e3p\",\"createdAt\":\"2026-12-16T10:08:40+08:00\",\"id\":\"C-5e919028-557e-4839-9f0e-903a10e904d6\",\"inspectionSpecialtyCode\":\"sp-ch003-",
+    "error_shape": "无错——基线读: 200 DTO"
+  },
+  {
+    "case_id": "L-list",
+    "scenario": "合法基线列表",
+    "endpoint": "GET /api/contracts",
+    "payload": "无参",
+    "http_status": 200,
+    "response_body": "{\"items\":[{\"clientUnit\":\"基线委托单位\",\"constructionUnit\":\"基线施工单位\",\"contractCode\":\"ct-ok-e3p\",\"createdAt\":\"2026-12-16T10:08:40+08:00\",\"id\":\"C-5e919028-557e-4839-9f0e-903a10e904d6\",\"inspectionSpecialtyCode\":",
+    "error_shape": "无错——基线读: 200 信封 {items,page,pageSize,total}"
+  },
+  {
+    "case_id": "E1-detail-404",
+    "scenario": "详情请求不存在合同",
+    "endpoint": "GET /api/contracts/C-nonexist-e3p",
+    "payload": "不存在 id",
+    "http_status": 404,
+    "response_body": "{\"code\":\"NOT_FOUND\",\"message\":\"Contract not found\"}\n",
+    "error_shape": "业务语义: service 显式 ErrNotFound → 404 {code:NOT_FOUND,message:Contract not found}，非透传"
+  },
+  {
+    "case_id": "M1-code",
+    "scenario": "创建必填校验：缺 contractCode",
+    "endpoint": "POST /api/contracts",
+    "payload": "缺 contractCode",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"contractCode/clientUnit/projectName/constructionUnit/witnessUnit/witness are required\"}\n",
+    "error_shape": "业务语义: 六必填集中单判断 → 400 BAD_REQUEST，message 为六键合并文案，不指明缺失字段"
+  },
+  {
+    "case_id": "M2-clientUnit",
+    "scenario": "创建必填校验：缺 clientUnit",
+    "endpoint": "POST /api/contracts",
+    "payload": "缺 clientUnit",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"contractCode/clientUnit/projectName/constructionUnit/witnessUnit/witness are required\"}\n",
+    "error_shape": "业务语义: 同 M1，六键合并 message 不区分缺失字段"
+  },
+  {
+    "case_id": "M3-projectName",
+    "scenario": "创建必填校验：缺 projectName",
+    "endpoint": "POST /api/contracts",
+    "payload": "缺 projectName",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"contractCode/clientUnit/projectName/constructionUnit/witnessUnit/witness are required\"}\n",
+    "error_shape": "业务语义: 同 M1"
+  },
+  {
+    "case_id": "M4-constructionUnit",
+    "scenario": "创建必填校验：缺 constructionUnit",
+    "endpoint": "POST /api/contracts",
+    "payload": "缺 constructionUnit",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"contractCode/clientUnit/projectName/constructionUnit/witnessUnit/witness are required\"}\n",
+    "error_shape": "业务语义: 同 M1"
+  },
+  {
+    "case_id": "M5-witnessUnit",
+    "scenario": "创建必填校验：缺 witnessUnit",
+    "endpoint": "POST /api/contracts",
+    "payload": "缺 witnessUnit",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"contractCode/clientUnit/projectName/constructionUnit/witnessUnit/witness are required\"}\n",
+    "error_shape": "业务语义: 同 M1"
+  },
+  {
+    "case_id": "M6-witness",
+    "scenario": "创建必填校验：缺 witness",
+    "endpoint": "POST /api/contracts",
+    "payload": "缺 witness",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"contractCode/clientUnit/projectName/constructionUnit/witnessUnit/witness are required\"}\n",
+    "error_shape": "业务语义: 同 M1"
+  },
+  {
+    "case_id": "M7-all",
+    "scenario": "创建必填校验：六必填全缺",
+    "endpoint": "POST /api/contracts",
+    "payload": "缺 contractCode,clientUnit,projectName,constructionUnit,witnessUnit,witness",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"contractCode/clientUnit/projectName/constructionUnit/witnessUnit/witness are required\"}\n",
+    "error_shape": "业务语义: 同 M1（全缺也只报同一合并文案）"
+  },
+  {
+    "case_id": "M8-empty-code",
+    "scenario": "创建必填校验：contractCode 空串",
+    "endpoint": "POST /api/contracts",
+    "payload": "contractCode=''",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"contractCode/clientUnit/projectName/constructionUnit/witnessUnit/witness are required\"}\n",
+    "error_shape": "业务语义: 空串与缺失同判（Go 零值判断）→ 同一 400 文案"
+  },
+  {
+    "case_id": "M9-bad-status",
+    "scenario": "创建必填校验：status 非法枚举",
+    "endpoint": "POST /api/contracts",
+    "payload": "status='banana'",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"unexpected status 'banana'\"}\n",
+    "error_shape": "业务语义: 枚举校验独立判断 → 400，message 回显非法值 'banana'"
+  },
+  {
+    "case_id": "E2-delete-fk",
+    "scenario": "删除被接样引用的合同(FK RESTRICT)",
+    "endpoint": "DELETE /api/contracts/C-ade679dc-4019-4185-a1da-4e114f226ab3",
+    "payload": "引用行 sample_receipts x1",
+    "http_status": 500,
+    "response_body": "{\"code\":\"INTERNAL\",\"message\":\"internal error\"}\n",
+    "error_shape": "透传泛化: PG 23001 RESTRICT 原始错误从 service 直返（未包装 familyerrors.E）→ handler 判型失败 → 500 INTERNAL 不泄露细节；SQLSTATE 仅服务端日志可见"
+  },
+  {
+    "case_id": "L-delete",
+    "scenario": "删除无引用合同(对照)",
+    "endpoint": "DELETE /api/contracts/C-5e919028-557e-4839-9f0e-903a10e904d6",
+    "payload": "零引用行",
+    "http_status": 204,
+    "response_body": "",
+    "error_shape": "无错——删除成功形状: 204 空体"
+  },
+  {
+    "case_id": "E3-delete-404",
+    "scenario": "删除不存在合同(对照)",
+    "endpoint": "DELETE /api/contracts/C-5e919028-557e-4839-9f0e-903a10e904d6",
+    "payload": "已删 id",
+    "http_status": 404,
+    "response_body": "{\"code\":\"NOT_FOUND\",\"message\":\"Contract not found\"}\n",
+    "error_shape": "业务语义: 删不存在/已删 id → 404 NOT_FOUND（先查后删的显式寻址）"
+  },
+  {
+    "case_id": "E4-update-exists",
+    "scenario": "更新合同(PUT 真实行为——功能树记开发中)",
+    "endpoint": "PUT /api/contracts/C-37a1a4b8-8ebf-4f11-bb25-279431adeeef",
+    "payload": "projectName 单字段",
+    "http_status": 200,
+    "response_body": "{\"clientUnit\":\"基线委托单位\",\"constructionUnit\":\"基线施工单位\",\"contractCode\":\"ct-u-e3p\",\"createdAt\":\"2026-12-16T10:08:40+08:00\",\"id\":\"C-37a1a4b8-8ebf-4f11-bb25-279431adeeef\",\"inspectionSpecialtyCode\":\"sp-ch003-s",
+    "error_shape": "路由已注册且功能可用: 200 + PATCH 语义生效（projectName 改动落库复读确认）——与功能树「开发中」标注不符，实际已上线"
+  },
+  {
+    "case_id": "E5-update-404",
+    "scenario": "更新不存在合同(对照)",
+    "endpoint": "PUT /api/contracts/C-nonexist-e3p",
+    "payload": "不存在 id",
+    "http_status": 404,
+    "response_body": "{\"code\":\"NOT_FOUND\",\"message\":\"Contract not found\"}\n",
+    "error_shape": "业务语义: 更新不存在 id → 404 NOT_FOUND"
+  },
+  {
+    "case_id": "E6-update-bad-status",
+    "scenario": "更新合同 status 非法枚举",
+    "endpoint": "PUT /api/contracts/C-37a1a4b8-8ebf-4f11-bb25-279431adeeef",
+    "payload": "status='banana'",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"unexpected status 'banana'\"}\n",
+    "error_shape": "业务语义: 更新侧同源枚举校验 → 400 message 回显非法值"
+  }
+]
