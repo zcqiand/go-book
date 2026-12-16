@@ -1,0 +1,72 @@
+{
+  "chapter": "ch006",
+  "date": "2026-12-16",
+  "sample": "baseline v0.2.6-20261210 两域列表分页过滤参数面：M04.F06.I01（inspection_catalog_impl.go catalogList + catalog_service.go CatalogService.List）/ M02.F01.I01（business_plane_impl.go ContractsListContracts + business_plane_service.go ListContracts）",
+  "method": "before=非泛型结构对齐复刻（内存版替代 gorm SQL 层，过滤/信封/DTO 逻辑逐一对齐仓码形态）；after=泛型 [T any]+约束接口（KeywordFields）一套工具函数服务两域。go1.27.3，go build/vet/test 全绿，14 等价性用例（含非法 status 双拒）before/after 信封深比较全等",
+  "line_count_convention": "raw=物理行含空行含注释（wc -l 口径）；code=非空且非注释行；块行数=函数/块起止行（grep -n 定位，1-indexed 含端点）",
+  "items": [
+    {
+      "item": "信封装配（page 缺省 1 + pageSize 各域缺省 + map 装配，回显不切页）",
+      "before": "2 处内联：catalog 11 raw 行（before.go 52-62）+ contracts 11 raw 行（113-123），合计 22 raw",
+      "after": "1 处泛型 Envelope[T any] 13 raw 行（after.go 26-38），每域调用 1 行",
+      "delta": "22 raw → 13 raw（-41%），2 处 → 1 处",
+      "note": "两域 pageSize 缺省不同（catalog=len(items)、contracts=20）以 defaultPageSize 参数自给，语义保持"
+    },
+    {
+      "item": "keyword 两列 LIKE 过滤（%lower% substring、大小写不敏感）",
+      "before": "2 处内联：catalog（code/name，9 raw，33-41）+ contracts（contract_code/project_name，10 raw，98-107），合计 19 raw",
+      "after": "1 处 KeywordMatch[T KeywordFields] 15 raw 行（46-60），每域 KeywordText() 适配 1 行",
+      "delta": "19 raw → 15 raw + 2 行适配，2 处 → 1 处",
+      "note": "约束接口 KeywordFields 是本项泛型化的关键：过滤逻辑不知道列名，类型自己声明两列"
+    },
+    {
+      "item": "可选等值过滤 guard（空值短路）",
+      "before": "2 处内联：catalog objectCode 3 raw（30-32）+ contracts status 3 raw（108-110），合计 6 raw",
+      "after": "1 处 EqField[T any] 13 raw 行（63-75），调用 1 行/处",
+      "delta": "每处 3 raw → 每处 1 行调用；实现 6 raw 分散 → 13 raw 单点",
+      "note": "单点实现略长但服务 N 个点位——仓内同型 TrimSpace guard 实测 27 处（见全仓旁证）"
+    },
+    {
+      "item": "DTO 映射循环（make+for append）",
+      "before": "1 处（contracts：dtoContract 6 raw + 循环 append 1 raw）；catalog 直传蛇形 map 无映射",
+      "after": "1 处 MapSlice[A,B any] 6 raw 行（78-83），两域调用各 3-4 行闭包",
+      "delta": "循环样板消失，只剩每域列名闭包",
+      "note": "仓内同型 append 循环实测 12 处/5 个 service（见全仓旁证）"
+    },
+    {
+      "item": "两域参数面装配行数（handler+service 过滤层函数合计）",
+      "before": "66 raw（CatalogServiceList 19 + CatalogListHandler 15 + ContractsListHandler 32*）",
+      "after": "27 raw（CatalogList 12 + ContractsList 15）+ KeywordText 适配 2 行",
+      "delta": "66 → 27 raw（-59%），重复逻辑行 0",
+      "note": "*ContractsListHandler 91-123 含信封+LIKE+guard+DTO 全部内联（32 raw 主体+尾行）；after 薄装配只余领域差异（枚举校验各版保留）"
+    },
+    {
+      "item": "工程文件总行数（before.go vs after.go）",
+      "before": "123 raw / 90 code",
+      "after": "155 raw / 112 code",
+      "delta": "+32 raw / +22 code（after 更长）",
+      "note": "如实记录：泛型化在本两域样本上总行数不降反增（共享工具+结构化类型+薄装配各占一份）；收益在重复度消除与边际成本，不在总行数"
+    },
+    {
+      "item": "第三域边际成本（新增一个列表端点的重复逻辑行）",
+      "before": "≈22 raw 重复逻辑再抄一份（信封 11 + LIKE ~9 + guard ~2）",
+      "after": "0 行重复逻辑（struct + KeywordText 1 行 + 薄装配，逻辑全部指向共享工具）",
+      "delta": "边际重复逻辑 22 → 0",
+      "note": "第 7 个列表端点起净赚；写稿口径=『泛型收益按点位数算，不按单文件行数算』"
+    },
+    {
+      "item": "全仓旁证（rg 实测 baseline 检出工作树，v0.2.6-20261210）",
+      "before": "信封 \"page\": 装配点 13 处/6 个 api 文件（catalog 1+business 5+dictionary 2+parameter 2+receipts 1+samples 2）；两列 LOWER LIKE 7 处/5 个 service；DTO append 循环 12 处/5 个 service；TrimSpace guard 27 处/3 个 service",
+      "after": "四类各收敛为 1 处泛型实现 + N 处调用（本 lab 已证实现与等价性）",
+      "delta": "59 个重复点位 → 4 个单点实现",
+      "note": "口径：\"page\": 为 handler 信封装配标志串；LOWER LIKE 含 OR 两列形态；TrimSpace guard 为可选过滤短路形态。仓内真实落地需连 gorm scope（SQL 层过滤），本 lab 证明的是参数面逻辑等价"
+    },
+    {
+      "item": "行为等价证明",
+      "before": "14 用例（catalog 7 + contracts 8 含非法 status 双拒）：before/after 信封 reflect.DeepEqual 全等（items 空 nil/空非 nil 归一后比较）",
+      "after": "go test 全绿 + go run . 演示 JSON 逐字相等",
+      "delta": "0 差异",
+      "note": "等价覆盖：缺省口径（catalog pageSize=过滤后条数 / contracts=20）、显式分页、keyword 大小写与 TrimSpace、双条件、无命中、非法 status（两版均 400 形态拒绝）"
+    }
+  ]
+}
