@@ -63,10 +63,10 @@
     },
     {
       "item": "行为等价证明",
-      "before": "14 用例（catalog 7 + contracts 8 含非法 status 双拒）：before/after 信封 reflect.DeepEqual 全等（items 空 nil/空非 nil 归一后比较）",
+      "before": "15 用例（catalog 7 + contracts 8，非法 status 双拒仅比 ok 不比信封）：before/after 信封 reflect.DeepEqual 实跑 14 次全等（items 空 nil/空非 nil 归一后比较）",
       "after": "go test 全绿 + go run . 演示 JSON 逐字相等",
       "delta": "0 差异",
-      "note": "等价覆盖：缺省口径（catalog pageSize=过滤后条数 / contracts=20）、显式分页、keyword 大小写与 TrimSpace、双条件、无命中、非法 status（两版均 400 形态拒绝）"
+      "note": "等价覆盖：缺省口径（catalog pageSize=过滤后条数 / contracts=20）、显式分页、keyword 大小写与 TrimSpace、双条件、无命中、非法 status（两版均 400 形态拒绝）；口径注记：15=用例定义数（catalog 7+contracts 8），14=信封 DeepEqual 实跑次数（非法 status 用例两版仅比 ok 拒绝、跳过信封比较）"
     }
   ]
 }
