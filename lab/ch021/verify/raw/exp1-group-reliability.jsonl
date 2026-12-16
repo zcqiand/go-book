@@ -1,0 +1,5 @@
+{"acked":100,"assert_pass":true,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","delivered":100,"exp":"exp1_group_reliability","pending_after":0,"produced":100,"round":1,"xlen_after":100}
+{"acked":100,"assert_pass":true,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","delivered":100,"exp":"exp1_group_reliability","pending_after":0,"produced":100,"round":2,"xlen_after":100}
+{"acked":100,"assert_pass":true,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","delivered":100,"exp":"exp1_group_reliability","pending_after":0,"produced":100,"round":3,"xlen_after":100}
+{"acked":100,"assert_pass":true,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","delivered":100,"exp":"exp1_group_reliability","pending_after":0,"produced":100,"round":4,"xlen_after":100}
+{"acked":100,"assert_pass":true,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","delivered":100,"exp":"exp1_group_reliability","pending_after":0,"produced":100,"round":5,"xlen_after":100}

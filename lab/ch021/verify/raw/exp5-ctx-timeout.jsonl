@@ -1,0 +1,3 @@
+{"assert_pass":true,"budget_ms":20,"canceled_started":6,"completed":16,"ctx_err":"context deadline exceeded","elapsed_ms":20.56,"exp":"exp5_ctx_timeout","task_dur_ms":5,"tasks":100,"unstarted":78,"workers":8,"workers_on_ctx_done":8}
+{"assert_pass":true,"budget_ms":20,"canceled_started":8,"completed":16,"ctx_err":"context deadline exceeded","elapsed_ms":20.645,"exp":"exp5_ctx_timeout","task_dur_ms":5,"tasks":100,"unstarted":76,"workers":8,"workers_on_ctx_done":8}
+{"assert_pass":true,"budget_ms":20,"canceled_started":8,"completed":16,"ctx_err":"context deadline exceeded","elapsed_ms":20.315,"exp":"exp5_ctx_timeout","task_dur_ms":5,"tasks":100,"unstarted":76,"workers":8,"workers_on_ctx_done":8}

@@ -1,0 +1,3 @@
+{"assert_pass":true,"claimed_and_acked":30,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","exp":"exp2_crash_redelivery","pending_after":0,"pending_before":30,"produced":30,"read_unacked":30,"round":1,"xautoclaim_used":true}
+{"assert_pass":true,"claimed_and_acked":30,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","exp":"exp2_crash_redelivery","pending_after":0,"pending_before":30,"produced":30,"read_unacked":30,"round":2,"xautoclaim_used":true}
+{"assert_pass":true,"claimed_and_acked":30,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","exp":"exp2_crash_redelivery","pending_after":0,"pending_before":30,"produced":30,"read_unacked":30,"round":3,"xautoclaim_used":true}

@@ -1,0 +1,5 @@
+{"assert_pass":true,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","duration_ms":7.006,"exp":"exp3_replay","replayed":100,"round":1}
+{"assert_pass":true,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","duration_ms":5.344,"exp":"exp3_replay","replayed":100,"round":2}
+{"assert_pass":true,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","duration_ms":10.042,"exp":"exp3_replay","replayed":100,"round":3}
+{"assert_pass":true,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","duration_ms":1.591,"exp":"exp3_replay","replayed":100,"round":4}
+{"assert_pass":true,"clock_basis":"wall (无 TTL 实验；miniredis ClockTTL=true 统一开启)","duration_ms":9.514,"exp":"exp3_replay","replayed":100,"round":5}
