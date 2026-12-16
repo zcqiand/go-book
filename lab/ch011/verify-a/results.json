@@ -1,0 +1,155 @@
+{
+  "task": "ch011 实测臂 A：GORM 数据访问——快照导出+隔离库+CRUD 基线实录",
+  "date": "2026-12-16",
+  "repo": "lab-management-system-go",
+  "tag": "v0.2.6-20261210",
+  "snapshot_commit": "b6b2d7f2c87e3010b62b1f68f6d92703382e4b76",
+  "snapshot_dir": "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch011/lab-baseline",
+  "server": {
+    "binary": "lab-server.exe（go build ./cmd/server，go1.27.3 工具链对 go.mod go 1.26.0）",
+    "port": 5112,
+    "env_keys": ["SERVER_PORT", "DATABASE_URL", "JWT_SIGNING_KEY", "JWT_ISSUER", "JWT_TTL_SECONDS", "LAB_SAAS_BASE_URL", "LAB_SAAS_CLIENT_ID", "LAB_SAAS_CLIENT_SECRET", "LAB_SAAS_DEFAULT_TENANT_ID", "LAB_SAAS_SERVICE_CLIENT_ID", "LAB_CORS_ALLOWED_ORIGINS"],
+    "database": "x029_ch011_verify@127.0.0.1:54321（本机 PG 18.4，隔离库）"
+  },
+  "database_setup": {
+    "created": "x029_ch011_verify（新建，空库）",
+    "migration": "shared 仓 scripts/migrate-db.mjs（drizzle-kit migrate，PG_* env 入口）——迁移成功",
+    "seed": "shared 仓 scripts/seed-db.mjs（DATABASE_URL 入口，upsert 幂等，非 TRUNCATE 重灌）——26 表 4377 行（snapshot dumped_at=2026-08-23 source=lab_dev）",
+    "post_state": "public 表 27（26 种子表 + __drizzle_migrations）；inspection_models=98 行",
+    "shared_repo_state": "HEAD 6b5b6a4（REQ-2026-044 批④ SSOT 回归），工作树仅 .state/alignment.json 脏——shared 仓非冻结态，如实登记"
+  },
+  "samples": [
+    {
+      "id": "01-list-baseline",
+      "op": "list",
+      "request_raw": "raw/01-list-baseline-request.txt",
+      "response_raw": "raw/01-list-baseline-response.txt",
+      "status": 200,
+      "reading": {"items": 98, "page": 1, "pageSize": 98, "total": 98},
+      "sql_observation": "GORM 生成 SQL（慢查询日志行逐字）：SELECT * FROM \"inspection_models\" ORDER BY sort_order asc, code asc；[rows:98]"
+    },
+    {
+      "id": "02-create",
+      "op": "create",
+      "request_raw": "raw/02-create-request.txt",
+      "response_raw": "raw/02-create-response.txt",
+      "status": 200,
+      "reading": {"code": "CH11-VERIF-01", "createdAt": "2026-12-16T13:42:51+08:00", "updatedAt": "2026-12-16T13:42:51+08:00", "sortOrder": 9901},
+      "sql_observation": "INSERT INTO inspection_models（应用层 NowISO 维护时间戳，非 GORM 钩子）；INSERT 后 PG 客户端 SELECT 复核行在位（db_rows 98→99）"
+    },
+    {
+      "id": "03-get-via-list-keyword",
+      "op": "get 语义（契约无单条 GET）",
+      "request_raw": "raw/03-get-via-list-keyword-request.txt",
+      "response_raw": "raw/03-get-via-list-keyword-response.txt",
+      "status": 200,
+      "reading": {"items": 1, "keyword命中": "CH11-VERIF-01"},
+      "sql_observation": "SELECT * FROM \"inspection_models\" WHERE LOWER(code) LIKE '%ch11-verif-01%' OR LOWER(name) LIKE '%ch11-verif-01%' ORDER BY sort_order asc, code asc（慢查询日志行逐字，[rows:1]）；SLOW SQL 251.061ms"
+    },
+    {
+      "id": "04-update",
+      "op": "update",
+      "request_raw": "raw/04-update-request.txt",
+      "response_raw": "raw/04-update-response.txt",
+      "status": 200,
+      "reading": {"name": "验证型号ch011改", "sortOrder": 9902, "updatedAt刷新": "13:42:52", "createdAt不变": true},
+      "sql_observation": "UPDATE ... WHERE code = $1（部分更新：nil 字段跳过、updated_at 恒刷新）；复核：未传 remark 保持创建值（PASS）"
+    },
+    {
+      "id": "05-delete",
+      "op": "delete",
+      "request_raw": "raw/05-delete-request.txt",
+      "response_raw": "raw/05-delete-response.txt",
+      "status": 204,
+      "reading": {"response_body": "空（204 无体）"},
+      "sql_observation": "DELETE FROM inspection_models WHERE code = $1；PG 复核 0 行（db_rows 99→98）"
+    },
+    {
+      "id": "06-update-unknown-404",
+      "op": "update 未知 code",
+      "request_raw": "raw/06-update-unknown-404-request.txt",
+      "response_raw": "raw/06-update-unknown-404-response.txt",
+      "status": 404,
+      "response_body": "{\"code\":\"NOT_FOUND\",\"message\":\"record not found\"}"
+    },
+    {
+      "id": "07-create-missing-name-400",
+      "op": "create 缺 name",
+      "request_raw": "raw/07-create-missing-name-400-request.txt",
+      "response_raw": "raw/07-create-missing-name-400-response.txt",
+      "status": 400,
+      "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"code and name are required\"}"
+    },
+    {
+      "id": "08-no-token-401",
+      "op": "无 Authorization 头访问受保护端点",
+      "request_raw": "（raw/08-no-token-401-response.txt 内含请求行说明）",
+      "response_raw": "raw/08-no-token-401-response.txt",
+      "status": 401,
+      "reading": {"WWW-Authenticate": "Bearer realm=\"api\""}
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "point": "GORM 版本钉面",
+      "detail": "go.mod：gorm.io/gorm v1.31.2 + gorm.io/driver/postgres v1.6.3；github.com/jackc/pgx/v5 v5.10.0（indirect）——与 exec version_refs 逐字一致"
+    },
+    {
+      "id": "F2",
+      "point": "连接池配置=零配置",
+      "detail": "全仓零 SetMaxOpenConns/SetMaxIdleConns/SetConnMaxLifetime/SetConnMaxIdleTime 调用（grep 实证零命中）；cmd/server/main.go:30 gorm.Open(postgres.Open(dsn), &gorm.Config{}) 默认配置——走 database/sql 缺省（MaxIdleConns=2、MaxOpenConns 无上限、连接 lifetime 无限）。正文禁写『已配置连接池』"
+    },
+    {
+      "id": "F3",
+      "point": "GORM 日志=默认 Warn 级",
+      "detail": "&gorm.Config{} 未配 logger → gorm 默认 logger（Warn 级，慢查询阈值 ≥200ms + 错误）；常规 CRUD SQL（INSERT/UPDATE/DELETE 未达 200ms）不打日志，本轮仅 2 条 SLOW SQL 警告行落 server.log（逐字存 raw/server-log.txt）：481.161ms rows:98 的 SELECT * FROM \"inspection_models\" ORDER BY sort_order asc, code asc 与 251.061ms rows:1 的 keyword LIKE 查询"
+    },
+    {
+      "id": "F4",
+      "point": "钩子（Hooks）零使用",
+      "detail": "全仓零 BeforeCreate/BeforeUpdate/AfterCreate/AfterUpdate/AfterFind（grep 实证零命中）；时间戳由应用层 NowISO()（catalog_service.go）在 service 层维护，非 GORM 钩子。正文钩子示例须标『教学片段』，不得写『仓内实码』"
+    },
+    {
+      "id": "F5",
+      "point": "迁移/种子机制=仓外 shared",
+      "detail": "快照内零 .sql、零 AutoMigrate、零种子；建表=shared 仓 drizzle（migrate-db.mjs→drizzle-kit migrate），灌种=shared 仓 seeds/*.json（seed-db.mjs upsert，非 saas 家族 TRUNCATE 语义）。正文『迁移』表述须按『schema 真源在 shared 仓』口径"
+    },
+    {
+      "id": "F6",
+      "point": "目录服务零 struct 模型",
+      "detail": "catalog_service.go 走 Table(name) 动态表（brand/model/spec/grade→inspection_brands/models/specs/grades 四表同构）+ map[string]any DTO，无 GORM 模型 struct/标签——『GORM 模型标签』概念在 M04 绑定面无实码对应，模型标签清单属教学片段口径"
+    },
+    {
+      "id": "F7",
+      "point": "契约无单条 GET 端点",
+      "detail": "/api/catalog/models 只有 GET 列表/POST/PUT {code}/DELETE {code}；单条寻址由 service.find()（update/delete 前置）+ list keyword 承载。get 读数按此口径"
+    },
+    {
+      "id": "F8",
+      "point": "注释失准：TEXT 列说法与实库不符",
+      "detail": "catalog_service.go 注释称『created_at/updated_at 是 TEXT 列，ISO-8601 UTC 串由应用层维护』，实库 information_schema 实证=timestamp with time zone（drizzle DDL 0000_target_ddl.sql:20 同证）。现象链：NowISO() 写 '+00:00' 串→pgx 解析入 timestamptz→读取扫成 time.Time→json.Marshal 输出本地偏移，API 响应 createdAt=2026-12-16T13:42:51+08:00 而 UTC 时刻=05:42:51Z。正文禁引『TEXT 列』口径；按实测时区行为写"
+    },
+    {
+      "id": "F9",
+      "point": "鉴权=本地 HS256 验签",
+      "detail": "Bearer 守卫（auth/guard.go）用 env JWT_SIGNING_KEY 本地 HMAC 验签，验 typ=access+exp+iss，不依赖 saas IdP 在线；本轮用与起服 env 同键直签 access token 过守卫（登录链 AuthLogin 走 saas IdP 出站，本轮未走登录端点——差异如实登记）。无 token→401 {INVALID_CREDENTIALS 家族}+WWW-Authenticate"
+    },
+    {
+      "id": "F10",
+      "point": "fn 绑定面核验",
+      "detail": "exec fn_bindings source_paths 逐字核在位：internal/impl/api/inspection_catalog_impl.go（M04.F06 四 handler 薄壳，model kind 分派）+ internal/impl/service/catalog_service.go（List/Create/Update/Delete GORM 实现）均在 tag 快照内；零出入，未触发停笔条款。sha256 留底 verify-a/binding-files-sha256.txt"
+    }
+  ],
+  "raw_files": [
+    "raw/01-list-baseline-request.txt", "raw/01-list-baseline-response.txt",
+    "raw/02-create-request.txt", "raw/02-create-response.txt",
+    "raw/03-get-via-list-keyword-request.txt", "raw/03-get-via-list-keyword-response.txt",
+    "raw/04-update-request.txt", "raw/04-update-response.txt",
+    "raw/05-delete-request.txt", "raw/05-delete-response.txt",
+    "raw/06-update-unknown-404-request.txt", "raw/06-update-unknown-404-response.txt",
+    "raw/07-create-missing-name-400-request.txt", "raw/07-create-missing-name-400-response.txt",
+    "raw/08-no-token-401-response.txt",
+    "raw/server-log.txt"
+  ]
+}

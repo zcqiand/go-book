@@ -1,0 +1,6 @@
+HTTP/1.1 400 Bad Request
+content-length: 62
+content-type: application/json
+date: Wed, 16 Dec 2026 05:42:52 GMT
+
+{"code":"BAD_REQUEST","message":"code and name are required"}

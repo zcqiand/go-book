@@ -1,0 +1,7 @@
+2026/12/16 13:42:20 INFO listening addr=:5112
+
+2026/12/16 13:42:51 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch011/lab-baseline/internal/impl/service/catalog_service.go:61 [33mSLOW SQL >= 200ms
+[0m[31;1m[481.161ms] [33m[rows:98][35m SELECT * FROM "inspection_models" ORDER BY sort_order asc, code asc[0m
+
+2026/12/16 13:42:52 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch011/lab-baseline/internal/impl/service/catalog_service.go:61 [33mSLOW SQL >= 200ms
+[0m[31;1m[251.061ms] [33m[rows:1][35m SELECT * FROM "inspection_models" WHERE LOWER(code) LIKE '%ch11-verif-01%' OR LOWER(name) LIKE '%ch11-verif-01%' ORDER BY sort_order asc, code asc[0m

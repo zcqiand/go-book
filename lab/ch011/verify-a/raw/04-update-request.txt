@@ -1,0 +1,6 @@
+PUT /api/catalog/models/CH11-VERIF-01 HTTP/1.1
+Host: 127.0.0.1:5112
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjaDAxMS12ZXJpZnkiLCJ0ZW5hbnRfaWQiOiJURU5BTlQtMDAxIiwidHlwIjoiYWNjZXNzIiwiaXNzIjoibGFiLW1hbmFnZW1lbnQtc3lzdGVtIiwiaWF0IjoxNzk3Mzk5NzM1LCJleHAiOjE3OTc0MDMzMzV9.Vk8qXhODnCHPuVvZzakA-2M2-ON9glu3Go-EFDmFO9E
+Content-Type: application/json
+
+{"name":"验证型号ch011改","sortOrder":9902}
