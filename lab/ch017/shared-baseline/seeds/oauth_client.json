@@ -1,0 +1,101 @@
+[
+  {
+    "id": "11111111-1111-1111-1111-111111111111",
+    "description": "建筑工程质量检测实验室信息化管理系统",
+    "icon": "FlaskConical",
+    "sortOrder": 1,
+    "status": 1,
+    "clientId": "lab-management",
+    "clientSecret": "lab-management-secret",
+    "redirectUris": [
+      "http://localhost:5201/callback",
+      "http://localhost:5201/login",
+      "http://localhost:5202/login",
+      "http://localhost:5203/login",
+      "http://localhost:5200/login",
+      "https://lab-nextjs.xiangru.uk/login",
+      "https://lab-react.xiangru.uk/login",
+      "https://lab-vue.xiangru.uk/login"
+    ],
+    "scopes": [
+      "lab.read",
+      "lab.write"
+    ],
+    "grantTypes": [
+      "client_credentials",
+      "authorization_code"
+    ],
+    "isFirstParty": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-08-10T14:00:00Z",
+    "clientName": "建筑工程实验室管理系统"
+  },
+  {
+    "id": "11111111-1111-1111-1111-111111111112",
+    "description": "企业核心资源计划与管理平台",
+    "icon": "Boxes",
+    "sortOrder": 2,
+    "status": 1,
+    "clientId": "erp",
+    "clientSecret": "erp-secret",
+    "redirectUris": [
+      "http://localhost:3010/callback"
+    ],
+    "scopes": [
+      "erp.read",
+      "erp.write"
+    ],
+    "grantTypes": [
+      "client_credentials",
+      "authorization_code"
+    ],
+    "isFirstParty": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-08-10T14:00:00Z",
+    "clientName": "企业资源计划系统"
+  },
+  {
+    "id": "11111111-1111-1111-1111-111111111113",
+    "description": "客户/商机/合同全生命周期管理",
+    "icon": "Users",
+    "sortOrder": 3,
+    "status": 1,
+    "clientId": "crm",
+    "clientSecret": "crm-secret",
+    "redirectUris": [
+      "http://localhost:3020/callback"
+    ],
+    "scopes": [
+      "crm.read",
+      "crm.write"
+    ],
+    "grantTypes": [
+      "client_credentials",
+      "authorization_code"
+    ],
+    "isFirstParty": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-08-10T14:00:00Z",
+    "clientName": "客户关系管理系统"
+  },
+  {
+    "id": "11111111-1111-1111-1111-111111111114",
+    "description": "SaaS 身份平台自身控制台（first-party client；登录页 clientId 兜底，ADR-0030 后续 / B 方案 2026-09-11）",
+    "icon": "ShieldCheck",
+    "sortOrder": 4,
+    "status": 1,
+    "clientId": "saas-console",
+    "clientSecret": "console-secret",
+    "redirectUris": [
+      "https://lab-nextjs.xiangru.uk/login",
+      "https://lab-react.xiangru.uk/login",
+      "https://lab-vue.xiangru.uk/login"
+    ],
+    "scopes": [],
+    "grantTypes": [],
+    "isFirstParty": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-09-11T00:00:00Z",
+    "clientName": "SaaS 控制台"
+  }
+]

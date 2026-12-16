@@ -1,0 +1,9 @@
+DIFF_SCOPE: tables+columns_by_table+constraints_by_table+row_counts（剔除 captured_at/label）
+A=schema-diff/S3.json B=schema-diff/S5.json
+COLUMNS_DIFF_IN_TABLE: sys_user
+  column failed_attempts: S3={"name":"failed_attempts","pos":9,"type":"integer","udt":"int4","nullable":"NO","default":"0"} S5={"name":"failed_attempts","pos":11,"type":"integer","udt":"int4","nullable":"NO","default":"0"}
+  column locked_until: S3={"name":"locked_until","pos":10,"type":"timestamp with time zone","udt":"timestamptz","nullable":"YES","default":null} S5={"name":"locked_until","pos":12,"type":"timestamp with time zone","udt":"timestamptz","nullable":"YES","default":null}
+COLUMNS_DIFF_IN_TABLE: sys_user
+  column failed_attempts: S3={"name":"failed_attempts","pos":9,"type":"integer","udt":"int4","nullable":"NO","default":"0"} S5={"name":"failed_attempts","pos":11,"type":"integer","udt":"int4","nullable":"NO","default":"0"}
+  column locked_until: S3={"name":"locked_until","pos":10,"type":"timestamp with time zone","udt":"timestamptz","nullable":"YES","default":null} S5={"name":"locked_until","pos":12,"type":"timestamp with time zone","udt":"timestamptz","nullable":"YES","default":null}
+SCHEMA_DIFF_RESULT: DIFFERS（S3 !== S5）

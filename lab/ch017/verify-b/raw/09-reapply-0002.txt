@@ -1,0 +1,13 @@
+[m0002-reapply] file=D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch017\verify-b\raw\migrations\0002_typical_reaper.sql
+[m0002-reapply] statements_total=2 start=2026-12-16T14:52:37.547Z
+[m0002-reapply] stmt#1/2 start=2026-12-16T14:52:37.582Z first_line="ALTER TABLE 'sys_user' ADD COLUMN 'failed_attempts' integer DEFAULT 0 NOT NULL;"
+[m0002-reapply] stmt#1 OK duration_ms=5 command=ALTER rowCount=n/a
+[m0002-reapply] stmt#2/2 start=2026-12-16T14:52:37.587Z first_line="ALTER TABLE 'sys_user' ADD COLUMN 'locked_until' timestamp with time zone;"
+[m0002-reapply] stmt#2 OK duration_ms=2 command=ALTER rowCount=n/a
+[m0002-reapply] done=2026-12-16T14:52:37.603Z —— schema diff（before→after）
+TABLES_ADDED: []
+TABLES_REMOVED: []
+COLUMNS_ADDED: ["sys_user.failed_attempts","sys_user.locked_until"]
+COLUMNS_REMOVED: []
+COLUMNS_CHANGED: []
+AFFECTED_TABLES: ["sys_user"]

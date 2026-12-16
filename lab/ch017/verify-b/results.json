@@ -1,0 +1,68 @@
+{
+  "arm": "B",
+  "chapter": 17,
+  "date": "2026-12-16",
+  "isolated_db": {
+    "dsn": "postgresql://postgres:postgres@127.0.0.1:54321/x029_ch017_verify",
+    "pre_verified_absent": true,
+    "pg_version_line": "PostgreSQL 18.4 on x86_64-windows, compiled by msvc-19.44.35226, 64-bit",
+    "extension_preamble": "CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\"（迁移文件外前置，家族 migrate-db.mjs ensureExtensions() 同款，ADR-0025 D5 口径）",
+    "cleanup_pending": "批末清理挂账编排层（同 ch001-ch016 隔离库口径）"
+  },
+  "anchors": {
+    "migration_source": "saas-identity-platform-shared@v0.3.9-20260924",
+    "migration_source_commit": "1566a928b2f0ce36deb063818e6d1cfba16d37c7",
+    "migration_source_note": "编排层锚变更裁决后重锚；drizzle 3 SQL+_journal 4 件 blob 与 HEAD 47ad8c1c 逐字节 SAME（git ls-tree 对拍）",
+    "migration_sha256": {
+      "0000_target_ddl.sql": "d0f5c07f7fd39a925112b45ff723ee5b80f3566b4ea9bd9d7ab5680ff668def7",
+      "0001_colorful_sugar_man.sql": "9397ef19408d475397859e942767bc240365fd7d24b49a8ba1e62eeac9904507",
+      "0002_typical_reaper.sql": "99e3b632a702f95749603968b9bd956e8e992a5d78028add8067f72757d79c71"
+    },
+    "entity_snapshot_source": "saas-identity-platform-go@v0.2.6-20261215",
+    "entity_snapshot_commit": "acd71a740df7769f710baa144d102078efb3d4be",
+    "snapshots": {
+      "saas-baseline-b": { "tree_files": 152, "tree_match": "152/152", "go_mod_sha256": "9074a1e6330a59a75f5f859d0a27df4a36ec8cf28b251656f4ad7d43c6aa411e" },
+      "shared-baseline": { "tree_files": 105, "tree_match": "105/105" }
+    }
+  },
+  "replay": [
+    { "migration": "0000_target_ddl", "statements": 58, "result": "58/58 OK", "tables_added": 12, "columns_added": 0, "raw": "raw/02-apply-0000.txt" },
+    { "migration": "0001_colorful_sugar_man", "statements": 1, "result": "comment-only SKIP（no-op 迁移，纯注释文件）", "tables_added": 0, "columns_added": 0, "raw": "raw/03-apply-0001.txt" },
+    { "migration": "0002_typical_reaper", "statements": 2, "result": "2/2 OK", "tables_added": 0, "columns_added": ["sys_user.failed_attempts", "sys_user.locked_until"], "raw": "raw/04-apply-0002.txt" }
+  ],
+  "rollback_drill": {
+    "target": "0002_typical_reaper",
+    "rollback_form": "手工逆序（drizzle forward-only 无 down 段；逆 SQL 严格按 0002 语句序倒放）",
+    "schema_diff_S2_vs_S4": "IDENTICAL（逐字段一致）",
+    "data_preservation": "IDENTICAL（client 1 / role 1 / user 3 / tenant 2 前后逐表一致）",
+    "seed_rows": { "oauth_client": 1, "tenant": 2, "sys_user": 3, "sys_role": 1 },
+    "seed_retry": "首跑 sys_role 被 FK 拦（client_id→oauth_client 未前置），补 oauth_client 行清场重跑；raw/04b+raw/05",
+    "raw": ["raw/05-seed.txt", "raw/06-rollback-0002.txt", "raw/07-schema-diff-rollback.txt", "raw/08-data-preservation.txt"]
+  },
+  "reapply_after_rollback": {
+    "result": "apply OK（2/2）",
+    "schema_diff_S3_vs_S5": "DIFFERS——仅列序漂移：failed_attempts ordinal 9→11、locked_until ordinal 10→12；类型/可空/默认逐字段不变；逻辑 schema 等价、物理列序不还原",
+    "entity_byte_impact": "零（相对顺序不变，生成确定性；见生成桩回归 12/12 MATCH）",
+    "raw": ["raw/09-reapply-0002.txt", "raw/10-schema-diff-reapply.txt"]
+  },
+  "scaffold_regression": {
+    "script": "scripts/scaffold-models.mjs @ saas-identity-platform-go@v0.2.6-20261215",
+    "run_context": "scratch 副本 verify-b/run/（git init + tag 原态 commit 30e637749b330648c3da6a0b1b439eaed9de2522，漂移护栏对 HEAD）",
+    "pg_driver": "sibling junction 借 saas-identity-platform-nextjs/node_modules（脚本 createRequire 硬编码 sibling 路径）",
+    "guard_result": "exit 0，OK — 生成区与 HEAD 一致",
+    "entity_byte_compare": "12/12 MATCH（tag blob ↔ 快照实件 ↔ scratch 再生成件 三方 sha256 逐字一致）",
+    "raw": ["raw/20-scaffold-run.txt", "raw/21-scaffold-bytediff.txt"]
+  },
+  "verdict": "green",
+  "matrix": {
+    "隔离库零触达共享PG": true,
+    "案例仓工作树零触达": true,
+    "快照目录零改写": true,
+    "重放三次演进": true,
+    "回滚演练": true,
+    "回滚后schema对拍": true,
+    "数据保全对拍": true,
+    "生成桩回归": true,
+    "raw全程逐字": true
+  }
+}

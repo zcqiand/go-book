@@ -1,0 +1,17 @@
+[seed] file=D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch017\verify-b\seed_sample.sql
+[seed] statements_total=4 start=2026-12-16T14:52:35.985Z
+[seed] stmt#1/4 start=2026-12-16T14:52:36.017Z first_line="-- seed_sample.sql — ch017 B 臂回滚演练样本行（固定可读 UUID，家族 seed-db.mjs 口径）"
+[seed] stmt#1 OK duration_ms=37 command=INSERT rowCount=1
+[seed] stmt#2/4 start=2026-12-16T14:52:36.055Z first_line="INSERT INTO 'tenant' ('id','tenant_key','name') VALUES"
+[seed] stmt#2 OK duration_ms=1 command=INSERT rowCount=2
+[seed] stmt#3/4 start=2026-12-16T14:52:36.056Z first_line="INSERT INTO 'sys_user' ('id','username','password','email','failed_attempts','locked_until') VALUES"
+[seed] stmt#3 OK duration_ms=2 command=INSERT rowCount=3
+[seed] stmt#4/4 start=2026-12-16T14:52:36.058Z first_line="INSERT INTO 'sys_role' ('id','tenant_id','client_id','role_code','role_name','is_preset') VALUES"
+[seed] stmt#4 OK duration_ms=2 command=INSERT rowCount=1
+[seed] done=2026-12-16T14:52:36.071Z —— schema diff（before→after）
+TABLES_ADDED: []
+TABLES_REMOVED: []
+COLUMNS_ADDED: []
+COLUMNS_REMOVED: []
+COLUMNS_CHANGED: []
+AFFECTED_TABLES: []

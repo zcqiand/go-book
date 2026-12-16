@@ -1,0 +1,23 @@
+# ch017 B 臂生成桩回归实录（scaffold-models.mjs 对演练库 x029_ch017_verify 复跑）
+date: 2026-12-16T22:53:12+08:00
+scratch: lab/ch017/verify-b/run/saas-identity-platform-go（快照 saas-baseline-b 副本 + git init + tag 原态 commit）
+guard: 漂移护栏对 scratch HEAD（commit= 30e637749b330648c3da6a0b1b439eaed9de2522)
+command: DATABASE_URL=postgresql://postgres:***@127.0.0.1:54321/x029_ch017_verify node scripts/scaffold-models.mjs
+---
+[scaffold-models] 连接 postgresql://postgres:***@127.0.0.1:54321/x029_ch017_verify
+[scaffold-models] 发现 12 张表
+[scaffold-models]   oauth_access_token.go（11 列，PK=id）
+[scaffold-models]   oauth_client.go（13 列，PK=id）
+[scaffold-models]   oauth_code.go（11 列，PK=id）
+[scaffold-models]   oauth_refresh_token.go（9 列，PK=id）
+[scaffold-models]   sys_menu.go（12 列，PK=id）
+[scaffold-models]   sys_role.go（10 列，PK=id）
+[scaffold-models]   sys_role_menu.go（2 列，PK=role_id+menu_id）
+[scaffold-models]   sys_user.go（10 列，PK=id）
+[scaffold-models]   tenant.go（6 列，PK=id）
+[scaffold-models]   tenant_application.go（6 列，PK=id）
+[scaffold-models]   tenant_member.go（8 列，PK=id）
+[scaffold-models]   tenant_member_role.go（2 列，PK=member_id+role_id）
+[scaffold-models] OK — 生成区与 HEAD 一致
+---
+SCAFFOLD_EXIT=0

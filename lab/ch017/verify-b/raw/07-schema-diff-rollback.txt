@@ -1,0 +1,3 @@
+DIFF_SCOPE: tables+columns_by_table+constraints_by_table+row_counts（剔除 captured_at/label）
+A=schema-diff/S2.json B=schema-diff/S4.json
+SCHEMA_DIFF_RESULT: IDENTICAL（S2 === S4，逐字段一致）

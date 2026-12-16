@@ -1,0 +1,125 @@
+[m0000] file=D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch017\verify-b\raw\migrations\0000_target_ddl.sql
+[m0000] statements_total=58 start=2026-12-16T14:50:25.996Z
+[m0000] stmt#1/58 start=2026-12-16T14:50:26.011Z first_line="CREATE TABLE IF NOT EXISTS 'oauth_access_token' ("
+[m0000] stmt#1 OK duration_ms=11 command=CREATE rowCount=n/a
+[m0000] stmt#2/58 start=2026-12-16T14:50:26.022Z first_line="CREATE TABLE IF NOT EXISTS 'oauth_client' ("
+[m0000] stmt#2 OK duration_ms=5 command=CREATE rowCount=n/a
+[m0000] stmt#3/58 start=2026-12-16T14:50:26.027Z first_line="-- 2026-09-13 修复：client_id 被 6 表 FK 引用（42830），必须是 UNIQUE CONSTRAINT 且"
+[m0000] stmt#3 OK duration_ms=2 command=ALTER rowCount=n/a
+[m0000] stmt#4/58 start=2026-12-16T14:50:26.030Z first_line="CREATE TABLE IF NOT EXISTS 'oauth_code' ("
+[m0000] stmt#4 OK duration_ms=4 command=CREATE rowCount=n/a
+[m0000] stmt#5/58 start=2026-12-16T14:50:26.034Z first_line="CREATE TABLE IF NOT EXISTS 'oauth_refresh_token' ("
+[m0000] stmt#5 OK duration_ms=86 command=CREATE rowCount=n/a
+[m0000] stmt#6/58 start=2026-12-16T14:50:26.120Z first_line="CREATE TABLE IF NOT EXISTS 'sys_menu' ("
+[m0000] stmt#6 OK duration_ms=4 command=CREATE rowCount=n/a
+[m0000] stmt#7/58 start=2026-12-16T14:50:26.124Z first_line="CREATE TABLE IF NOT EXISTS 'sys_role_menu' ("
+[m0000] stmt#7 OK duration_ms=3 command=CREATE rowCount=n/a
+[m0000] stmt#8/58 start=2026-12-16T14:50:26.127Z first_line="CREATE TABLE IF NOT EXISTS 'sys_role' ("
+[m0000] stmt#8 OK duration_ms=4 command=CREATE rowCount=n/a
+[m0000] stmt#9/58 start=2026-12-16T14:50:26.131Z first_line="CREATE TABLE IF NOT EXISTS 'sys_user' ("
+[m0000] stmt#9 OK duration_ms=4 command=CREATE rowCount=n/a
+[m0000] stmt#10/58 start=2026-12-16T14:50:26.135Z first_line="CREATE TABLE IF NOT EXISTS 'tenant_application' ("
+[m0000] stmt#10 OK duration_ms=4 command=CREATE rowCount=n/a
+[m0000] stmt#11/58 start=2026-12-16T14:50:26.139Z first_line="CREATE TABLE IF NOT EXISTS 'tenant_member_role' ("
+[m0000] stmt#11 OK duration_ms=4 command=CREATE rowCount=n/a
+[m0000] stmt#12/58 start=2026-12-16T14:50:26.143Z first_line="CREATE TABLE IF NOT EXISTS 'tenant_member' ("
+[m0000] stmt#12 OK duration_ms=7 command=CREATE rowCount=n/a
+[m0000] stmt#13/58 start=2026-12-16T14:50:26.150Z first_line="CREATE TABLE IF NOT EXISTS 'tenant' ("
+[m0000] stmt#13 OK duration_ms=4 command=CREATE rowCount=n/a
+[m0000] stmt#14/58 start=2026-12-16T14:50:26.154Z first_line="DO $$ BEGIN"
+[m0000] stmt#14 OK duration_ms=3 command=DO rowCount=n/a
+[m0000] stmt#15/58 start=2026-12-16T14:50:26.158Z first_line="DO $$ BEGIN"
+[m0000] stmt#15 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#16/58 start=2026-12-16T14:50:26.159Z first_line="DO $$ BEGIN"
+[m0000] stmt#16 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#17/58 start=2026-12-16T14:50:26.160Z first_line="DO $$ BEGIN"
+[m0000] stmt#17 OK duration_ms=2 command=DO rowCount=n/a
+[m0000] stmt#18/58 start=2026-12-16T14:50:26.162Z first_line="DO $$ BEGIN"
+[m0000] stmt#18 OK duration_ms=5 command=DO rowCount=n/a
+[m0000] stmt#19/58 start=2026-12-16T14:50:26.167Z first_line="DO $$ BEGIN"
+[m0000] stmt#19 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#20/58 start=2026-12-16T14:50:26.168Z first_line="DO $$ BEGIN"
+[m0000] stmt#20 OK duration_ms=2 command=DO rowCount=n/a
+[m0000] stmt#21/58 start=2026-12-16T14:50:26.170Z first_line="DO $$ BEGIN"
+[m0000] stmt#21 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#22/58 start=2026-12-16T14:50:26.172Z first_line="DO $$ BEGIN"
+[m0000] stmt#22 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#23/58 start=2026-12-16T14:50:26.173Z first_line="DO $$ BEGIN"
+[m0000] stmt#23 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#24/58 start=2026-12-16T14:50:26.174Z first_line="DO $$ BEGIN"
+[m0000] stmt#24 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#25/58 start=2026-12-16T14:50:26.175Z first_line="DO $$ BEGIN"
+[m0000] stmt#25 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#26/58 start=2026-12-16T14:50:26.176Z first_line="DO $$ BEGIN"
+[m0000] stmt#26 OK duration_ms=3 command=DO rowCount=n/a
+[m0000] stmt#27/58 start=2026-12-16T14:50:26.179Z first_line="DO $$ BEGIN"
+[m0000] stmt#27 OK duration_ms=2 command=DO rowCount=n/a
+[m0000] stmt#28/58 start=2026-12-16T14:50:26.181Z first_line="DO $$ BEGIN"
+[m0000] stmt#28 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#29/58 start=2026-12-16T14:50:26.182Z first_line="DO $$ BEGIN"
+[m0000] stmt#29 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#30/58 start=2026-12-16T14:50:26.183Z first_line="DO $$ BEGIN"
+[m0000] stmt#30 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#31/58 start=2026-12-16T14:50:26.184Z first_line="DO $$ BEGIN"
+[m0000] stmt#31 OK duration_ms=3 command=DO rowCount=n/a
+[m0000] stmt#32/58 start=2026-12-16T14:50:26.187Z first_line="DO $$ BEGIN"
+[m0000] stmt#32 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#33/58 start=2026-12-16T14:50:26.188Z first_line="DO $$ BEGIN"
+[m0000] stmt#33 OK duration_ms=1 command=DO rowCount=n/a
+[m0000] stmt#34/58 start=2026-12-16T14:50:26.189Z first_line="DO $$ BEGIN"
+[m0000] stmt#34 OK duration_ms=2 command=DO rowCount=n/a
+[m0000] stmt#35/58 start=2026-12-16T14:50:26.191Z first_line="CREATE UNIQUE INDEX IF NOT EXISTS 'uk_access_token_id' ON 'oauth_access_token' USING btree ('token_id');"
+[m0000] stmt#35 OK duration_ms=2 command=CREATE rowCount=n/a
+[m0000] stmt#36/58 start=2026-12-16T14:50:26.193Z first_line="CREATE INDEX IF NOT EXISTS 'idx_access_token_user_tenant' ON 'oauth_access_token' USING btree ('user_id','tenant_id');"
+[m0000] stmt#36 OK duration_ms=2 command=CREATE rowCount=n/a
+[m0000] stmt#37/58 start=2026-12-16T14:50:26.195Z first_line="CREATE INDEX IF NOT EXISTS 'idx_access_token_expires' ON 'oauth_access_token' USING btree ('expires_at');"
+[m0000] stmt#37 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#38/58 start=2026-12-16T14:50:26.196Z first_line="CREATE UNIQUE INDEX IF NOT EXISTS 'uk_oauth_code' ON 'oauth_code' USING btree ('code');"
+[m0000] stmt#38 OK duration_ms=2 command=CREATE rowCount=n/a
+[m0000] stmt#39/58 start=2026-12-16T14:50:26.198Z first_line="CREATE INDEX IF NOT EXISTS 'idx_oauth_code_expires' ON 'oauth_code' USING btree ('expires_at');"
+[m0000] stmt#39 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#40/58 start=2026-12-16T14:50:26.199Z first_line="CREATE INDEX IF NOT EXISTS 'idx_oauth_code_client_user_tenant' ON 'oauth_code' USING btree ('client_id','user_id','tenan"
+[m0000] stmt#40 OK duration_ms=2 command=CREATE rowCount=n/a
+[m0000] stmt#41/58 start=2026-12-16T14:50:26.201Z first_line="CREATE UNIQUE INDEX IF NOT EXISTS 'uk_refresh_token' ON 'oauth_refresh_token' USING btree ('refresh_token');"
+[m0000] stmt#41 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#42/58 start=2026-12-16T14:50:26.202Z first_line="CREATE INDEX IF NOT EXISTS 'idx_refresh_token_access_id' ON 'oauth_refresh_token' USING btree ('access_token_id');"
+[m0000] stmt#42 OK duration_ms=2 command=CREATE rowCount=n/a
+[m0000] stmt#43/58 start=2026-12-16T14:50:26.204Z first_line="CREATE INDEX IF NOT EXISTS 'idx_refresh_token_user_tenant' ON 'oauth_refresh_token' USING btree ('user_id','tenant_id');"
+[m0000] stmt#43 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#44/58 start=2026-12-16T14:50:26.205Z first_line="CREATE INDEX IF NOT EXISTS 'idx_sys_menu_client_parent' ON 'sys_menu' USING btree ('client_id','parent_id');"
+[m0000] stmt#44 OK duration_ms=2 command=CREATE rowCount=n/a
+[m0000] stmt#45/58 start=2026-12-16T14:50:26.207Z first_line="CREATE INDEX IF NOT EXISTS 'idx_sys_menu_client_type' ON 'sys_menu' USING btree ('client_id','type');"
+[m0000] stmt#45 OK duration_ms=2 command=CREATE rowCount=n/a
+[m0000] stmt#46/58 start=2026-12-16T14:50:26.210Z first_line="CREATE INDEX IF NOT EXISTS 'idx_sys_role_menu_menu_id' ON 'sys_role_menu' USING btree ('menu_id');"
+[m0000] stmt#46 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#47/58 start=2026-12-16T14:50:26.211Z first_line="CREATE UNIQUE INDEX IF NOT EXISTS 'uk_tenant_client_role_code' ON 'sys_role' USING btree ('tenant_id','client_id','role_"
+[m0000] stmt#47 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#48/58 start=2026-12-16T14:50:26.213Z first_line="CREATE INDEX IF NOT EXISTS 'idx_sys_role_tenant_client' ON 'sys_role' USING btree ('tenant_id','client_id');"
+[m0000] stmt#48 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#49/58 start=2026-12-16T14:50:26.214Z first_line="CREATE UNIQUE INDEX IF NOT EXISTS 'uk_sys_user_username' ON 'sys_user' USING btree ('username');"
+[m0000] stmt#49 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#50/58 start=2026-12-16T14:50:26.215Z first_line="CREATE UNIQUE INDEX IF NOT EXISTS 'uk_sys_user_email' ON 'sys_user' USING btree ('email');"
+[m0000] stmt#50 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#51/58 start=2026-12-16T14:50:26.216Z first_line="CREATE UNIQUE INDEX IF NOT EXISTS 'uk_sys_user_mobile' ON 'sys_user' USING btree ('mobile');"
+[m0000] stmt#51 OK duration_ms=2 command=CREATE rowCount=n/a
+[m0000] stmt#52/58 start=2026-12-16T14:50:26.218Z first_line="CREATE UNIQUE INDEX IF NOT EXISTS 'uk_tenant_client' ON 'tenant_application' USING btree ('tenant_id','client_id');"
+[m0000] stmt#52 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#53/58 start=2026-12-16T14:50:26.219Z first_line="CREATE INDEX IF NOT EXISTS 'idx_tenant_application_client_id' ON 'tenant_application' USING btree ('client_id');"
+[m0000] stmt#53 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#54/58 start=2026-12-16T14:50:26.220Z first_line="CREATE INDEX IF NOT EXISTS 'idx_tenant_member_role_role_id' ON 'tenant_member_role' USING btree ('role_id');"
+[m0000] stmt#54 OK duration_ms=2 command=CREATE rowCount=n/a
+[m0000] stmt#55/58 start=2026-12-16T14:50:26.222Z first_line="CREATE UNIQUE INDEX IF NOT EXISTS 'uk_tenant_user' ON 'tenant_member' USING btree ('tenant_id','user_id');"
+[m0000] stmt#55 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#56/58 start=2026-12-16T14:50:26.223Z first_line="CREATE INDEX IF NOT EXISTS 'idx_tenant_member_user_id' ON 'tenant_member' USING btree ('user_id');"
+[m0000] stmt#56 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#57/58 start=2026-12-16T14:50:26.224Z first_line="CREATE INDEX IF NOT EXISTS 'idx_tenant_member_tenant_id' ON 'tenant_member' USING btree ('tenant_id');"
+[m0000] stmt#57 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] stmt#58/58 start=2026-12-16T14:50:26.225Z first_line="CREATE UNIQUE INDEX IF NOT EXISTS 'uk_tenant_key' ON 'tenant' USING btree ('tenant_key');"
+[m0000] stmt#58 OK duration_ms=1 command=CREATE rowCount=n/a
+[m0000] done=2026-12-16T14:50:26.280Z —— schema diff（before→after）
+TABLES_ADDED: ["oauth_access_token","oauth_client","oauth_code","oauth_refresh_token","sys_menu","sys_role","sys_role_menu","sys_user","tenant","tenant_application","tenant_member","tenant_member_role"]
+TABLES_REMOVED: []
+COLUMNS_ADDED: []
+COLUMNS_REMOVED: []
+COLUMNS_CHANGED: []
+AFFECTED_TABLES: ["oauth_access_token","oauth_client","oauth_code","oauth_refresh_token","sys_menu","sys_role","sys_role_menu","sys_user","tenant","tenant_application","tenant_member","tenant_member_role"]

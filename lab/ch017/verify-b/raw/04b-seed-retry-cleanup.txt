@@ -1,0 +1,1 @@
+CLEANUP sys_user_deleted=3 tenant_deleted=2

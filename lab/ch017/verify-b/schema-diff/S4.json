@@ -1,0 +1,902 @@
+{
+ "label": "S4",
+ "captured_at": "2026-12-16T14:52:37.048Z",
+ "tables": [
+  "oauth_access_token",
+  "oauth_client",
+  "oauth_code",
+  "oauth_refresh_token",
+  "sys_menu",
+  "sys_role",
+  "sys_role_menu",
+  "sys_user",
+  "tenant",
+  "tenant_application",
+  "tenant_member",
+  "tenant_member_role"
+ ],
+ "columns_by_table": {
+  "oauth_access_token": [
+   {
+    "name": "id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "uuid_generate_v4()"
+   },
+   {
+    "name": "token_id",
+    "pos": 2,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "access_token",
+    "pos": 3,
+    "type": "text",
+    "udt": "text",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "client_id",
+    "pos": 4,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "pos": 5,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "tenant_id",
+    "pos": 6,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "scope",
+    "pos": 7,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "token_type",
+    "pos": 8,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": "'Bearer'::character varying"
+   },
+   {
+    "name": "expires_at",
+    "pos": 9,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "revoked",
+    "pos": 10,
+    "type": "boolean",
+    "udt": "bool",
+    "nullable": "NO",
+    "default": "false"
+   },
+   {
+    "name": "created_at",
+    "pos": 11,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   }
+  ],
+  "oauth_client": [
+   {
+    "name": "id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "uuid_generate_v4()"
+   },
+   {
+    "name": "client_id",
+    "pos": 2,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "client_secret",
+    "pos": 3,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "client_name",
+    "pos": 4,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "grant_types",
+    "pos": 5,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "redirect_uris",
+    "pos": 6,
+    "type": "text",
+    "udt": "text",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "scopes",
+    "pos": 7,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "access_token_validity",
+    "pos": 8,
+    "type": "integer",
+    "udt": "int4",
+    "nullable": "NO",
+    "default": "7200"
+   },
+   {
+    "name": "refresh_token_validity",
+    "pos": 9,
+    "type": "integer",
+    "udt": "int4",
+    "nullable": "NO",
+    "default": "2592000"
+   },
+   {
+    "name": "auto_approve",
+    "pos": 10,
+    "type": "boolean",
+    "udt": "bool",
+    "nullable": "NO",
+    "default": "false"
+   },
+   {
+    "name": "status",
+    "pos": 11,
+    "type": "smallint",
+    "udt": "int2",
+    "nullable": "NO",
+    "default": "1"
+   },
+   {
+    "name": "created_at",
+    "pos": 12,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   },
+   {
+    "name": "updated_at",
+    "pos": 13,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   }
+  ],
+  "oauth_code": [
+   {
+    "name": "id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "uuid_generate_v4()"
+   },
+   {
+    "name": "code",
+    "pos": 2,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "client_id",
+    "pos": 3,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "pos": 4,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "tenant_id",
+    "pos": 5,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "redirect_uri",
+    "pos": 6,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "scope",
+    "pos": 7,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "code_challenge",
+    "pos": 8,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "code_challenge_method",
+    "pos": 9,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "expires_at",
+    "pos": 10,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "pos": 11,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   }
+  ],
+  "oauth_refresh_token": [
+   {
+    "name": "id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "uuid_generate_v4()"
+   },
+   {
+    "name": "refresh_token",
+    "pos": 2,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "access_token_id",
+    "pos": 3,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "client_id",
+    "pos": 4,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "pos": 5,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "tenant_id",
+    "pos": 6,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "expires_at",
+    "pos": 7,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "revoked",
+    "pos": 8,
+    "type": "boolean",
+    "udt": "bool",
+    "nullable": "NO",
+    "default": "false"
+   },
+   {
+    "name": "created_at",
+    "pos": 9,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   }
+  ],
+  "sys_menu": [
+   {
+    "name": "id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "uuid_generate_v4()"
+   },
+   {
+    "name": "client_id",
+    "pos": 2,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "parent_id",
+    "pos": 3,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "'00000000-0000-0000-0000-000000000000'::uuid"
+   },
+   {
+    "name": "title",
+    "pos": 4,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "type",
+    "pos": 5,
+    "type": "smallint",
+    "udt": "int2",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "path",
+    "pos": 6,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "component",
+    "pos": 7,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "perms",
+    "pos": 8,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "icon",
+    "pos": 9,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "sort_order",
+    "pos": 10,
+    "type": "integer",
+    "udt": "int4",
+    "nullable": "NO",
+    "default": "0"
+   },
+   {
+    "name": "status",
+    "pos": 11,
+    "type": "smallint",
+    "udt": "int2",
+    "nullable": "NO",
+    "default": "1"
+   },
+   {
+    "name": "created_at",
+    "pos": 12,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   }
+  ],
+  "sys_role": [
+   {
+    "name": "id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "uuid_generate_v4()"
+   },
+   {
+    "name": "tenant_id",
+    "pos": 2,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "client_id",
+    "pos": 3,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "role_code",
+    "pos": 4,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "role_name",
+    "pos": 5,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "description",
+    "pos": 6,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "is_preset",
+    "pos": 7,
+    "type": "boolean",
+    "udt": "bool",
+    "nullable": "NO",
+    "default": "false"
+   },
+   {
+    "name": "status",
+    "pos": 8,
+    "type": "smallint",
+    "udt": "int2",
+    "nullable": "NO",
+    "default": "1"
+   },
+   {
+    "name": "created_at",
+    "pos": 9,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   },
+   {
+    "name": "updated_at",
+    "pos": 10,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   }
+  ],
+  "sys_role_menu": [
+   {
+    "name": "role_id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "menu_id",
+    "pos": 2,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   }
+  ],
+  "sys_user": [
+   {
+    "name": "id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "uuid_generate_v4()"
+   },
+   {
+    "name": "username",
+    "pos": 2,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "password",
+    "pos": 3,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "email",
+    "pos": 4,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "mobile",
+    "pos": 5,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "status",
+    "pos": 6,
+    "type": "smallint",
+    "udt": "int2",
+    "nullable": "NO",
+    "default": "1"
+   },
+   {
+    "name": "created_at",
+    "pos": 7,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   },
+   {
+    "name": "updated_at",
+    "pos": 8,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   }
+  ],
+  "tenant": [
+   {
+    "name": "id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "uuid_generate_v4()"
+   },
+   {
+    "name": "tenant_key",
+    "pos": 2,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "name",
+    "pos": 3,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "status",
+    "pos": 4,
+    "type": "smallint",
+    "udt": "int2",
+    "nullable": "NO",
+    "default": "1"
+   },
+   {
+    "name": "created_at",
+    "pos": 5,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   },
+   {
+    "name": "updated_at",
+    "pos": 6,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   }
+  ],
+  "tenant_application": [
+   {
+    "name": "id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "uuid_generate_v4()"
+   },
+   {
+    "name": "tenant_id",
+    "pos": 2,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "client_id",
+    "pos": 3,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "status",
+    "pos": 4,
+    "type": "smallint",
+    "udt": "int2",
+    "nullable": "NO",
+    "default": "1"
+   },
+   {
+    "name": "expire_time",
+    "pos": 5,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "pos": 6,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   }
+  ],
+  "tenant_member": [
+   {
+    "name": "id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": "uuid_generate_v4()"
+   },
+   {
+    "name": "tenant_id",
+    "pos": 2,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "pos": 3,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "member_name",
+    "pos": 4,
+    "type": "character varying",
+    "udt": "varchar",
+    "nullable": "YES",
+    "default": null
+   },
+   {
+    "name": "is_owner",
+    "pos": 5,
+    "type": "boolean",
+    "udt": "bool",
+    "nullable": "NO",
+    "default": "false"
+   },
+   {
+    "name": "status",
+    "pos": 6,
+    "type": "smallint",
+    "udt": "int2",
+    "nullable": "NO",
+    "default": "1"
+   },
+   {
+    "name": "created_at",
+    "pos": 7,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   },
+   {
+    "name": "updated_at",
+    "pos": 8,
+    "type": "timestamp with time zone",
+    "udt": "timestamptz",
+    "nullable": "NO",
+    "default": "CURRENT_TIMESTAMP"
+   }
+  ],
+  "tenant_member_role": [
+   {
+    "name": "member_id",
+    "pos": 1,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   },
+   {
+    "name": "role_id",
+    "pos": 2,
+    "type": "uuid",
+    "udt": "uuid",
+    "nullable": "NO",
+    "default": null
+   }
+  ]
+ },
+ "constraints_by_table": {
+  "oauth_access_token": {
+   "CHECK": 8,
+   "FOREIGN KEY": 3,
+   "PRIMARY KEY": 1
+  },
+  "oauth_client": {
+   "CHECK": 12,
+   "PRIMARY KEY": 1,
+   "UNIQUE": 1
+  },
+  "oauth_code": {
+   "CHECK": 7,
+   "FOREIGN KEY": 3,
+   "PRIMARY KEY": 1
+  },
+  "oauth_refresh_token": {
+   "CHECK": 7,
+   "FOREIGN KEY": 4,
+   "PRIMARY KEY": 1
+  },
+  "sys_menu": {
+   "CHECK": 8,
+   "FOREIGN KEY": 1,
+   "PRIMARY KEY": 1
+  },
+  "sys_role": {
+   "CHECK": 9,
+   "FOREIGN KEY": 2,
+   "PRIMARY KEY": 1
+  },
+  "sys_role_menu": {
+   "CHECK": 2,
+   "FOREIGN KEY": 2,
+   "PRIMARY KEY": 1
+  },
+  "sys_user": {
+   "CHECK": 6,
+   "PRIMARY KEY": 1
+  },
+  "tenant": {
+   "CHECK": 6,
+   "PRIMARY KEY": 1
+  },
+  "tenant_application": {
+   "CHECK": 5,
+   "FOREIGN KEY": 2,
+   "PRIMARY KEY": 1
+  },
+  "tenant_member": {
+   "CHECK": 7,
+   "FOREIGN KEY": 2,
+   "PRIMARY KEY": 1
+  },
+  "tenant_member_role": {
+   "CHECK": 2,
+   "FOREIGN KEY": 2,
+   "PRIMARY KEY": 1
+  }
+ },
+ "row_counts": {
+  "oauth_access_token": 0,
+  "oauth_client": 1,
+  "oauth_code": 0,
+  "oauth_refresh_token": 0,
+  "sys_menu": 0,
+  "sys_role": 1,
+  "sys_role_menu": 0,
+  "sys_user": 3,
+  "tenant": 2,
+  "tenant_application": 0,
+  "tenant_member": 0,
+  "tenant_member_role": 0
+ }
+}

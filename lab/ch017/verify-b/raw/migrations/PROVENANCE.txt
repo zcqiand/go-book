@@ -1,0 +1,36 @@
+shared_HEAD=47ad8c1c93b8e4818c155a96abdac4bdffd0eae8
+extract_cmd: git -c core.autocrlf=false show HEAD:drizzle/<file> > <file>
+=== _journal.json (verbatim, git show HEAD:drizzle/meta/_journal.json)
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1788784584322,
+      "tag": "0000_target_ddl",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1788796171755,
+      "tag": "0001_colorful_sugar_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1788802124331,
+      "tag": "0002_typical_reaper",
+      "breakpoints": true
+    }
+  ]
+}d0f5c07f7fd39a925112b45ff723ee5b80f3566b4ea9bd9d7ab5680ff668def7 *D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch017/verify-b/raw/migrations/0000_target_ddl.sql
+9397ef19408d475397859e942767bc240365fd7d24b49a8ba1e62eeac9904507 *D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch017/verify-b/raw/migrations/0001_colorful_sugar_man.sql
+99e3b632a702f95749603968b9bd956e8e992a5d78028add8067f72757d79c71 *D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch017/verify-b/raw/migrations/0002_typical_reaper.sql
+=== RE-ANCHOR 2026-12-16（编排层裁决：真源=shared tag v0.3.9-20260924）
+tag_commit=1566a928b2f0ce36deb063818e6d1cfba16d37c7
+re-extract cmd: git -c core.autocrlf=false show v0.3.9-20260924:drizzle/<file> > <file>
+blob note: 3 SQL + _journal.json 与 HEAD 47ad8c1c 逐字节 SAME（git ls-tree 对拍）

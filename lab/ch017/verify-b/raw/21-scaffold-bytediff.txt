@@ -1,0 +1,16 @@
+# 生成 entity 三方字节对拍：tag blob ↔ 快照实件 ↔ scratch 再生成件
+date: 2026-12-16T22:53:19+08:00
+---
+MATCH internal/gen/entity/oauth_access_token.go sha256=307140dd22e1979f28cdc6ae483dadd956b3593abf696f65d21f87939228cdce
+MATCH internal/gen/entity/oauth_client.go sha256=c389cde0eb3419b8db91851a186537b541ab17e3fe0a7e50da51a23975ef4108
+MATCH internal/gen/entity/oauth_code.go sha256=57cb0a6ac3be752229bed3754fa7f3b050fb430fcf3c23647b3e29e8d5e30b32
+MATCH internal/gen/entity/oauth_refresh_token.go sha256=33d527dd8cfd8dfa3b4753c858279f7966e816801313af717a9542857ce2a06b
+MATCH internal/gen/entity/sys_menu.go sha256=bfd450e3ec26fec3204ba91ede3d5a4084d7c37bad0eac2bbd53702b723a953e
+MATCH internal/gen/entity/sys_role.go sha256=f86818756de49687984994f60199b1893ae249b179706f13e5b0c399778aba05
+MATCH internal/gen/entity/sys_role_menu.go sha256=8a3b6db647c9a17fa343969ad5978b442b9c0b66a5f6623e7aad60a35c9fd349
+MATCH internal/gen/entity/sys_user.go sha256=8959295f2cdc2e5a0c24e0f6d8aa3e791089d529e8a227848966d9da9e7d49d7
+MATCH internal/gen/entity/tenant.go sha256=3edda5271f67146d9d03939b870a3b858bf31e18e4c0bf85d110f64cf14c9247
+MATCH internal/gen/entity/tenant_application.go sha256=5562460a647f4006791a94f3ef213a93aa4099048606a0a282ec7f81c54677d8
+MATCH internal/gen/entity/tenant_member.go sha256=c63b9fd6f6bd30af0c1a5e3380013ee185248d8539b2958f7d80574776941007
+MATCH internal/gen/entity/tenant_member_role.go sha256=b632d914db02ee933ae2711b2b9c83db2d94a1e82da675b9d6d27bd58fea3a82
+ENTITY_MATCH: 12/12

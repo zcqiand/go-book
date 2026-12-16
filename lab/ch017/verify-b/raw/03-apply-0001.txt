@@ -1,0 +1,11 @@
+[m0001] file=D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch017\verify-b\raw\migrations\0001_colorful_sugar_man.sql
+[m0001] statements_total=1 start=2026-12-16T14:50:26.815Z
+[m0001] stmt#1/1 start=2026-12-16T14:50:26.831Z first_line="-- 2026-09-13 no-op：本迁移原为 uk_oauth_client_id 的 INDEX→CONSTRAINT 换形。"
+[m0001] stmt#1 SKIP comment-only（无可执行内容，no-op）
+[m0001] done=2026-12-16T14:50:26.839Z —— schema diff（before→after）
+TABLES_ADDED: []
+TABLES_REMOVED: []
+COLUMNS_ADDED: []
+COLUMNS_REMOVED: []
+COLUMNS_CHANGED: []
+AFFECTED_TABLES: []

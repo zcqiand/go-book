@@ -1,0 +1,10 @@
+# ch017 B 臂快照对拍实录
+date: 2026-12-16T22:49:10+08:00
+command: git -c core.autocrlf=false archive v0.2.6-20261215 | tar -x -C lab/ch017/saas-baseline-b
+tag_commit: acd71a740df7769f710baa144d102078efb3d4be
+---
+TREE_FILES_TOTAL: 152
+TREE_MISMATCH: 0
+TREE-MATCH: 152/152
+go.mod sha256: 9074a1e6330a59a75f5f859d0a27df4a36ec8cf28b251656f4ad7d43c6aa411e *D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch017/saas-baseline-b/go.mod
+go.mod first line: module saas-identity-platform-go

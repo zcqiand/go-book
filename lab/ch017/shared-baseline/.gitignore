@@ -1,0 +1,25 @@
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+generated/ts/
+generated/java/
+generated/csharp/
+.state/trace.json
+.state/gate.json
+
+# Claude 临时文件
+.claude/
+.superpowers/
+
+# Ad-hoc debug script + suite handoff snapshot（不入仓，详见 review 2026-09-08）
+__inspect.mjs
+handoff.json
+
+# env 真值（2026-08-28 语义：gitignored，与前端仓对齐；test/example 是进仓契约不含 secret）
+.env.production
+.env.local
+
+# 生产备份 JSON（本地快照，绝不入库 —— 2026-09-13 误扫事故）
+saas_prod-backup-*.json

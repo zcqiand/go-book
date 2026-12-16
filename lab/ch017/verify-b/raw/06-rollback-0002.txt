@@ -1,0 +1,13 @@
+[rollback-0002] file=D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch017\verify-b\rollback_0002.sql
+[rollback-0002] statements_total=2 start=2026-12-16T14:52:36.620Z
+[rollback-0002] stmt#1/2 start=2026-12-16T14:52:36.649Z first_line="-- rollback_0002.sql — 0002_typical_reaper 的手工逆序回滚 DDL（B 臂回滚演练件）"
+[rollback-0002] stmt#1 OK duration_ms=25 command=ALTER rowCount=n/a
+[rollback-0002] stmt#2/2 start=2026-12-16T14:52:36.675Z first_line="ALTER TABLE 'sys_user' DROP COLUMN 'failed_attempts';"
+[rollback-0002] stmt#2 OK duration_ms=10 command=ALTER rowCount=n/a
+[rollback-0002] done=2026-12-16T14:52:36.700Z —— schema diff（before→after）
+TABLES_ADDED: []
+TABLES_REMOVED: []
+COLUMNS_ADDED: []
+COLUMNS_REMOVED: ["sys_user.failed_attempts","sys_user.locked_until"]
+COLUMNS_CHANGED: []
+AFFECTED_TABLES: ["sys_user"]

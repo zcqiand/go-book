@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "project": "saas-identity-platform-shared",
+  "current_task": "2026-09-19 family-leftovers wave 收口（Task 6）：--all 三轮未获绿（全部环境注入类红），待带 canonical env 复跑归位",
+  "last_session_at": "2026-09-19",
+  "done": [
+    "Round 4-5：文档基线补齐（REQ-2026-023 审计/REQ-2026-024 切租户+邀请/REQ-2026-025 菜单结构 3 个新 REQ；docs/design/ 下 5 个设计 doc 含 flow-function-map.md canonical for orphan_whitelist）",
+    "Round 6：function-tree.md 硬规则 §5 新增「改状态前先读 TSP routes + SQL migrations」防下次集体 stale",
+    "Round 7-8：68 行「（说明待补」→ TSP 真源描述补全（含跨多轮 sha-binding 续批 M00.M03→M04.M09→M09.F02 兜底）",
+    "Round 9-10：spec §4 上线口径合规审计 + 批量 promote（56 ID 含 1 label fix M05.F01.I02 仅前端→前端+后端；L5 fail 兜底 3 facing-user ID 回退开发中等 @entry）",
+    "9/8 TypeSpec 全面对齐 schema-first 12 表（796a551 后续）：删 4 个废弃 model+route（api-key/audit-event/tenant-api-keys/tenant-audit）、重命名 7 个 model 文件名（role→sys-role、user→sys-user、menu→sys-menu、membership→tenant-member、app→oauth-client、role-menu-grant→sys-role-menu）、model 名归一（User→SysUser / Menu→SysMenu / Role→SysRole / RoleMenuGrant→SysRoleMenu / MemberRoleGrant→TenantMemberRole / 删 App extends OAuthClient 别名 / MembershipStatus→TenantMemberStatus）、URL path 3 处改（/admin/apps→/admin/oauth-clients、/apps→/oauth-clients、/tenants/{id}/applications→/tenants/{id}/tenant-applications）、删重复 tsp/main.tsp、src/db/schema.ts 顶部加 TS↔DB 映射注释、tests/snapshots/openapi.test.ts 锁定新 path/op 名；build/lint/typecheck/test 全绿（8/9 passed，drizzle.replay inert skip）",
+    "gate 全绿：L0/L0.no_fallback/L0.5/L1/L3/L4/L5 PASS（100 功能条目，引用完整）；状态分布：~50 已上线 / ~32 开发中 / 4 已废弃 / 2 规划",
+    "Task 6：三轮红全部定性为环境注入类（记录于 task-wave-close-report.md §一）"
+  ],
+  "next": [
+    "带 DATABASE_URL=postgresql://postgres:***@100.79.128.25:5432/saas_test 复跑 full gate 归位（可与下一次 marker/bump 批合并）"
+  ],
+  "open_questions": [
+    "_suite L1+L2 ruff E501 失败：scripts/checks/_alignment.py 已有 cross_repo_test_refs 函数的 ~120 行 diff（pre-existing，不是本 session 引入）；ruff format 已试但 format 不能消 E501 长行，要手工折行或加 # noqa",
+    "saas-aspnetcore L2 MSB3027 失败：stale Saas.Identity.AspNetCore.exe 被 PID 20288 锁——dev server 残留进程；杀进程前需确认是不是用户/同事在跑的，memory `aspnetcore-stale-dll-trap` 有记录",
+    "gate --all 跑 lab-aspnetcore / lab-contract-test / lab-nextjs 时返回 FAIL 但单跑 PASS：怀疑 Python UnicodeDecodeError 在并发 reader thread 里打断输出捕获；底层 gate 实际过了——单跑可证",
+    "软告警 96 条都是 promote 后的真信号：46 已上线无设计映射 + 20 已上线无测试引用 + 27 已上线不在任何流程 + 3 开发中无 UI 入口；要消需要文档+测试+流程图 3 维工作，每个仓 1-2h"
+  ],
+  "dont": [
+    "不要再手补第二轮 tree-change 提 32 项 M04-M09——上次 35 项过了 sha 绑定 → 后续 batch hook 拒。token 烧毁机制决定「令牌 = 一次批」，每批 ≤ 30 + 单独 --approve",
+    "不要再 promote 前不查 _alignment.py:387 unreachable_shipped 列表——facing-user 缺 @entry 直接 L5 FAIL。spec §4 「已上线」 ≠ 7/7 仓实现齐，还要求 UI 真能点到",
+    "不要再用 file path 当 spec §4 7/7 证据：nextjs-fe `app/tenants/page.tsx` URL /tenjs 但调用后端 /admin/tenants，前端路由 ≠ 后端路由，**且消费者仓自己的 function-tree 状态才是真信号**。要 grep orval 钩子调用 + 跑 `python scripts/check_align.py --matrix` 看「分叉?」列",
+    "不要再单跑各仓 gate 全绿就以为 --all 也绿：lab-aspnetcore / lab-contract-test / lab-nextjs 在 --all 并行里被 UnicodeDecodeError 打断输出捕获假性 FAIL——这是 harness 并发 bug，跟业务代码无关，但下次跑全量要用 `2>&1 | grep '^### '` 二次确认",
+    "不要再把 `parity-matrix.md` 当诊断副产品：它是 ADR-0002 防假绿真相源，BASE promote 后必跑一次确认 6 仓分叉=0 再 commit",
+    "不要再让 flow-* 命名的设计文件被 design_refs 漏扫：_alignment.py 用 `if 'flow' in f.name` 拆分 flow_refs vs design_refs；canonical 流程图只能叫 flow-function-map.md，其他设计 doc 避开 flow 字样",
+    "不要再在 spec §4 「前端+后端」promote 时把 type=查询 的 ID 也带上：M00.F02.I01/I02 + M09.F01.I01 都因没 @entry 被 L5 fail，得先回退",
+    "不要再 `_alignment.py` 的 sha-binding 行为里赌「单 Edit 不会破 token」——只有并行批能扛一次 hash，多批必破",
+    "seed-db.test 跟随 DATABASE_URL：连 lab_test 必红（缺 saas 表）——别再把这当仓红"
+  ],
+  "last_gate_passed_at": "2026-09-07T22:30+08:00 (saas-shared: L0/L0.no_fallback/L0.5/L1/L3/L4/L5 全绿, 100 项, 软告警 96)",
+  "active_branch": "master",
+  "ahead_of_origin": "0",
+  "last_session_summary": "R1 缺 PG_* fail-fast（L4.db.idempotent exit 2）；R2/R3 L4 测试 FAIL=seed-db.test.ts:39 跟随 DATABASE_URL 连 lab_test 缺 saas 表。非本仓代码红；本轮未单独带 saas_test 复跑"
+}
