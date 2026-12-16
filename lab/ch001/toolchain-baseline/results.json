@@ -1,0 +1,51 @@
+[
+  {
+    "step": "env_go_version",
+    "cmd": "go version",
+    "exit_code": 0,
+    "seconds": null,
+    "note": "go1.27.3 windows/amd64；非 1.26.x（pitch 预期口径），按任务卡记录实际版本为准，未装新工具链"
+  },
+  {
+    "step": "setup_schema_bootstrap",
+    "cmd": "python _work/_ch001_pg_setup.py（psycopg2 建库+灌 shared DDL）",
+    "exit_code": 0,
+    "seconds": null,
+    "note": "127.0.0.1:54321 隔离库 x029_ch001_verify；uuid-ossp 扩展 + drizzle/0000_target_ddl.sql（shared 仓 4bd07fc re-baseline，与 v0.2.6 tag 同批，12-10 后零变更）；建表 26 张（CI 注释「24 表」为旧口径）"
+  },
+  {
+    "step": "mod_download",
+    "cmd": "go mod download",
+    "exit_code": 0,
+    "seconds": 0.3,
+    "note": "工具链初始化；语义=go clean -cache 后首跑（build cache 已清）；GOMODCACHE 预热（本机开发仓已有依赖），故近零耗时"
+  },
+  {
+    "step": "build",
+    "cmd": "go build ./...",
+    "exit_code": 0,
+    "seconds": 25.8,
+    "note": "最慢一步；冷 build cache 全量编译"
+  },
+  {
+    "step": "vet",
+    "cmd": "go vet ./...",
+    "exit_code": 0,
+    "seconds": 10.4,
+    "note": "静态检查全过"
+  },
+  {
+    "step": "test",
+    "cmd": "go test ./...（DATABASE_URL 指向 x029_ch001_verify）",
+    "exit_code": 0,
+    "seconds": 50.8,
+    "note": "16 包=10 ok+6 无测试文件，0 FAIL；-v 复核：顶层测试 130 PASS + 9 子测试 PASS，0 FAIL 0 SKIP（-v 重跑仅用于计数，未改动计时读数）"
+  },
+  {
+    "step": "goproxy_check",
+    "cmd": "go env GOPROXY",
+    "exit_code": 0,
+    "seconds": null,
+    "note": "现值 https://goproxy.cn,direct（非默认 proxy.golang.org），任务卡对照组条件不触发，未做镜像对照"
+  }
+]

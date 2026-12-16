@@ -3,3 +3,5 @@ src/代码清单*
 *.exe
 lab/**/bin/
 lab/**/obj/
+lab/**/*.exe
+lab/**/*.log
