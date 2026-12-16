@@ -1,0 +1,14 @@
+# ch024 observe 工程 构建与测试记录（offline：GOPROXY=off GOFLAGS=-mod=readonly）
+
+$ go build ./...
+BUILD_OK
+
+$ go vet ./...
+VET_OK
+
+$ go test ./...
+?   	x029-ch024-observe/cmd/drilld	[no test files]
+?   	x029-ch024-observe/cmd/seeddb	[no test files]
+ok  	x029-ch024-observe/observeadmin	(cached)
+?   	x029-ch024-observe/seeder	[no test files]
+ok  	x029-ch024-observe/slogkit	(cached)

@@ -1,0 +1,60 @@
+goroutine profile: total 6
+1 @ 0x7ff77b6d47f1 0x7ff77b716f7d 0x7ff77b99ff51 0x7ff77b99fc25 0x7ff77b99cb89 0x7ff77b9b6c14 0x7ff77b9b765c 0x7ff77b960549 0x7ff77b9620cf 0x7ff77b97ef2e 0x7ff77b95e8bc 0x7ff77b71f181
+#	0x7ff77b99ff50	runtime/pprof.writeRuntimeProfile+0xb0	C:/Users/Administrator/scoop/apps/go/current/src/runtime/pprof/pprof.go:848
+#	0x7ff77b99fc24	runtime/pprof.writeGoroutine+0x44	C:/Users/Administrator/scoop/apps/go/current/src/runtime/pprof/pprof.go:781
+#	0x7ff77b99cb88	runtime/pprof.(*Profile).WriteTo+0x148	C:/Users/Administrator/scoop/apps/go/current/src/runtime/pprof/pprof.go:405
+#	0x7ff77b9b6c13	net/http/pprof.handler.ServeHTTP+0x553	C:/Users/Administrator/scoop/apps/go/current/src/net/http/pprof/pprof.go:272
+#	0x7ff77b9b765b	net/http/pprof.Index+0xdb		C:/Users/Administrator/scoop/apps/go/current/src/net/http/pprof/pprof.go:391
+#	0x7ff77b960548	net/http.HandlerFunc.ServeHTTP+0x28	C:/Users/Administrator/scoop/apps/go/current/src/net/http/server.go:2358
+#	0x7ff77b9620ce	net/http.(*ServeMux).ServeHTTP+0x1ce	C:/Users/Administrator/scoop/apps/go/current/src/net/http/server.go:2923
+#	0x7ff77b97ef2d	net/http.serverHandler.ServeHTTP+0x8d	C:/Users/Administrator/scoop/apps/go/current/src/net/http/server.go:3436
+#	0x7ff77b95e8bb	net/http.(*conn).serve+0x6db		C:/Users/Administrator/scoop/apps/go/current/src/net/http/server.go:2157
+
+1 @ 0x7ff77b71822a 0x7ff77b6d7cb7 0x7ff77b717385 0x7ff77b76d2a7 0x7ff77b76d9c5 0x7ff77b76ddfe 0x7ff77b76e767 0x7ff77b8477a5 0x7ff77b851825 0x7ff77b9762c7 0x7ff77b8dcee3 0x7ff77b8dd012 0x7ff77b976e7e 0x7ff77b71f181
+#	0x7ff77b717384	internal/poll.runtime_pollWait+0x84	C:/Users/Administrator/scoop/apps/go/current/src/runtime/netpoll.go:351
+#	0x7ff77b76d2a6	internal/poll.(*pollDesc).wait+0x26	C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_poll_runtime.go:84
+#	0x7ff77b76d9c4	internal/poll.(*FD).waitIO+0x44		C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:233
+#	0x7ff77b76ddfd	internal/poll.(*FD).execIO+0x27d	C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:310
+#	0x7ff77b76e766	internal/poll.(*FD).Read+0x226		C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:633
+#	0x7ff77b8477a4	net.(*netFD).Read+0x24			C:/Users/Administrator/scoop/apps/go/current/src/net/fd_posix.go:68
+#	0x7ff77b851824	net.(*conn).Read+0x44			C:/Users/Administrator/scoop/apps/go/current/src/net/net.go:196
+#	0x7ff77b9762c6	net/http.(*persistConn).Read+0x46	C:/Users/Administrator/scoop/apps/go/current/src/net/http/transport.go:2300
+#	0x7ff77b8dcee2	bufio.(*Reader).fill+0x102		C:/Users/Administrator/scoop/apps/go/current/src/bufio/bufio.go:113
+#	0x7ff77b8dd011	bufio.(*Reader).Peek+0x51		C:/Users/Administrator/scoop/apps/go/current/src/bufio/bufio.go:152
+#	0x7ff77b976e7d	net/http.(*persistConn).readLoop+0x17d	C:/Users/Administrator/scoop/apps/go/current/src/net/http/transport.go:2493
+
+1 @ 0x7ff77b71822a 0x7ff77b6d7cb7 0x7ff77b717385 0x7ff77b76d2a7 0x7ff77b76d9c5 0x7ff77b76ddfe 0x7ff77b76fac5 0x7ff77b76fd4d 0x7ff77b8488ab 0x7ff77b85873b 0x7ff77b857ab0 0x7ff77b963339 0x7ff77b962ed1 0x7ff77b9bc4f3 0x7ff77b9bc470 0x7ff77b6e0a3b 0x7ff77b71f181
+#	0x7ff77b717384	internal/poll.runtime_pollWait+0x84	C:/Users/Administrator/scoop/apps/go/current/src/runtime/netpoll.go:351
+#	0x7ff77b76d2a6	internal/poll.(*pollDesc).wait+0x26	C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_poll_runtime.go:84
+#	0x7ff77b76d9c4	internal/poll.(*FD).waitIO+0x44		C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:233
+#	0x7ff77b76ddfd	internal/poll.(*FD).execIO+0x27d	C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:310
+#	0x7ff77b76fac4	internal/poll.(*FD).acceptOne+0x84	C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:1133
+#	0x7ff77b76fd4c	internal/poll.(*FD).Accept+0x18c	C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:1168
+#	0x7ff77b8488aa	net.(*netFD).accept+0x4a		C:/Users/Administrator/scoop/apps/go/current/src/net/fd_windows.go:201
+#	0x7ff77b85873a	net.(*TCPListener).accept+0x1a		C:/Users/Administrator/scoop/apps/go/current/src/net/tcpsock_posix.go:159
+#	0x7ff77b857aaf	net.(*TCPListener).Accept+0x2f		C:/Users/Administrator/scoop/apps/go/current/src/net/tcpsock.go:387
+#	0x7ff77b963338	net/http.(*Server).Serve+0x378		C:/Users/Administrator/scoop/apps/go/current/src/net/http/server.go:3574
+#	0x7ff77b962ed0	net/http.(*Server).ListenAndServe+0x70	C:/Users/Administrator/scoop/apps/go/current/src/net/http/server.go:3485
+#	0x7ff77b9bc4f2	net/http.ListenAndServe+0x6b2		C:/Users/Administrator/scoop/apps/go/current/src/net/http/server.go:3836
+#	0x7ff77b9bc46f	main.main+0x62f				D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch024/observe/cmd/drilld/main.go:47
+#	0x7ff77b6e0a3a	runtime.main+0x3fa			C:/Users/Administrator/scoop/apps/go/current/src/runtime/proc.go:302
+
+1 @ 0x7ff77b71822a 0x7ff77b6d7cb7 0x7ff77b717385 0x7ff77b76d2a7 0x7ff77b76d9c5 0x7ff77b76ddfe 0x7ff77b76fac5 0x7ff77b76fd4d 0x7ff77b8488ab 0x7ff77b85873b 0x7ff77b857ab0 0x7ff77b963339 0x7ff77b962ed1 0x7ff77b9bc618 0x7ff77b71f181
+#	0x7ff77b717384	internal/poll.runtime_pollWait+0x84	C:/Users/Administrator/scoop/apps/go/current/src/runtime/netpoll.go:351
+#	0x7ff77b76d2a6	internal/poll.(*pollDesc).wait+0x26	C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_poll_runtime.go:84
+#	0x7ff77b76d9c4	internal/poll.(*FD).waitIO+0x44		C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:233
+#	0x7ff77b76ddfd	internal/poll.(*FD).execIO+0x27d	C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:310
+#	0x7ff77b76fac4	internal/poll.(*FD).acceptOne+0x84	C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:1133
+#	0x7ff77b76fd4c	internal/poll.(*FD).Accept+0x18c	C:/Users/Administrator/scoop/apps/go/current/src/internal/poll/fd_windows.go:1168
+#	0x7ff77b8488aa	net.(*netFD).accept+0x4a		C:/Users/Administrator/scoop/apps/go/current/src/net/fd_windows.go:201
+#	0x7ff77b85873a	net.(*TCPListener).accept+0x1a		C:/Users/Administrator/scoop/apps/go/current/src/net/tcpsock_posix.go:159
+#	0x7ff77b857aaf	net.(*TCPListener).Accept+0x2f		C:/Users/Administrator/scoop/apps/go/current/src/net/tcpsock.go:387
+#	0x7ff77b963338	net/http.(*Server).Serve+0x378		C:/Users/Administrator/scoop/apps/go/current/src/net/http/server.go:3574
+#	0x7ff77b962ed0	net/http.(*Server).ListenAndServe+0x70	C:/Users/Administrator/scoop/apps/go/current/src/net/http/server.go:3485
+#	0x7ff77b9bc617	main.main.func1+0xb7			D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch024/observe/cmd/drilld/main.go:40
+
+1 @ 0x7ff77b71822a 0x7ff77b6f2997 0x7ff77b978766 0x7ff77b71f181
+#	0x7ff77b978765	net/http.(*persistConn).writeLoop+0xe5	C:/Users/Administrator/scoop/apps/go/current/src/net/http/transport.go:2833
+
+1 @ 0x7ff77b71f181
+
