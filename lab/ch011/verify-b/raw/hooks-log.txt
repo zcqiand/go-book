@@ -1,0 +1,17 @@
+13:51:33.952 | [setup] AutoMigrate(hook_probe) begin
+13:51:33.971 | [setup] AutoMigrate done
+13:51:33.971 | [A Create] app-level values before Create: code=HK-001 name=probe-a sort_order=1
+13:51:33.972 | [BeforeCreate] enter code=HK-001 name=probe-a sort_order=1
+13:51:33.972 | [BeforeCreate] mutated -> sort_order=7700 name=probe-a-hooked
+13:51:34.038 | [AfterCreate] rows_affected=0
+13:51:34.039 | [A Create] DB check: name=probe-a-hooked sort_order=7700 created_at=2026-12-16 13:51:33.97214 +0800 CST
+13:51:34.040 | [B1 Updates(struct)] loaded: name=probe-a-hooked sort_order=7700
+13:51:34.040 | [BeforeUpdate] enter code=HK-001 name=probe-a-hooked sort_order=7700 (dest_type=ch011verifyb.hookProbe)
+13:51:34.040 | [BeforeUpdate] SetColumn(sort_order=88) issued
+13:51:34.040 | [AfterUpdate] rows_affected=0
+13:51:34.041 | [B1 Updates(struct)] DB check: name=struct-name sort_order=88
+13:51:34.042 | [BeforeUpdate] enter code=HK-001 name=struct-name sort_order=88 (dest_type=map[string]interface {})
+13:51:34.042 | [BeforeUpdate] SetColumn(sort_order=88) issued
+13:51:34.042 | [AfterUpdate] rows_affected=0
+13:51:34.043 | [B2 Updates(map)] DB check: name=map-name sort_order=88
+13:51:34.044 | [cleanup] hook_probe dropped

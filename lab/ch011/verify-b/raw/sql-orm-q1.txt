@@ -1,0 +1,1 @@
+SELECT * FROM "inspection_models" ORDER BY sort_order asc, code asc

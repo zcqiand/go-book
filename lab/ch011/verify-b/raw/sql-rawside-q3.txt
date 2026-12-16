@@ -1,0 +1,1 @@
+SELECT inspection_object_code, count(*) AS n FROM inspection_grades GROUP BY inspection_object_code ORDER BY inspection_object_code

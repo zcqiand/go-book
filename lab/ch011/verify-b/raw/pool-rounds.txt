@@ -1,0 +1,5 @@
+scenario: 8 goroutines x 25 ORM single-row queries = 200 ops/round
+tier default  = gorm.Open(&gorm.Config{}) zero pool config (repo reality; database/sql defaults MaxIdleConns=2, MaxOpenConns unlimited, lifetime infinite)
+tier pinned   = SetMaxOpenConns(8) + SetMaxIdleConns(8) + SetConnMaxLifetime(30m) (teaching snippet)
+rounds default: r1=57ms r2=135ms r3=48ms median=57ms
+rounds pinned : r1=6ms r2=6ms r3=6ms median=6ms

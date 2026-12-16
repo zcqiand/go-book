@@ -1,0 +1,1 @@
+SELECT code, inspection_object_code, name, remark, sort_order, created_at, updated_at FROM inspection_models WHERE code = $1
