@@ -1,0 +1,18 @@
+{
+  "current_task": "2026-12-10 1.B⑯ 三缺陷批② refresh 租户保留链六仓回放收官仓（commit c59e064 已推，tag v0.2.5-20261210 已推）",
+  "done": [
+    "四面保留链（c59e064）：IssueRefresh 增 tenantID 可变参嵌 RT claim（两参存量兼容）+ Verify/VerifyTyp ignoreExpiration 可变参 + Refresh 增 authzHeader 参（retainedTenant 头链①→RT claim②；refreshCurrent 快照校验③∈弃用落首租户，空快照 claim 仍生效，无 claim 落首租户④）+ session 全路径 RT 嵌已选租户；controller Authorization 头透传（handler 仅 nil 防御，无 springboot Resolver 特有件）",
+    "todayTestCount 时区窗翻案：created_at 配 UTC 今日（原已正确）、test_start_date 业务日历日改配本机今日——修前双串配 UTC，+0800 00:00-08:00 窗内漏计（窗内红例 before=1→after=0 实红目击在册）",
+    "TDD：signer 合并例+保留链三例编译红目击 → 三包定向绿 → 整门 L0-L5 exit 0"
+  ],
+  "next": "CI test job 红待解（挂账 #13 同机理：CI 建库=shared 0000 快照单件，八波摘列写面已越过快照 → parameter create 500×8；解挂前置=shared 0000_target_ddl refresh 人批或 go 写面漂移修复——tag v0.2.5 CI deploy 因此受阻）；gen 层 stale 随 gen-shared 再生挂账账 item ⑨ 人批另批",
+  "open_questions": [
+    "shared 0000_target_ddl.sql refresh（人批面）——go CI 建库快照过旧唯一解挂正道"
+  ],
+  "dont": [
+    "消费仓 42703 先 git log shared drizzle/ 查列是否被摘（consumer-stale），禁先动库",
+    "internal/gen/api 禁手改——stale 期间用 handler 局部 struct 解码",
+    "gh run list --commit 短 SHA 静默返回空——盯守用 run ID 或全 SHA"
+  ],
+  "last_gate_passed_at": "2026-12-10"
+}
