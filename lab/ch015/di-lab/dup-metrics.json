@@ -1,0 +1,61 @@
+{
+  "files_scanned": [
+    "after.go",
+    "before.go"
+  ],
+  "dimension_1_acquisition_calls": {
+    "SaasIDP": {
+      "before": 3,
+      "after": 1
+    },
+    "gormlite.Open": {
+      "before": 3,
+      "after": 1
+    },
+    "NewHTTPClient": {
+      "before": 3,
+      "after": 1
+    },
+    "NewSnapshotCache": {
+      "before": 3,
+      "after": 1
+    },
+    "before_total": 12,
+    "after_total": 4
+  },
+  "dimension_2_duplicate_assembly_lines": {
+    "before": {
+      "assembly_statement_occurrences": 12,
+      "unique_statements": 4,
+      "duplicate_lines": 8
+    },
+    "after": {
+      "assembly_statement_occurrences": 4,
+      "unique_statements": 4,
+      "duplicate_lines": 0
+    }
+  },
+  "dimension_3_injection_points": {
+    "before": 0,
+    "after": 4,
+    "evidence": "fake_test.go 经 NewSnapshotService 注入 4 个 fake（fakeIDP/fakeStore/fakeHTTP/fakeCache）"
+  },
+  "dimension_4_construction_chain": {
+    "before": {
+      "functions_with_acquisition": 3,
+      "lines_per_function": {
+        "Create": 4,
+        "Get": 4,
+        "Ping": 4
+      },
+      "total_acquisition_lines": 12
+    },
+    "after": {
+      "functions_with_acquisition": 1,
+      "lines_per_function": {
+        "NewSnapshotServiceFromConfig": 4
+      },
+      "total_acquisition_lines": 4
+    }
+  }
+}
