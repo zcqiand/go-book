@@ -1,0 +1,66 @@
+{
+  "experiment": "ch009 B1 臂：契约漂移拦截实测（方向一=手改漂移被重生成消除；方向二=契约变更强制上游跟进）",
+  "date": "2026-12-16",
+  "project": "drift-lab（contract-regen 副本工程；单一事实源=本目录，未并入 contract-regen）",
+  "provenance": {
+    "copied_from": "同目录 contract-regen（A 臂 commit fb45a32）",
+    "baseline_gen_sha256": "7e3b17c008dff87eaf9bb38cf570fa9f3e8baedcc5a74ead772f12512f0f77d9",
+    "frozen_contract": "frozen-contract-c60e586.yaml（163707 B，shared c60e586 原字节快照）",
+    "cfg": "oapi-codegen.cfg.yaml（REQ-2026-004 生成区1 配置，models+std-http-server，钉 v2.8.1）",
+    "go_env": "go1.27.3 / oapi-codegen v2.8.1（--version 自报核对）",
+    "baseline_readonly": "契约原件 / shared 仓 / baseline 检出全程只读，未触碰"
+  },
+  "setup_delta": [
+    "module 改名 drift-lab（module 行，其余 go.mod/go.sum 原字节）",
+    "补 github.com/oapi-codegen/runtime v1.10.0（+go-jsonmerge v2.0.0 +uuid v1.6.0）——生成代码运行时依赖；A 臂只生成未构建故未引入。补后 pristine build 通过（BUILD_OK_PRISTINE）"
+  ],
+  "direction_1": {
+    "target": "HandlerFromMux（handler 工厂函数名）→ HandlerFromMuxTampered，sed 词边界全替换",
+    "occurrences_replaced": 2,
+    "occurrences_detail": "doc 注释 1 处 + 函数定义 1 处（HandlerFromMuxWithBaseURL 未误伤，词边界生效）",
+    "build_after_tamper": "通过（BUILD_OK_AFTER_TAMPER）——生成区无任何护栏拦截手改",
+    "tampered_sha256": "044022ba507aa95f35d3fee17bbe8ae133a0a7d5f343326d82eed3c38f4523b8",
+    "regen_command": "go tool oapi-codegen -config oapi-codegen.cfg.yaml frozen-contract-c60e586.yaml",
+    "regen_sha256": "7e3b17c008dff87eaf9bb38cf570fa9f3e8baedcc5a74ead772f12512f0f77d9",
+    "regen_vs_baseline": "逐字节一致（sha256 相等）——手改被重生成完整覆盖还原",
+    "build_after_regen": "通过（BUILD_OK_RESTORED）",
+    "verdict": "还原"
+  },
+  "direction_2": {
+    "contract_change": {
+      "file": "contract-broken.yaml（冻结契约副本，原件未动）",
+      "change": "CreateContractRequest.projectLocation（既有可选 string）移入 required 列表（第 4232 行插入 - projectLocation，共 1 行 diff）",
+      "rationale": "任务卡示例「加必填字段」的编译可观测形态：可选字段必填化使生成模型 *string→string（指针→值），手写消费点编译打红。纯新增字段是加性变更，不破坏签名壳编译（见 scope_notes）"
+    },
+    "regen": {
+      "command": "go tool oapi-codegen -config oapi-codegen.cfg.yaml contract-broken.yaml",
+      "sha256_before": "7e3b17c008dff87eaf9bb38cf570fa9f3e8baedcc5a74ead772f12512f0f77d9",
+      "sha256_after": "d062c44fee9492267e85a65a480b62dffa2d85f7c66b2de4a1e4ad35975b4b20",
+      "gen_face_diff_lines": "1 行：第 819 行 ProjectLocation *string→string（另两处 projectLocation 所在 schema 未动，定点变更）",
+      "interface_method_count": "120 个 ServerInterface 方法不变——破坏性变更经模型类型传播，不动方法集"
+    },
+    "handwritten_impl": {
+      "file": "internal/impl/handwritten_impl.go（package implapi）",
+      "craft": "签名由 gen_api.go ServerInterface 机械提取，120 方法全实现（与 baseline internal/impl/api/server.go 自述同款工艺）；仅 ContractsCreateContract 消费生成模型可选字段 ProjectLocation",
+      "baseline_cross_check": "baseline 壳注释自述「120 个方法签名」与本臂提取数 120 互证",
+      "build_vs_baseline_gen": "通过（BUILD_OK_IMPL_VS_BASELINE）——契约变更前手写上游为绿",
+      "build_vs_drifted_gen": {
+        "exit_code": 1,
+        "errors": [
+          "internal\\impl\\handwritten_impl.go:268:28: invalid operation: req.ProjectLocation != nil (mismatched types string and untyped nil)",
+          "internal\\impl\\handwritten_impl.go:269:10: invalid operation: cannot indirect req.ProjectLocation (variable of type string)"
+        ],
+        "full_output": "build_err.txt（全量即上述两行，无其他报错）"
+      },
+      "adapt_loop": "手写层改为值类型处理（loc := req.ProjectLocation）后重编译 exit 0——上游跟进即复绿，机制闭环"
+    },
+    "verdict": "编译失败"
+  },
+  "merged_conclusion": "漂移拦截机制实证成立：①生成区手改零护栏（build 照过），但重生成一字节不差覆盖还原（sha256 回到基线）——治理靠『先删后写』而非拦截；②契约一行必填化变更 → 生成物 1 行类型变更 → 手写消费点 exit 1 两报错，上游改完才复绿——『契约一变、上游必须跟』在编译门强制。与 A 臂发现互补：gen-shared.sh 护栏只查 lab 仓内 git 一致性不查契约新鲜度（滞后不报），而契约真变了则上游无路可逃。",
+  "scope_notes": [
+    "任务卡字面示例「给请求体加一个新必填字段」为加性变更：生成模型只增字段，签名壳（120 个 notImplemented 方法）照常编译通过——故本臂改用其编译可观测变体（既有可选字段移入 required）。若 impl 不消费该字段，任何 body 必填化都不产生编译红线，只产生运行时语义变化",
+    "ServerInterface 120 方法中带 params 的方法（query 参数）签名含 XParams 类型；本臂变更未触及参数面，方法集零变化，编译红线全部来自模型字段类型",
+    "入库的 handwritten_impl.go 为跟进后（绿）形态；红形态复现=把跟进块还原为 nil 检查+解引用三行（原文录于 direction_2.handwritten_impl.build_vs_drifted_gen.errors 对应源码）",
+    "deps 补装（runtime/go-jsonmerge/uuid）记录于 setup_delta，go.mod/go.sum 已随工程入库"
+  ]
+}

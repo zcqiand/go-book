@@ -1,0 +1,3 @@
+# drift-lab/internal/impl
+internal\impl\handwritten_impl.go:268:28: invalid operation: req.ProjectLocation != nil (mismatched types string and untyped nil)
+internal\impl\handwritten_impl.go:269:10: invalid operation: cannot indirect req.ProjectLocation (variable of type string)
