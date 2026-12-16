@@ -2,7 +2,7 @@
   "chapter": "ch006",
   "date": "2026-12-16",
   "sample": "baseline v0.2.6-20261210 两域列表分页过滤参数面：M04.F06.I01（inspection_catalog_impl.go catalogList + catalog_service.go CatalogService.List）/ M02.F01.I01（business_plane_impl.go ContractsListContracts + business_plane_service.go ListContracts）",
-  "method": "before=非泛型结构对齐复刻（内存版替代 gorm SQL 层，过滤/信封/DTO 逻辑逐一对齐仓码形态）；after=泛型 [T any]+约束接口（KeywordFields）一套工具函数服务两域。go1.27.3，go build/vet/test 全绿，14 等价性用例（含非法 status 双拒）before/after 信封深比较全等",
+  "method": "before=非泛型结构对齐复刻（内存版替代 gorm SQL 层，过滤/信封/DTO 逻辑逐一对齐仓码形态）；after=泛型 [T any]+约束接口（KeywordFields）一套工具函数服务两域。go1.27.3，go build/vet/test 全绿，15 等价用例（含非法 status 双拒），信封 DeepEqual 实跑 14 次全等",
   "line_count_convention": "raw=物理行含空行含注释（wc -l 口径）；code=非空且非注释行；块行数=函数/块起止行（grep -n 定位，1-indexed 含端点）",
   "items": [
     {
