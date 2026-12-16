@@ -1,0 +1,8 @@
+[a] input=aud=other-app token
+token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJvdGhlci1hcHAiLCJleHAiOjE3OTc0MjgyODUsImlhdCI6MTc5NzQyNDY4NSwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6InVzZXItdTEiLCJ0ZW5hbnRfaWQiOiJ0ZW5hbnQtdDEifQ.ZRRVC-1Yr2xM-RxLt3nTgsP_0hiuvu8_MgG36CcsIvA
+hw.Verify err=aud "other-app" 不符
+lib.Parse err=token has invalid claims: token has invalid audience errors.Is(ErrTokenInvalidAudience)=true
+[b] input=无 aud token
+token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTc0MjgyODUsImlhdCI6MTc5NzQyNDY4NSwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6InVzZXItdTEiLCJ0ZW5hbnRfaWQiOiJ0ZW5hbnQtdDEifQ.3GAQKouBPn-Z0vNa7FWtsB7LRxlgDaG79qLbmS7ha3g
+hw.Verify err=aud "" 不符
+lib.Parse err=token has invalid claims: token is missing required claim: aud claim is required errors.Is(ErrTokenInvalidAudience)=false

@@ -1,0 +1,8 @@
+[a] input=iss=attacker-<script>alert(1)</script> token
+token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0MjgyODUsImlhdCI6MTc5NzQyNDY4NSwiaXNzIjoiYXR0YWNrZXItXHUwMDNjc2NyaXB0XHUwMDNlYWxlcnQoMSlcdTAwM2Mvc2NyaXB0XHUwMDNlIiwic3ViIjoidXNlci11MSIsInRlbmFudF9pZCI6InRlbmFudC10MSJ9.nCCq8mW_OSFruSWZR9dMIz6WsWPCmD5a8NwvBkHrHIY
+hw.Verify err=iss "attacker-<script>alert(1)</script>" 不符
+lib.Parse err=token has invalid claims: token has invalid issuer
+[b] input=签名合法但 payload 非法 b64(###) token
+token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.###.bAC3DvKjde8kjhQNCOve7pNBzU8mGyxOZN-qmjFohek
+hw.Verify err=payload 解码失败: illegal base64 data at input byte 0
+lib.Parse err=token is malformed: could not base64 decode claim: illegal base64 data at input byte 0

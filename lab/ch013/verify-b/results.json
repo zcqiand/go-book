@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-16",
+  "generated_by": "go test -count=1 ./... (verify-b, ch013 B arm)",
+  "groups": [
+    {
+      "group": "01",
+      "name": "互验面（双向）",
+      "raw": "raw/01-interop.txt",
+      "probes": [
+        {
+          "input": "手写 Encode{sub,tenant_id} 签发 token",
+          "handwritten": "签发成功：注入 iat/exp/iss/aud 六 claims，签名段 43 字符（b64url 无填充）",
+          "library": "Parse(valid_methods=[HS256],issuer,audience,exp_required)=OK",
+          "diff": "库可完整解析校验手写 token（iss/aud/exp 全过），六 claim 值逐字一致——算法/编码面双向兼容"
+        },
+        {
+          "input": "库 NewWithClaims(HS256).SignedString 六 claims token",
+          "handwritten": "Verify=OK claims={\"aud\":\"saas-identity-platform-clients\",\"exp\":1797428285,\"iat\":1797424685,\"iss\":\"saas-identity-platform\",\"sub\":\"user-u1\",\"tenant_id\":\"tenant-t1\"}",
+          "library": "（签发源）",
+          "diff": "库签发 token 手写 Verify 通过；且两侧对同 claim 集产出逐字节相同 token（raw/01 a/b token 串完全相同：同 map 键排序序列化+同 HMAC-SHA256）——互验的本质是 token 形态层零差异，全部差异在校验语义层（后续组）"
+        }
+      ]
+    },
+    {
+      "group": "02",
+      "name": "过期分支",
+      "raw": "raw/02-expiry.txt",
+      "probes": [
+        {
+          "input": "exp=now-3600 过期 token（库签发，两侧同输入）",
+          "handwritten": "Verify err=token 已过期",
+          "library": "Parse err=token has invalid claims: token is expired by 1h0m0s errors.Is(ErrTokenExpired)=true",
+          "diff": "手写返回带语义中文错误「token 已过期」（now\u003e=exp 含边界）；库返回「token has invalid claims: token is expired by 1h0m0s」（ErrTokenExpired 哨兵组合错误+过期时长读数）——语义等价、错误形态与信息量不同"
+        },
+        {
+          "input": "exp 缺失 token（其余 claim 全符）",
+          "handwritten": "Verify err=nil claims={\"aud\":\"saas-identity-platform-clients\",\"iat\":1797424685,\"iss\":\"saas-identity-platform\",\"sub\":\"user-u1\",\"tenant_id\":\"tenant-t1\"}",
+          "library": "Parse err=token has invalid claims: token is missing required claim: exp claim is required errors.Is(ErrTokenRequiredClaimMissing)=true",
+          "diff": "手写 exp 非必填（缺失即跳过过期检查）放行；库 WithExpirationRequired 显式拒绝——快照以签发纪律兜底，库以解析器配置兜底"
+        }
+      ]
+    },
+    {
+      "group": "03",
+      "name": "篡改分支（payload 单字节翻转）",
+      "raw": "raw/03-tamper.txt",
+      "probes": [
+        {
+          "input": "payload 首字节翻转（等长、b64url 合法）token",
+          "handwritten": "Verify err=签名校验失败",
+          "library": "Parse err=token is malformed: could not JSON decode claim: invalid character '\\x7f' looking for beginning of value errors.Is(ErrTokenSignatureInvalid)=false",
+          "diff": "两侧均拒但错误面不同：手写「签名校验失败」（签名校验先于 payload 解码，jwt.go:106）；库报「token is malformed: could not JSON decode claim: invalid character '\\x7f'」——本例翻转恰破坏 JSON 首字节，库 claims 先行先撞 JSON 错（errors.Is(ErrTokenSignatureInvalid)=false 实测）——校验序差异直接可见：手写保证任何篡改统一落在签名错，库可能落在 payload 解析错"
+        }
+      ]
+    },
+    {
+      "group": "04",
+      "name": "aud 校验（带/不带 aud，g-077 对照面）",
+      "raw": "raw/04-audience.txt",
+      "probes": [
+        {
+          "input": "aud=other-app token（其余 claim 全符）",
+          "handwritten": "Verify err=aud \"other-app\" 不符",
+          "library": "Parse err=token has invalid claims: token has invalid audience errors.Is(ErrTokenInvalidAudience)=true",
+          "diff": "两侧均拒。手写错误回显 token 内 aud 值；库返回泛化 audience 哨兵错误（不回显值）——g-077 面：saas 快照必验 aud，lab 家族 verifier 不读 aud（A 臂已登记）"
+        },
+        {
+          "input": "缺 aud token（其余 claim 全符）",
+          "handwritten": "Verify err=aud \"\" 不符",
+          "library": "Parse err=token has invalid claims: token is missing required claim: aud claim is required errors.Is(ErrTokenInvalidAudience)=false",
+          "diff": "两侧均拒但哨兵不同：手写 aud 空≠audience（回显空值）；库报「token is missing required claim: aud claim is required」——errors.Is(ErrTokenInvalidAudience)=false 实测（缺 aud 落 ErrTokenRequiredClaimMissing 而非 InvalidAudience）；若库不配 WithAudience 则缺 aud 放行——aud 校验在库侧是可选配置，在手写侧是硬编码分支"
+        }
+      ]
+    },
+    {
+      "group": "05",
+      "name": "算法面（none / RS256 混淆）",
+      "raw": "raw/05-algorithm.txt",
+      "probes": [
+        {
+          "input": "header alg=none、签名段空 token（payload 为合法段）",
+          "handwritten": "Verify err=alg \"none\" 非法（仅接受 HS256）",
+          "library": "default Parse err=token signature is invalid: token is unverifiable: 'none' signature type is not allowed；valid_methods Parse err=token signature is invalid: signing method none is invalid",
+          "diff": "两侧均拒：手写 alg 分支硬编码恒等 HS256；库默认即拒 none（unsafe），需 UnsafeAllowNoneSignatureType 才放行——两侧安全基线一致"
+        },
+        {
+          "input": "header alg=RS256 混淆（签名段保持 HMAC 值）token",
+          "handwritten": "Verify err=alg \"RS256\" 非法（仅接受 HS256）",
+          "library": "valid_methods Parse err=token signature is invalid: signing method RS256 is invalid；default Parse err=token signature is invalid: key is of invalid type: RSA verify expects *rsa.PublicKey",
+          "diff": "两侧均拒：手写直接 alg 非 HS256 拒；库 valid_methods 白名单拒；库 default 解析器接受 RS256 头进 Verify 但 key 类型不匹配报错——手写在头部即截断，库有两条防线（白名单+key 类型）"
+        }
+      ]
+    },
+    {
+      "group": "06",
+      "name": "错误暴露面（payload 内容在错误信息中的暴露程度）",
+      "raw": "raw/06-exposure.txt",
+      "probes": [
+        {
+          "input": "iss=attacker-\u003cscript\u003ealert(1)\u003c/script\u003e token（其余 claim 全符）",
+          "handwritten": "Verify err=iss \"attacker-\u003cscript\u003ealert(1)\u003c/script\u003e\" 不符",
+          "library": "Parse err=token has invalid claims: token has invalid issuer",
+          "diff": "手写 fmt.Errorf(\"iss %q 不符\") 把 token 内攻击者可控字符串逐字回显进错误（日志注入/信息泄露面）；库返回泛化「invalid issuer」哨兵错误不回显值"
+        },
+        {
+          "input": "签名合法但 payload 非法 b64（###）token",
+          "handwritten": "Verify err=payload 解码失败: illegal base64 data at input byte 0",
+          "library": "Parse err=token is malformed: could not base64 decode claim: illegal base64 data at input byte 0",
+          "diff": "手写报「payload 解码失败」带 base64 偏移定位（不含内容回显）；库报 malformed 哨兵族错误——两侧均不回显 payload 内容，手写定位更细"
+        }
+      ]
+    },
+    {
+      "group": "07",
+      "name": "钥长（短钥 \u003c32B）",
+      "raw": "raw/07-shortkey.txt",
+      "probes": [
+        {
+          "input": "14 字节短钥（\u003c32B）两侧签发+校验闭环",
+          "handwritten": "Encode/Verify 闭环 err=OK（jwtEnv 仅查非空）",
+          "library": "sign OK; parse err=nil（HMAC 对钥长无约束）",
+          "diff": "两侧均接受 \u003c32B 短钥——≥32B 硬约束（MinSigningKeyLength）只存在于 lab 家族实码（g-077 已登记），既非 saas 快照约束也非库约束；短钥降低 HMAC 暴力面是纪律问题非代码问题"
+        }
+      ]
+    },
+    {
+      "group": "08",
+      "name": "claim 自由度（自定义 claim 保留面）",
+      "raw": "raw/08-claims.txt",
+      "probes": [
+        {
+          "input": "自定义 claim {role:admin, login_count:3} token",
+          "handwritten": "Verify claims={\"aud\":\"saas-identity-platform-clients\",\"exp\":1797428285,\"iat\":1797424685,\"iss\":\"saas-identity-platform\",\"login_count\":3,\"role\":\"admin\",\"sub\":\"user-u1\"} err=OK",
+          "library": "MapClaims 解析 claims={\"exp\":1797428285,\"iat\":1797424685,\"login_count\":3,\"role\":\"admin\",\"sub\":\"user-u1\"}",
+          "diff": "两侧 map 面均全保留自定义 claim（数值均落 float64——json 反序列化口径一致）"
+        },
+        {
+          "input": "同 token 解析进库 RegisteredClaims 结构",
+          "handwritten": "（无结构化面——手写只有 map）",
+          "library": "RegisteredClaims={\"sub\":\"user-u1\",\"exp\":1797428285,\"iat\":1797424685}",
+          "diff": "库结构化面把未声明自定义 claim（role/login_count）丢弃——类型安全换自由度；手写 map 直通无此丢失面，但也无类型保护"
+        }
+      ]
+    },
+    {
+      "group": "09",
+      "name": "恒时比较（hmac.Equal 恒时 vs 库比较方式）",
+      "raw": "raw/09-constant-time.txt",
+      "probes": [
+        {
+          "input": "源码走读+全链路计时（n=2000）",
+          "handwritten": "jwt.go:106 hmac.Equal —— crypto/hmac 恒时比较",
+          "library": "v5.4.0 hmac.go:75 hmac.Equal(sig, hasher.Sum(nil)) —— 同为 crypto/hmac 恒时；全链路 avg hw=10609.9 ns/op vs lib=9377.3 ns/op",
+          "diff": "签名比较两侧同为恒时实现（差异不在比较算法）；全链路计时手写反而更慢（读数见 Library 字段）——主因=手写 Verify 每次调用重读四件 JWT_* env（jwtEnv per-call os.Getenv），非签名比较本身；恒时性两侧等价，比较耗时差低于本机计时粒度不可分离"
+        }
+      ]
+    }
+  ],
+  "hw_source": "auth/jwt.go = saas-baseline/internal/impl/auth/jwt.go 逐字节复制（cmp 零差异，package auth 原样，禁改源）",
+  "lib_config": "ParseWithClaims(valid_methods=[HS256], WithIssuer, WithAudience, WithExpirationRequired) —— 对照手写 exp/iss/aud 全验口径",
+  "library": {
+    "name": "github.com/golang-jwt/jwt/v5",
+    "version": "v5.4.0"
+  },
+  "raw_files": [
+    "raw/01-interop.txt",
+    "raw/02-expiry.txt",
+    "raw/03-tamper.txt",
+    "raw/04-audience.txt",
+    "raw/05-algorithm.txt",
+    "raw/06-exposure.txt",
+    "raw/07-shortkey.txt",
+    "raw/08-claims.txt",
+    "raw/09-constant-time.txt"
+  ],
+  "unexpected": [
+    "G02-b 手写 Verify 对 exp 缺失 token 直接放行（jwt.go:117 exp 分支仅 ok 时检查，exp 非必填）——与库 WithExpirationRequired 拒绝形成差异；本快照依赖「所有签发点必注 exp」的纪律兜底",
+    "G06 手写错误信息逐字回显 token 内攻击者可控 claim 值（iss/aud %q 原样进错误串）——日志面注入风险；库返回泛化哨兵错误不回显值"
+  ]
+}

@@ -1,0 +1,4 @@
+源码面：手写 jwt.go:106 hmac.Equal([]byte(hs256(key,si)), []byte(parts[2]))；库 v5.4.0 hmac.go:75 hmac.Equal(sig, hasher.Sum(nil))——两侧同为 crypto/hmac 恒时比较。
+计时面（全链路 Verify/Parse avg，n=2000，warmup 100，本机 Windows 计时粒度粗——仅 avg 可信，恒时比较差低于粒度不可分离）：
+hw.Verify avg=10609.9 ns/op
+lib.Parse(avg valid_methods) avg=9377.3 ns/op

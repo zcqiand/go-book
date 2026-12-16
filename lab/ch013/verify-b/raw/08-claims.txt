@@ -1,0 +1,7 @@
+[a] hw.Encode{sub,role,login_count:3}
+token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0MjgyODUsImlhdCI6MTc5NzQyNDY4NSwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsImxvZ2luX2NvdW50IjozLCJyb2xlIjoiYWRtaW4iLCJzdWIiOiJ1c2VyLXUxIn0.qFSFf3wFdhzNbv5LsWyuvfwpoR6TnZZvD2OD1drpEvs
+hw.Verify err=<nil> claims={"aud":"saas-identity-platform-clients","exp":1797428285,"iat":1797424685,"iss":"saas-identity-platform","login_count":3,"role":"admin","sub":"user-u1"}
+[b] lib MapClaims 签发同形 token
+token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTc0MjgyODUsImlhdCI6MTc5NzQyNDY4NSwibG9naW5fY291bnQiOjMsInJvbGUiOiJhZG1pbiIsInN1YiI6InVzZXItdTEifQ.UpdxzBrxJeJCCeTdCnt69C500Z_3BYE7vGy_IWKFj-U
+lib.Parse(MapClaims) err=<nil> claims={"exp":1797428285,"iat":1797424685,"login_count":3,"role":"admin","sub":"user-u1"}
+[c] 同 token lib.Parse(&RegisteredClaims) err=<nil> claims={"sub":"user-u1","exp":1797428285,"iat":1797424685}
