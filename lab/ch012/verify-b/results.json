@@ -1,0 +1,97 @@
+{
+  "chapter": 12,
+  "arm": "B",
+  "date": "2026-12-16",
+  "task": "ch012 实测臂 B：请求日志中间件教学片段工程实测 + 补采样（换签后旧 token 对旧租户）+ 库态收尾",
+  "go_version": "go1.27.3",
+  "snapshot": {
+    "repo": "saas-identity-platform-go",
+    "tag": "v0.2.6-20261215",
+    "path": "output/xr-know-029/code/go-book/lab/ch012/saas-baseline/",
+    "usage": "verify-b 以 go.mod replace(../saas-baseline) 只读引用仓内实码 harness.Assemble；快照零改动（与 A 臂 scratch 副本路线不同，replace 直读快照）"
+  },
+  "project_layout": {
+    "module": "saas-identity-platform-go/verifyb（主模块路径与 saas 仓同根前缀，绕过 Go internal 可见性拦截合法引用 internal/impl/harness）",
+    "teaching_snippet": "logmw/logmw.go（请求日志中间件；仓内零存在，教学片段口径）+ main.go 的 probeLayer（A 臂同款探针）",
+    "repo_real_code": "harness.Assemble(db)（withCORS→ServeMux 装配链，tag v0.2.6-20261215）；rest 全部仓内实码（login/switch/members/guard）",
+    "boundary_note": "教学片段与仓内实码分项标注；正文引用日志中间件一律教学片段口径，装配链/鉴权链可标仓内实码"
+  },
+  "log_middleware_fields": {
+    "design": "method / path / status / duration / request_id（可选透传上游 X-Request-Id，缺则 crypto/rand 8B hex）/ defer_form（实测自证标记）",
+    "status_capture": "statusRecorder 包装 ResponseWriter；默认 200（handler 从不显式 WriteHeader 时 net/http 隐式 200；本仓全部 handler 均显式写出，默认值未参与任何读数）",
+    "duration_position": "defer 闭包（出层求值 time.Since）；实测 logmw duration 与洋葱序 probe outer total 逐请求相等（327.03ms/50.7598ms/503µs 三例逐字一致）",
+    "raw_log_file": "raw/server-b.log（每请求一条真实 slog 行，逐字）"
+  },
+  "defer_forms": {
+    "scenario": "sleeping handler 20ms + 显式 WriteHeader(418)；每形态 n=20",
+    "closure_correct": {
+      "defer_form": "defer func(){ log(time.Since(start)) }()（出层求值）",
+      "avg_ms": 20.6275,
+      "median_ms": 20.6001,
+      "p95_ms": 20.851,
+      "status_uniq": [418],
+      "verdict": "duration 全样本 ≥20ms（sleep 下界），status 真值 418"
+    },
+    "early_eval_pitfall": {
+      "defer_form": "defer log(...,time.Since(start),rec.status)（defer 语句位即求值实参）",
+      "avg_ms": 0.0,
+      "median_ms": 0.0,
+      "p95_ms": 0.0,
+      "status_uniq": [200],
+      "verdict": "duration 恒 0ms；status 恒默认 200——defer 语句位求值实参导致 duration 与 status 双失真，坑面加重证据"
+    },
+    "stat_method": "avg/median/p95 按排序样本（ms wall clock）；n=20/形态；本机计时粒度已知失效（ch011 判例），<0.5ms 读数按 0 记"
+  },
+  "onion_order_stacked": {
+    "chain": "logmw.RequestLogger(最外) → probe outer → probe inner → harness.Assemble(db)（真实链 withCORS→ServeMux→handler→s.auth）",
+    "print_order": "outer IN → inner IN → inner OUT → outer OUT → LOG（logmw 日志行在 defer 中打出，位于全链出层之后）",
+    "consistency": "logmw duration == probe outer total（同出层时刻求值）逐请求相等；与 A 臂洋葱序读数（raw/timing-probe.log）一致，零冲突",
+    "request_id_passthrough": "上游 X-Request-Id=b-arm-passthrough-001 逐字透传（raw server 测试内捕获，TestOnionOrder PASS）"
+  },
+  "real_server_readings": {
+    "port": 5114,
+    "env": ".env.test 镜像（JWT 四键+CORS 白名单+SERVER_PORT=5114+DATABASE_URL 指向隔离库）",
+    "per_request": [
+      { "req": "GET /health", "status": 200, "duration": "0s（低于计时粒度）", "probe_outer_total": "0s" },
+      { "req": "GET /health（第2发）", "status": 200, "duration": "0s", "probe_outer_total": "0s" },
+      { "req": "GET /health（第3发）", "status": 200, "duration": "4.1165ms", "probe_outer_total": "4.1165ms" },
+      { "req": "POST /api/v1/auth/login（alice）", "status": 200, "duration": "327.03ms", "probe_outer_total": "327.03ms", "note": "含 GORM SLOW SQL 1 条 login INSERT oauth_access_token 295.784ms（冷启动读数，禁当稳态，ch011 判例同口径）" },
+      { "req": "GET /api/v1/tenants/{t1}/members（token A 首查）", "status": 200, "duration": "50.7598ms", "probe_outer_total": "50.7598ms", "note": "首查冷读数（连接池+查询冷）" },
+      { "req": "POST /api/v1/me/tenants/{t2}/switch", "status": 200, "duration": "503µs", "probe_outer_total": "503µs" },
+      { "req": "GET /api/v1/tenants/{t1}/members（旧 token A，补采样）", "status": 200, "duration": "1.0728ms", "probe_outer_total": "1.0728ms" },
+      { "req": "GET /api/v1/tenants/{t2}/members（旧 token A）", "status": 403, "duration": "0s", "probe_outer_total": "0s", "note": "与 A 臂拒绝路径 total=0s 同口径" },
+      { "req": "GET /api/v1/admin/tenants（无 token）", "status": 401, "duration": "0s", "probe_outer_total": "0s", "note": "同 A 臂：守卫拒绝零 DB 触达" },
+      { "req": "GET /api/v1/tenants/{t2}/members（新签 token B）", "status": 200, "duration": "1.2733ms", "probe_outer_total": "1.2733ms" }
+    ]
+  },
+  "resample_old_token": {
+    "untested_point_from_arm_a": "换签后旧 token 对旧租户是否仍 200 未采样",
+    "result": "200",
+    "detail": "登录 token A（tenant_id=...0001）→ switch 换签 token B（tenant_id=...0002）后，旧 token A 请求 GET /api/v1/tenants/{t1}/members → 200（完整返回 t1 成员列表 3 行）——claim=路径租户即放行，旧 token 不因换签失效（无状态 JWT，服务端无吊销/会话表校验）",
+    "jwt_claims": {
+      "token_A": { "alg": "HS256", "sub": "00000000-0000-0000-0000-b00000000001", "tenant_id": "00000000-0000-0000-0000-000000000001", "exp-iat": 3600 },
+      "token_B": { "alg": "HS256", "sub": "00000000-0000-0000-0000-b00000000001", "tenant_id": "00000000-0000-0000-0000-000000000002", "exp-iat": 3600 }
+    },
+    "symmetry_check": "旧 token A 打新租户 t2 → 403（RequirePathTenant，与 A 臂换签 token 打旧租户 403 对称成立）",
+    "db_side_effect": "login INSERT oauth_access_token 1 行；switch 未增 oauth_access_token 行（503µs 纯换签语义旁证）；raw/07 逐字",
+    "raw_file": "raw/07-oldtoken-oldtenant-t1-members.txt"
+  },
+  "database": {
+    "name": "x029_ch012_verify（本机 PG 127.0.0.1:54321，禁碰共享/远程 PG）",
+    "pre_run": { "tables_public": 13, "seed9_sum": 145, "oauth_access_token": 2, "note": "A 臂残留 2 条 oauth token；起服前 seed-db.mjs 重灌清零" },
+    "post_run": { "tables_public": 13, "seed9_sum": 145, "oauth_access_token": 1, "note": "实测唯一库副作用=login INSERT 1 行 oauth_access_token" },
+    "final_state": { "tables_public": 13, "seed9_sum": 145, "oauth_access_token": 0, "verdict": "回种子态复核通过（145 行基线），receipt 记录" }
+  },
+  "tests": {
+    "command": "go test -count=1 -v .（ch010 判例口径）",
+    "results": "PASS 3/3（Fields_RealChain / DeferForms_EarlyEvalVsClosure / OnionOrder_StackedRealChain）",
+    "total_ms": 1082
+  },
+  "divergence_readings": [
+    "defer 语句位求值坑=双失真：early-eval 形态 duration 恒 0ms 且 status 恒默认 200（教学反例实测实锤，n=20 零例外）",
+    "本机计时粒度下 /health 真链 duration 读数 0s（68.8µs 亦出现过）属真实读数非异常（ch011 粒度判例同源）；时长可信示例须取 DB 触达请求（login 327.03ms/members 50.7598ms）",
+    "logmw duration 与外层 probe total 逐请求相等——证明 defer 出层求值位与探针 total 同一时刻，时序读数与 A 臂零冲突",
+    "换签后旧 token 对旧租户=200（A 臂未测点闭合）；服务端无吊销语义，JWT 无状态自证",
+    "switch 不写 oauth_access_token（实测 B 库该表仅 login 增 1 行）——「切换=换签 token 非服务端会话态修改」再获库面旁证"
+  ]
+}

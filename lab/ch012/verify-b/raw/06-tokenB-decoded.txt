@@ -1,0 +1,4 @@
+header= {"alg": "HS256", "typ": "JWT"}
+payload= {"aud": "saas-identity-platform-clients", "exp": 1797406237, "iat": 1797402637, "iss": "saas-identity-platform", "sub": "00000000-0000-0000-0000-b00000000001", "tenant_id": "00000000-0000-0000-0000-000000000002"}
+exp-iat= 3600
+tenant_id= 00000000-0000-0000-0000-000000000002
