@@ -1,0 +1,147 @@
+{
+  "chapter": "ch007",
+  "date": "2026-12-16",
+  "bench_id": "test-bench",
+  "sample": "结构对齐复刻仓码 v0.2.6-20261210（lab-management-system-go，git show 逐字口径，baseline 检出只读零 checkout）：列表过滤/排序逻辑 ← internal/impl/service/catalog_service.go CatalogService.List（M04.F06.I01 型号列表域）+ internal/impl/service/sample_plane_service.go TestRecordService.ListTestRecords（M03.F03.I06 检测记录列表域）；信封装配 ← internal/impl/api/inspection_catalog_impl.go catalogList（page 缺省 1、pageSize 缺省=len(items) 回显不切页）+ internal/impl/api/samples_impl.go TestRecordsListTestRecords（page/pageSize 缺省 1/20）；用例集形态 ← catalog_feature_test.go/samples_feature_test.go（httptest.NewRequest+httptest.NewRecorder 直打生成路由）+ feature_helpers_test.go doJSON 助手",
+  "method": "三包独立工程（零三方依赖、无 DB）：suites=共享用例集（table-driven 单元层 10 用例 + httptest 接口层 5 用例，按正确合同编写，用例名按行为命名）；根包 bench=正确实现（对照基线，全绿）；defects=缺陷注入版（同构函数上注入 8 个典型缺陷，编译通过 govet 静默，模拟无测试态上线的逻辑缺陷）。内存复刻替代 gorm SQL 层（过滤/排序/信封语义逐一对齐，如实标注），故不需要数据库隔离库",
+  "environment": {
+    "go_version": "go1.27.3 windows/amd64",
+    "os": "windows 11 Pro / Git Bash",
+    "cc": "gcc.exe (GCC) 15.2.0（scoop apps/gcc/15.2.0，不在默认 PATH，-race 前手工注入 PATH）",
+    "cgo": "CGO_ENABLED=1（-race 需要 cgo，默认 CGO_ENABLED 关闭时 -race 直接 build failed）",
+    "deps": "零三方依赖（stdlib only）",
+    "db": "未使用（内存复刻，无 DB 依赖——如实记录：卡中 PG 隔离库方案未触发）"
+  },
+  "items": [
+    {
+      "item": "覆盖率门槛定档（正确实现全绿态）",
+      "value": "go test -cover ./ = 82.1% of statements（Go cover 默认口径=语句覆盖）",
+      "note": "逐函数：CatalogList/RecordList 100%、ServeHTTP 85.7%、catalogList 66.7%（400 错误分支未经 HTTP 用例触达——接口用例未覆盖非法 kind 入口）、recordList 75.0%、queryInt 42.9%（非法数字串分支未覆盖）。读数含义：15 个用例把两个核心业务函数打满，handler 边缘分支（错误映射/非法参数）拖低总档位到 82%"
+    },
+    {
+      "item": "覆盖率门槛定档（缺陷注入版，带失败测试的覆盖率）",
+      "value": "go test -cover ./defects/ = 79.7% of statements（exit 1 失败态下 coverprofile 照常产出）",
+      "note": "关键判例：缺陷版覆盖率与正确版相近（79.7% vs 82.1%），漏网缺陷 D6 所在 recordList 缺省行已被用例执行（recordList 75.0% 已覆盖）——覆盖率量到『代码被执行』，拦不住『结果未被断言』"
+    },
+    {
+      "item": "-race 实测",
+      "value": "根包 go test -race ./ = PASS（1.581s，0 data race）；defects 包 -race exit 1 但 0 条 WARNING: DATA RACE（失败全为缺陷断言失败）",
+      "note": "-race 前置：CGO_ENABLED=1 + gcc 15.2.0 入 PATH，否则 build failed『-race requires cgo』——工具链前置条件如实记录"
+    },
+    {
+      "item": "无测试态机检口径（编译器+govet）",
+      "value": "defects 包 go build ./... exit 0、go vet ./... exit 0（8 缺陷全部静默通过）",
+      "note": "8 个缺陷全部是逻辑级（过滤条件/排序方向/缺省值/校验分支），编译器与 govet 均不可见——机检口径 0/8"
+    },
+    {
+      "item": "补测态用例集规模与运行",
+      "value": "table-driven 单元层 10 用例（catalog 6 + records 4）+ httptest 接口层 5 用例；根包 15/15 全 PASS（go test ./ exit 0）；defects 包 15 用例 = 11 FAIL / 4 PASS（exit 1）",
+      "note": "共享用例集 suites 包同一份，对正确/缺陷两实现分别挂接——证明缺陷差异全部来自实现而非用例分歧"
+    }
+  ],
+  "capture_matrix": [
+    {
+      "defect_id": "D1",
+      "type": "空值处理缺失（大小写归一）",
+      "inject": "logic.go CatalogList：keyword 比较侧 strings.ToLower 摘除（kw := keyword）",
+      "layer": "service",
+      "toolchain_discoverable": false,
+      "review_discoverable": "可（判断性口径：归一行缺失对照合同即见）",
+      "unit_table_driven": true,
+      "http_httptest": true,
+      "signal": "单元：keyword_case_insensitive FAIL（大写 MD-A 期望 1 行得 0 行）；接口：catalog_filter_case_insensitive FAIL"
+    },
+    {
+      "defect_id": "D2",
+      "type": "边界条件（排序方向翻转）",
+      "inject": "logic.go CatalogList：sort_order asc 比较符误为 >",
+      "layer": "service",
+      "toolchain_discoverable": false,
+      "review_discoverable": "可（判断性口径：一行比较符，但需对照排序合同）",
+      "unit_table_driven": true,
+      "http_httptest": false,
+      "signal": "单元：sort_order_then_code_asc FAIL（期望 [md-b md-a] 得 [md-a md-b]）；接口层用例不断言 items 行序，未捕获——接口层的断言面缺口之二"
+    },
+    {
+      "defect_id": "D3",
+      "type": "参数校验缺失（未知 kind 静默空集）",
+      "inject": "logic.go CatalogList：未知 kind 的 default 分支由返回 400 错误改为 return nil, nil",
+      "layer": "service",
+      "toolchain_discoverable": false,
+      "review_discoverable": "可（判断性口径：空 default 分支显眼）",
+      "unit_table_driven": true,
+      "http_httptest": false,
+      "signal": "单元：unknown_kind_rejected FAIL（期望 error 得 nil error）；接口层无非法 kind 用例，未捕获"
+    },
+    {
+      "defect_id": "D4",
+      "type": "空值处理缺失（可空参数 guard 摘除）",
+      "inject": "logic.go CatalogList：objectCode 空串短路 guard（!= \"\"）摘除，空串也参与等值过滤",
+      "layer": "service",
+      "toolchain_discoverable": false,
+      "review_discoverable": "可（判断性口径：guard 行整行消失）",
+      "unit_table_driven": true,
+      "http_httptest": true,
+      "signal": "单元：no_filter_returns_all FAIL（无过滤期望 3 行得 0 行）；接口：catalog_envelope_defaults FAIL（同信号）"
+    },
+    {
+      "defect_id": "D5",
+      "type": "边界条件（updated_at 排序方向翻转）",
+      "inject": "logic.go RecordList：updated_at desc 比较符误为 <（最新记录沉底）",
+      "layer": "service",
+      "toolchain_discoverable": false,
+      "review_discoverable": "可（判断性口径：需记得 desc 合同）",
+      "unit_table_driven": true,
+      "http_httptest": false,
+      "signal": "单元：tenant_scoped_order FAIL（期望 [TR-2 TR-1 TR-3] 得 [TR-1 TR-3 TR-2]）；接口用例不断言行序，未捕获"
+    },
+    {
+      "defect_id": "D6",
+      "type": "边界条件（信封缺省值缩容）",
+      "inject": "api.go recordList：pageSize 缺省 20 误写 10（一行字面量）",
+      "layer": "handler",
+      "toolchain_discoverable": false,
+      "review_discoverable": "难（判断性口径：缺省值 20→10 无显式契约锚点，review 需记得合同值；小 diff 高危漏检）",
+      "unit_table_driven": false,
+      "http_httptest": false,
+      "signal": "漏网：单元层不触达 handler；接口层 records_envelope_defaults 只断言 page/total/items 数、未断言 pageSize 字段——该用例在缺陷版上 PASS。D6 所在 recordList 缺省行已被执行（defects 包 recordList 覆盖 75.0%）——『已覆盖未断言』漏网判例"
+    },
+    {
+      "defect_id": "D7",
+      "type": "边界条件（信封 page 缺省 1→0）",
+      "inject": "api.go catalogList：page 缺省 1 误写 0",
+      "layer": "handler",
+      "toolchain_discoverable": false,
+      "review_discoverable": "可（判断性口径：缺省 1 是惯例锚点强的约定）",
+      "unit_table_driven": false,
+      "http_httptest": true,
+      "signal": "接口：catalog_envelope_explicit_filters FAIL（page 缺省期望 1 得 0）；单元层不触达 handler"
+    },
+    {
+      "defect_id": "D8",
+      "type": "参数校验缺失（过滤条件失效→越权读面）",
+      "inject": "logic.go RecordList：sampleId 过滤条件整块摘除",
+      "layer": "service",
+      "toolchain_discoverable": false,
+      "review_discoverable": "可（判断性口径：过滤块整块消失显眼）",
+      "unit_table_driven": true,
+      "http_httptest": true,
+      "signal": "单元：sample_id_filter FAIL（期望 2 行得 3 行）+ unknown_sample_empty FAIL（期望空集得 3 行）；接口：records_filter_via_http FAIL（期望 2 行得 3 行）"
+    }
+  ],
+  "capture_rates": {
+    "before_no_tests_toolchain": "0/8（编译器+govet 机检口径，实跑 exit 0 证据）",
+    "before_no_tests_review": "7/8 可发现（人工 review 口径，判断性非机检：D1-D5/D7/D8 标可、D6 标难——依赖审者记得合同值，且不可重复、不可回归）",
+    "after_unit_table_driven": "6/8 = 75%（D1/D2/D3/D4/D5/D8；D6/D7 在 handler 层不在单元面）",
+    "after_http_httptest_alone": "4/8 = 50%（D1/D4/D7/D8；行序与非法 kind 未进接口断言面）",
+    "after_unit_plus_http": "7/8 = 87.5%（双层合计，唯一漏网 D6）",
+    "escaped": "D6（信封 pageSize 缺省 20→10）：编译器/govet 不可见、review 难、单元层不触达、接口层断言面缺口——补测后仍漏网，恰落在『已覆盖未断言』缝隙"
+  },
+  "caveats": [
+    "内存复刻替代 gorm SQL 层：过滤/排序/信封语义逐一对齐仓码，SQL 生成与 DB 行为不在本实测范围（如实标注，与 ch006 同法）",
+    "认证面简化：X-Tenant 头替代 Bearer claim 的 tenant_id，认证/签发不在范围；错误映射简化为 400 JSON（仓码 familyerrors.Write 的完整状态码映射不在范围）",
+    "review 可发现性为人工判断性口径，非机检、不可重复——只在『无测试态』与补测态对比时作参照，不作捕获率主口径",
+    "缺陷注入是同一函数上的最小一行式注入，每个缺陷标注 // DEFECT Dx，可溯源到注入点",
+    "接口层未捕获 D2/D3/D5 是接口用例断言面缺口（行序/非法 kind 未进断言），如实记录不为叙事修饰"
+  ]
+}
