@@ -1,0 +1,32 @@
+{
+  "bench_id": "ch005-concurrency-bench",
+  "date": "2026-12-16",
+  "scene": "M05.F01.I06 仪表盘统计聚合（summary_service.DashboardStats 同款四查询：sample_receipts 全量 scope 排序 + contracts/samples count + inspection_report_names 预载 + 内存归约），隔离库 x029_ch005_verify 种子 inspection_report_names=30 / contracts=300 / sample_receipts=8000 / samples=8000（tenant TENANT-001）",
+  "env": {
+    "go": "go1.27.3 windows/amd64",
+    "cpu": "12 cores (NumCPU=12, GOMAXPROCS=12)",
+    "db": "本机 PG 127.0.0.1:54321，连接池 SetMaxOpenConns=20（> 最大并发档 16，池非瓶颈）",
+    "checksum": "receipts=8000 contracts=300 samples=8000 bucketSum=7000 rateDenomSum=6133（两轮串行/并发全档一致）",
+    "warmup_runs": 3,
+    "passes": 2
+  },
+  "records": [
+    { "bench_id": "ch005-bench-serial-p1", "version": "serial", "workers": 1, "N": 50, "total_ms": 1603.4, "throughput_ops_per_s": 31.18, "mean_ms": 32.067, "note": "第 1 轮" },
+    { "bench_id": "ch005-bench-serial-p2", "version": "serial", "workers": 1, "N": 50, "total_ms": 1525.7, "throughput_ops_per_s": 32.77, "mean_ms": 30.515, "note": "第 2 轮" },
+    { "bench_id": "ch005-bench-workers4-p1", "version": "workers", "workers": 4, "N": 50, "total_ms": 747.1, "throughput_ops_per_s": 66.93, "mean_ms": 14.941, "note": "第 1 轮；加速 2.15x" },
+    { "bench_id": "ch005-bench-workers4-p2", "version": "workers", "workers": 4, "N": 50, "total_ms": 569.7, "throughput_ops_per_s": 87.77, "mean_ms": 11.394, "note": "第 2 轮；加速 2.68x" },
+    { "bench_id": "ch005-bench-workers8-p1", "version": "workers", "workers": 8, "N": 50, "total_ms": 662.6, "throughput_ops_per_s": 75.46, "mean_ms": 13.252, "note": "第 1 轮；加速 2.42x" },
+    { "bench_id": "ch005-bench-workers8-p2", "version": "workers", "workers": 8, "N": 50, "total_ms": 432.0, "throughput_ops_per_s": 115.74, "mean_ms": 8.64, "note": "第 2 轮；加速 3.53x，两轮中最高吞吐档" },
+    { "bench_id": "ch005-bench-workers16-p1", "version": "workers", "workers": 16, "N": 50, "total_ms": 580.7, "throughput_ops_per_s": 86.11, "mean_ms": 11.613, "note": "第 1 轮；加速 2.76x" },
+    { "bench_id": "ch005-bench-workers16-p2", "version": "workers", "workers": 16, "N": 50, "total_ms": 450.1, "throughput_ops_per_s": 111.08, "mean_ms": 9.003, "note": "第 2 轮；加速 3.39x，较 8 档回落（饱和拐点）" },
+    { "bench_id": "ch005-goroutine-cost", "version": "cost", "workers": null, "N": 10000, "total_ms": 11.551, "throughput_ops_per_s": null, "mean_ms": null, "note": "create_ms=11.551（第 2 轮 11.588），heap_delta_kb=5573.7（第 2 轮 5653.2）→ 约 0.55-0.57 KB/个；spawn=1000 对照 create_ms=0.504-1.516 / 608-609 KB。方法=runtime.MemStats HeapAlloc 差值（spawn 前 runtime.GC），peak NumGoroutine 实测恰好 1000/10000" }
+  ],
+  "race": {
+    "command": "CGO_ENABLED=1 go test -race -run TestWorkerPoolRace -v .",
+    "first_attempt": "CGO_ENABLED 缺省失败：\"go: -race requires cgo; enable cgo by setting CGO_ENABLED=1\"；置 CGO_ENABLED=1 后 \"cgo: C compiler \\\"gcc\\\" not found\"（机器无任何 gcc）",
+    "resolution": "scoop install gcc（15.2.0，每用户可逆）后重跑",
+    "result": "PASS clean（--- PASS: TestWorkerPoolRace (3.45s)，0 data race）",
+    "note": "worker pool channel 派发/归约、worker 各持局部结果，无共享变量写入——与静态推断一致"
+  },
+  "real_endpoint_round": "跳过（可选增强，时间预算内已完成同构四查询隔离库实测；基线服务起服+token+HTTP 压测留待时间富余，未硬凑）"
+}
