@@ -1,0 +1,368 @@
+探针10 底料：saas 仓手写 JWT 面+两 token 生成点源码逐字摘录
+快照=saas-identity-platform-go@v0.2.6-20261215 git archive（源 commit acd71a74）
+
+### internal/impl/auth/jwt.go (saas-baseline @ v0.2.6 快照实件逐字，行号=文件真实行号)
+-- 行 1-3 --
+   1| // Package auth — 认证基础件：手写 HS256 JWT（禁三方 jwt 库，version-lock 裁定）、
+   2| // 密码校验（plain: 直等 + bcrypt 兜底）、Bearer/租户守卫（镜像 rails 同门）。
+   3| package auth
+-- 行 17-51 --
+  17| // env 必需四件（fail-fast，无兜底——suite-hard-rules §1）。
+  18| func jwtEnv() (key, issuer, audience string, ttl int, err error) {
+  19| 	key = os.Getenv("JWT_SIGNING_KEY")
+  20| 	if key == "" {
+  21| 		return "", "", "", 0, errors.New("缺少环境变量 JWT_SIGNING_KEY（禁默认值兜底）")
+  22| 	}
+  23| 	issuer = os.Getenv("JWT_ISSUER")
+  24| 	if issuer == "" {
+  25| 		return "", "", "", 0, errors.New("缺少环境变量 JWT_ISSUER（禁默认值兜底）")
+  26| 	}
+  27| 	audience = os.Getenv("JWT_AUDIENCE")
+  28| 	if audience == "" {
+  29| 		return "", "", "", 0, errors.New("缺少环境变量 JWT_AUDIENCE（禁默认值兜底）")
+  30| 	}
+  31| 	raw := os.Getenv("JWT_TTL_SECONDS")
+  32| 	ttl, err = strconv.Atoi(raw)
+  33| 	if err != nil || ttl <= 0 {
+  34| 		return "", "", "", 0, fmt.Errorf("JWT_TTL_SECONDS 非法 %q: %w", raw, err)
+  35| 	}
+  36| 	return key, issuer, audience, ttl, nil
+  37| }
+  38| 
+  39| func b64(b []byte) string { return base64.RawURLEncoding.EncodeToString(b) }
+  40| 
+  41| // TTLSeconds 取 JWT_TTL_SECONDS（login payload expires_in 用；fail-fast 同 encode）。
+  42| func TTLSeconds() (int, error) {
+  43| 	_, _, _, ttl, err := jwtEnv()
+  44| 	return ttl, err
+  45| }
+  46| 
+  47| func hs256(key string, signingInput string) string {
+  48| 	mac := hmac.New(sha256.New, []byte(key))
+  49| 	mac.Write([]byte(signingInput))
+  50| 	return b64(mac.Sum(nil))
+  51| }
+-- 行 53-79 --
+  53| // Encode 签发 HS256：payload 注入 iat/exp/iss/aud（rails Auth::JwtVerifier.encode 同形）。
+  54| func Encode(payload map[string]any) (string, error) {
+  55| 	key, issuer, audience, ttl, err := jwtEnv()
+  56| 	if err != nil {
+  57| 		return "", err
+  58| 	}
+  59| 	now := time.Now().Unix()
+  60| 	full := make(map[string]any, len(payload)+4)
+  61| 	for k, v := range payload {
+  62| 		full[k] = v
+  63| 	}
+  64| 	full["iat"] = now
+  65| 	full["exp"] = now + int64(ttl)
+  66| 	full["iss"] = issuer
+  67| 	full["aud"] = audience
+  68| 
+  69| 	header, err := json.Marshal(map[string]string{"alg": "HS256", "typ": "JWT"})
+  70| 	if err != nil {
+  71| 		return "", err
+  72| 	}
+  73| 	body, err := json.Marshal(full)
+  74| 	if err != nil {
+  75| 		return "", err
+  76| 	}
+  77| 	signingInput := b64(header) + "." + b64(body)
+  78| 	return signingInput + "." + hs256(key, signingInput), nil
+  79| }
+-- 行 81-127 --
+  81| // Verify 验签 HS256：结构三段、header alg 恒等 HS256（alg 混淆拒）、签名 HMAC 比对、
+  82| // exp/iss/aud 全验。任一不过返回带语义的错误（上层统一转 401）。
+  83| func Verify(token string) (map[string]any, error) {
+  84| 	key, issuer, audience, _, err := jwtEnv()
+  85| 	if err != nil {
+  86| 		return nil, err
+  87| 	}
+  88| 	parts := splitSegments(token)
+  89| 	if len(parts) != 3 {
+  90| 		return nil, errors.New("token 段数非 3")
+  91| 	}
+  92| 	headerRaw, err := base64.RawURLEncoding.DecodeString(parts[0])
+  93| 	if err != nil {
+  94| 		return nil, fmt.Errorf("header 解码失败: %w", err)
+  95| 	}
+  96| 	var header struct {
+  97| 		Alg string `json:"alg"`
+  98| 	}
+  99| 	if err := json.Unmarshal(headerRaw, &header); err != nil {
+ 100| 		return nil, fmt.Errorf("header 解析失败: %w", err)
+ 101| 	}
+ 102| 	if header.Alg != "HS256" {
+ 103| 		return nil, fmt.Errorf("alg %q 非法（仅接受 HS256）", header.Alg)
+ 104| 	}
+ 105| 	signingInput := parts[0] + "." + parts[1]
+ 106| 	if !hmac.Equal([]byte(hs256(key, signingInput)), []byte(parts[2])) {
+ 107| 		return nil, errors.New("签名校验失败")
+ 108| 	}
+ 109| 	payloadRaw, err := base64.RawURLEncoding.DecodeString(parts[1])
+ 110| 	if err != nil {
+ 111| 		return nil, fmt.Errorf("payload 解码失败: %w", err)
+ 112| 	}
+ 113| 	var claims map[string]any
+ 114| 	if err := json.Unmarshal(payloadRaw, &claims); err != nil {
+ 115| 		return nil, fmt.Errorf("payload 解析失败: %w", err)
+ 116| 	}
+ 117| 	if exp, ok := numField(claims, "exp"); ok && time.Now().Unix() >= int64(exp) {
+ 118| 		return nil, errors.New("token 已过期")
+ 119| 	}
+ 120| 	if iss, _ := claims["iss"].(string); iss != issuer {
+ 121| 		return nil, fmt.Errorf("iss %q 不符", iss)
+ 122| 	}
+ 123| 	if aud, _ := claims["aud"].(string); aud != audience {
+ 124| 		return nil, fmt.Errorf("aud %q 不符", aud)
+ 125| 	}
+ 126| 	return claims, nil
+ 127| }
+
+### internal/impl/service/login_service.go (saas-baseline @ v0.2.6 快照实件逐字，行号=文件真实行号)
+-- 行 24-31 --
+  24| // LoginService 密码登录语义（镜像 rails Auth::LoginService，M01.F04.I01）：
+  25| // 未知用户与错密码同 401（不泄露存在性）；锁窗口内正确密码也 423；成功清零计数。
+  26| type LoginService struct {
+  27| 	DB       *gorm.DB
+  28| 	Username string
+  29| 	Password string
+  30| 	ClientID string
+  31| }
+-- 行 118-162 --
+ 118| // persistTokenPair 落库 token 对（镜像 springboot persistTokenPair）：access 行
+ 119| // access_token="n/a"，refresh 行 "rt_<uuid>" 30 天，两行都带 tenantId（refresh
+ 120| // rotate 继承 → 响应必有 tenantId；漏写 = normalize 剔 nil 后四方比对分叉）。
+ 121| func (s *LoginService) persistTokenPair(user *entity.SysUser, tenantID string) (string, error) {
+ 122| 	now := time.Now()
+ 123| 	at := entity.OauthAccessToken{
+ 124| 		Id:          ids.NewUUID(),
+ 125| 		TokenId:     "at_" + ids.NewUUID(),
+ 126| 		AccessToken: "n/a",
+ 127| 		ClientId:    s.ClientID,
+ 128| 		UserId:      &user.Id,
+ 129| 		TenantId:    &tenantID,
+ 130| 		TokenType:   "Bearer",
+ 131| 		ExpiresAt:   now.Add(time.Hour),
+ 132| 		Revoked:     false,
+ 133| 		CreatedAt:   now,
+ 134| 	}
+ 135| 	if err := s.DB.Create(&at).Error; err != nil {
+ 136| 		return "", err
+ 137| 	}
+ 138| 	refreshToken := "rt_" + ids.NewUUID()
+ 139| 	rt := entity.OauthRefreshToken{
+ 140| 		Id:            ids.NewUUID(),
+ 141| 		RefreshToken:  refreshToken,
+ 142| 		AccessTokenId: at.Id,
+ 143| 		ClientId:      s.ClientID,
+ 144| 		UserId:        &user.Id,
+ 145| 		TenantId:      &tenantID,
+ 146| 		ExpiresAt:     now.Add(30 * 24 * time.Hour),
+ 147| 		Revoked:       false,
+ 148| 		CreatedAt:     now,
+ 149| 	}
+ 150| 	if err := s.DB.Create(&rt).Error; err != nil {
+ 151| 		return "", err
+ 152| 	}
+ 153| 	return refreshToken, nil
+ 154| }
+ 155| 
+ 156| func (s *LoginService) loginPayload(user *entity.SysUser, tenantID, refreshToken string) (map[string]any, error) {
+ 157| 	token, err := auth.Encode(map[string]any{"sub": user.Id, "tenant_id": tenantID})
+ 158| 	if err != nil {
+ 159| 		return nil, err
+ 160| 	}
+ 161| 	ttl, err := auth.TTLSeconds()
+ 162| 	if err != nil {
+
+### internal/impl/service/oauth/token.go (saas-baseline @ v0.2.6 快照实件逐字，行号=文件真实行号)
+-- 行 3-7 --
+   3| // token.go — OAuth token 双 grant（镜像 rails Oauth::TokenService，M04.F03.I02/I03）：
+   4| // - authorization_code：code 一次性消费（过期/redirect 不匹配均删行，重放 400）
+   5| // - refresh_token：revoked 400；rotate（旧行标 revoked，新行 client_id 沿用旧行，
+   6| //   scope 继承 access token 行）
+   7| // 错误形状 {code: INVALID_*, message} 400（springboot ResponseEntity 镜像）。
+-- 行 111-154 --
+ 111| func (s *TokenService) rotateRefresh() (map[string]any, error) {
+ 112| 	if s.RefreshToken == "" {
+ 113| 		return nil, invalid("INVALID_REQUEST", "refreshToken is required")
+ 114| 	}
+ 115| 	var row entity.OauthRefreshToken
+ 116| 	err := s.DB.Where("refresh_token = ?", s.RefreshToken).First(&row).Error
+ 117| 	if errors.Is(err, gorm.ErrRecordNotFound) {
+ 118| 		return nil, invalid("INVALID_GRANT", "refresh token 不存在")
+ 119| 	}
+ 120| 	if err != nil {
+ 121| 		return nil, err
+ 122| 	}
+ 123| 	if row.Revoked {
+ 124| 		return nil, invalid("INVALID_GRANT", "revoked refresh_token")
+ 125| 	}
+ 126| 	scope := ""
+ 127| 	var access entity.OauthAccessToken
+ 128| 	if err := s.DB.Where("id = ?", row.AccessTokenId).First(&access).Error; err == nil && access.Scope != nil {
+ 129| 		scope = *access.Scope
+ 130| 	}
+ 131| 	userID, tenantID := "", ""
+ 132| 	if row.UserId != nil {
+ 133| 		userID = *row.UserId
+ 134| 	}
+ 135| 	if row.TenantId != nil {
+ 136| 		tenantID = *row.TenantId
+ 137| 	}
+ 138| 	// 轮换段原子性（5.123②）：撤销旧行与签发新对同事务——签发段失败回滚，
+ 139| 	// 旧行 revoked 还原，refresh 可重试；禁止「旧废新未落」半态
+ 140| 	var out map[string]any
+ 141| 	err = s.DB.Transaction(func(tx *gorm.DB) error {
+ 142| 		if terr := tx.Model(&entity.OauthRefreshToken{}).Where("id = ?", row.Id).
+ 143| 			Update("revoked", true).Error; terr != nil {
+ 144| 			return terr
+ 145| 		}
+ 146| 		var terr error
+ 147| 		out, terr = s.issue(tx, row.ClientId, userID, tenantID, scope)
+ 148| 		return terr
+ 149| 	})
+ 150| 	if err != nil {
+ 151| 		return nil, err
+ 152| 	}
+ 153| 	return out, nil
+ 154| }
+-- 行 156-216 --
+ 156| // issue 新 refresh 落库（"rt_<uuid>" 30 天）+ HS256 access JWT（镜像 persistTokenPair）。
+ 157| // db 句柄入参：轮换路径传事务句柄（5.123②），exchange 路径传 s.DB。
+ 158| func (s *TokenService) issue(db *gorm.DB, clientID, userID, tenantID, scope string) (map[string]any, error) {
+ 159| 	accessToken, err := auth.Encode(map[string]any{"sub": userID, "tenant_id": tenantID})
+ 160| 	if err != nil {
+ 161| 		return nil, err
+ 162| 	}
+ 163| 	now := time.Now()
+ 164| 	access := entity.OauthAccessToken{
+ 165| 		Id:          ids.NewUUID(),
+ 166| 		TokenId:     "at_" + ids.NewUUID(),
+ 167| 		AccessToken: "n/a",
+ 168| 		ClientId:    clientID,
+ 169| 		UserId:      strPtr(userID),
+ 170| 		TenantId:    strPtr(tenantID),
+ 171| 		Scope:       strPtrNonEmpty(scope),
+ 172| 		TokenType:   "Bearer",
+ 173| 		ExpiresAt:   now.Add(time.Hour),
+ 174| 		Revoked:     false,
+ 175| 		CreatedAt:   now,
+ 176| 	}
+ 177| 	if err := db.Create(&access).Error; err != nil {
+ 178| 		return nil, err
+ 179| 	}
+ 180| 	refresh := "rt_" + ids.NewUUID()
+ 181| 	if err := db.Create(&entity.OauthRefreshToken{
+ 182| 		Id:            ids.NewUUID(),
+ 183| 		RefreshToken:  refresh,
+ 184| 		AccessTokenId: access.Id,
+ 185| 		ClientId:      clientID,
+ 186| 		UserId:        strPtr(userID),
+ 187| 		TenantId:      strPtr(tenantID),
+ 188| 		ExpiresAt:     now.Add(30 * 24 * time.Hour),
+ 189| 		Revoked:       false,
+ 190| 		CreatedAt:     now,
+ 191| 	}).Error; err != nil {
+ 192| 		return nil, err
+ 193| 	}
+ 194| 	ttl, err := auth.TTLSeconds()
+ 195| 	if err != nil {
+ 196| 		return nil, err
+ 197| 	}
+ 198| 	// scope 逗号转空格（rails split(',').join(' ') 镜像）
+ 199| 	outScope := ""
+ 200| 	for i, part := range strings.Split(scope, ",") {
+ 201| 		if i > 0 {
+ 202| 			outScope += " "
+ 203| 		}
+ 204| 		outScope += part
+ 205| 	}
+ 206| 	return map[string]any{
+ 207| 		"access_token":  accessToken,
+ 208| 		"refresh_token": refresh,
+ 209| 		"token_type":    "Bearer",
+ 210| 		"expires_in":    ttl,
+ 211| 		"scope":         outScope,
+ 212| 		"user_id":       userID,
+ 213| 		"client_id":     clientID,
+ 214| 		"tenant_id":     tenantID,
+ 215| 	}, nil
+ 216| }
+
+### internal/impl/api/oauth_impl.go (saas-baseline @ v0.2.6 快照实件逐字，行号=文件真实行号)
+-- 行 49-83 --
+  49| // OAuthToken POST /oauth/token —— 匿名；INVALID_* 走 400 {code,message}（M04.F03.I02/I03）。
+  50| func (s *Server) OAuthToken(w http.ResponseWriter, r *http.Request) {
+  51| 	var body genapi.TokenRequest
+  52| 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+  53| 		familyerrors.Write(w, familyerrors.ErrBadRequest("malformed JSON body"))
+  54| 		return
+  55| 	}
+  56| 	code, refreshToken, redirectURI := "", "", ""
+  57| 	if body.Code != nil {
+  58| 		code = *body.Code
+  59| 	}
+  60| 	if body.RefreshToken != nil {
+  61| 		refreshToken = *body.RefreshToken
+  62| 	}
+  63| 	if body.RedirectUri != nil {
+  64| 		redirectURI = *body.RedirectUri
+  65| 	}
+  66| 	payload, err := (&oauthsvc.TokenService{
+  67| 		DB: s.DB, GrantType: string(body.GrantType), ClientID: body.ClientId,
+  68| 		Code: code, RefreshToken: refreshToken, RedirectURI: redirectURI,
+  69| 	}).Call()
+  70| 	if err != nil {
+  71| 		if errorCode, message, ok := oauthsvc.AsFamilyE(err); ok {
+  72| 			familyerrors.Write(w, &familyerrors.E{
+  73| 				Status:  http.StatusBadRequest,
+  74| 				Code:    errorCode,
+  75| 				Message: message,
+  76| 			})
+  77| 			return
+  78| 		}
+  79| 		familyerrors.Write(w, err)
+  80| 		return
+  81| 	}
+  82| 	render.WriteJSON(w, http.StatusOK, payload)
+  83| }
+
+### internal/impl/api/auth_impl.go (saas-baseline @ v0.2.6 快照实件逐字，行号=文件真实行号)
+-- 行 17-50 --
+  17| // SessionsLogin POST /api/v1/auth/login —— 密码登录（M01.F04.I01）。
+  18| func (s *Server) SessionsLogin(w http.ResponseWriter, r *http.Request) {
+  19| 	var body genapi.LoginRequest
+  20| 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+  21| 		familyerrors.Write(w, familyerrors.ErrBadRequest("malformed JSON body"))
+  22| 		return
+  23| 	}
+  24| 	// 必填校验顺序镜像 rails login_params：username → password → clientId
+  25| 	for _, kv := range []struct {
+  26| 		key string
+  27| 		val string
+  28| 	}{
+  29| 		{"username", body.Username},
+  30| 		{"password", body.Password},
+  31| 		{"clientId", body.ClientId},
+  32| 	} {
+  33| 		if kv.val == "" {
+  34| 			familyerrors.Write(w, familyerrors.ErrBadRequest(kv.key+": is required"))
+  35| 			return
+  36| 		}
+  37| 	}
+  38| 	svc := service.LoginService{
+  39| 		DB:       s.DB,
+  40| 		Username: body.Username,
+  41| 		Password: body.Password,
+  42| 		ClientID: body.ClientId,
+  43| 	}
+  44| 	payload, err := svc.Call()
+  45| 	if err != nil {
+  46| 		familyerrors.Write(w, err)
+  47| 		return
+  48| 	}
+  49| 	render.WriteJSON(w, http.StatusOK, payload)
+  50| }
+

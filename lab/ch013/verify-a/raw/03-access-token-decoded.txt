@@ -1,0 +1,30 @@
+探针03：alice 密码登录 access token 解码（source=raw/02-login-alice.txt 逐字提取）
+
+== access token 完整三段（逐字，来自 raw 源件） ==
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0Mjc1NDEsImlhdCI6MTc5NzQyMzk0MSwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLWIwMDAwMDAwMDAwMSIsInRlbmFudF9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJ9.Xxj5kb5Xpk9BGOnqIoburMINhrdc5CI1Qi4A0OefBcI
+
+== 段1 header（base64url 原文） ==
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+== 段1 header 解码 ==
+{"alg":"HS256","typ":"JWT"}
+
+== 段2 payload（base64url 原文） ==
+eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0Mjc1NDEsImlhdCI6MTc5NzQyMzk0MSwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLWIwMDAwMDAwMDAwMSIsInRlbmFudF9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJ9
+== 段2 payload 解码（claim 面） ==
+{
+  "aud": "saas-identity-platform-clients",
+  "exp": 1797427541,
+  "iat": 1797423941,
+  "iss": "saas-identity-platform",
+  "sub": "00000000-0000-0000-0000-b00000000001",
+  "tenant_id": "00000000-0000-0000-0000-000000000001"
+}
+exp - iat = 3600 秒（TTL）
+
+== 段3 签名段（base64url 原文，HMAC-SHA256 输出的 b64） ==
+Xxj5kb5Xpk9BGOnqIoburMINhrdc5CI1Qi4A0OefBcI
+签名段字符数=43（SHA-256=32B -> base64url 无填充=43 字符）
+
+== refreshToken（对照形态，逐字） ==
+rt_2207c438-e748-4c62-9935-2804d42c4aef
+refreshToken 是否含点号（JWT 形）: False

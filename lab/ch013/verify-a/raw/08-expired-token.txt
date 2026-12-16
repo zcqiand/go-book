@@ -1,0 +1,6 @@
+探针08 底料：过期 token（同钥重签，exp/iat 均过去值；键序与仓内 Encode json.Marshal 同形）
+签名钥=dev-key-32-bytes-minimum-length!（快照 .env.test 本机 dev 钥，如实登记）
+构造时戳 now=1797424052；iat=1797416852（now-7200）；exp=1797420452（now-3600）
+token 全文：
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0MjA0NTIsImlhdCI6MTc5NzQxNjg1MiwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLWIwMDAwMDAwMDAwMSIsInRlbmFudF9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJ9.KwOj19XNhKEMT_tl_rC6sf9dhdNdjBh_rztBwaAsIag
+预期分支（jwt.go Verify）=「token 已过期」错误 -> 上层 401

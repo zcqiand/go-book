@@ -1,0 +1,104 @@
+{
+  "chapter": 13,
+  "arm": "A",
+  "task": "ch013 实测 A 臂：手写 JWT——快照导出+源码底查+隔离库+起服令牌对实录",
+  "date": "2026-12-16",
+  "snapshot": {
+    "repo": "saas-identity-platform-go",
+    "tag": "v0.2.6-20261215",
+    "source_commit": "acd71a740df7769f710baa144d102078efb3d4be",
+    "export": "git archive v0.2.6-20261215 | tar -x（fresh 导出，未复用 ch012 快照）",
+    "path": "output/xr-know-029/code/go-book/lab/ch013/saas-baseline/",
+    "worktree_drift": "仓工作树=tag+3 commit 越态，全程零触碰；lab 仓工作树 v0.2.7 越态禁读，g-077 底料走 v0.2.6-20261210 快照（源 commit b6b2d7f2c87e3010b62b1f68f6d92703382e4b76），落 _work/lab-baseline（scratch 不入库）"
+  },
+  "fn_bindings_check": {
+    "status": "all_in_place",
+    "files": [
+      "internal/impl/api/auth_impl.go",
+      "internal/impl/service/login_service.go",
+      "internal/impl/api/oauth_impl.go",
+      "internal/impl/service/oauth/token.go"
+    ],
+    "fn_id_comments": {
+      "M01.F04.I01": "auth_impl.go:17 SessionsLogin POST /api/v1/auth/login（密码登录）；login_service.go:24 LoginService（M01.F04.I01 注释在位）",
+      "M04.F03.I02": "oauth_impl.go:49 OAuthToken POST /api/v1/oauth/token（注释 M04.F03.I02/I03）；token.go:3 双 grant 注释（M04.F03.I02/I03）"
+    },
+    "note": "无出入，不触发停笔条款。真路径注意：token 端点挂 /api/v1 前缀（首探 /oauth/token 404 实录见 receipt 差异段）"
+  },
+  "jwt_source_facts": {
+    "impl_file": "internal/impl/auth/jwt.go（全仓唯一 hmac.New 命中=手写 HS256 唯一实码位）",
+    "deps": "crypto/hmac + crypto/sha256 + encoding/base64(RawURLEncoding) + encoding/json，零三方 JWT 库（version-lock 家族约定实码对上）",
+    "encode": "Encode(payload) 注入 iat/exp/iss/aud 四 claim（jwt.go:64-67）；header={alg:HS256,typ:JWT}；签名输入=b64url(header).b64url(payload)；hs256=hmac.New(sha256.New,[]byte(key))",
+    "verify_branches": [
+      "段数非 3（jwt.go:89-90）",
+      "header 解码失败（92-94）",
+      "header 解析失败（99-101）",
+      "alg 非 HS256 拒（alg 混淆防护，102-104）",
+      "签名校验失败（hmac.Equal 恒时比较，106-108）——签名先于 payload 解码",
+      "payload 解码失败（109-111）",
+      "payload 解析失败（114-116）",
+      "token 已过期（now >= exp 即判过期含边界，117-119）",
+      "iss 不符（120-122）",
+      "aud 不符（123-125）"
+    ],
+    "key_length": "saas jwtEnv 只查非空，无 ≥32B 硬约束；lab token_service.go:42 有 MinSigningKeyLength=32 硬约束（两仓差异之一）",
+    "login_issue_chain": "auth_impl.go SessionsLogin→service.LoginService.Call→loginPayload:157 auth.Encode(map{\"sub\":user.Id,\"tenant_id\":tenantID})=access JWT 唯一生成点；persistTokenPair(121-154)=refresh 落库点（\"rt_<uuid>\" 30 天，AccessToken 列=\"n/a\" 即 JWT 不入库无状态）",
+    "oauth_issue_chain": "oauth/token.go rotateRefresh(111-154)：旧 rt 行 revoked=true+issue 新对同事务（5.123② 轮换原子性）；issue(158-216)：auth.Encode({sub,tenant_id})=token 端点 access JWT 生成点，新 rt 30 天落库，scope 逗号转空格"
+  },
+  "g077_lab_vs_saas": {
+    "raw": "raw/11-lab-jwt-excerpts.txt + raw/12-g077-claims-compare.txt",
+    "saas_claim_face": "access JWT claims = sub, tenant_id, iat, exp, iss, aud（login Encode 注入 aud）；refresh = opaque \"rt_<uuid>\"（非 JWT）；env 四件含 JWT_AUDIENCE",
+    "lab_claim_face": "access JWT claims = sub, tenant_id?, typ=access, iss, iat, exp（无 aud）；refresh 也是 JWT claims = sub, saas_refresh_token, typ=refresh, iss, iat, exp（可嵌 tenant_id）；env 三件无 JWT_AUDIENCE，另需 JWT_REFRESH_TTL_SECONDS",
+    "differences_verbatim": [
+      "lab jwt.go 包注释：lab 家族有意差异（REQ-2026-004）——lab 契约 token 不带 audience claim，验签也不读 aud",
+      "lab Encode 只注入 iat/exp/iss（jwt.go:65-67），无 aud 注入",
+      "lab Verify 无 aud 校验段；且多 ignoreExpiration ...bool 可变参（跳过 exp 检查其余照验，refresh 头链消费过期 access 的 tenant_id claim 用）——saas Verify 无此能力",
+      "lab 有 typ claim（access/refresh 类型区分）+VerifyTyp；saas 无 typ claim",
+      "lab refresh 是自签 JWT（rotate-once 载体内嵌 saas_refresh_token claim）；saas refresh 是 opaque rt_uuid 落库行",
+      "lab 签名钥 ≥32B 硬约束（token_service.go MinSigningKeyLength）；saas 仅非空校验"
+    ]
+  },
+  "isolated_db": {
+    "name": "x029_ch013_verify",
+    "host": "127.0.0.1:54321（本机 PG，唯一准许宿主）",
+    "user": "postgres/postgres",
+    "tables_public": 13,
+    "seed_rows_total": 145,
+    "seed_detail": {"tenant": 3, "oauth_client": 4, "sys_user": 5, "sys_role": 4, "tenant_member": 6, "tenant_member_role": 6, "tenant_application": 3, "sys_menu": 42, "sys_role_menu": 72},
+    "migration": "shared 仓 scripts/migrate-db.mjs（PG_* env），与 ch012 同数",
+    "seed": "shared 仓 scripts/seed-db.mjs（DATABASE_URL env）",
+    "shared_repo_head": "47ad8c1（非冻结态，与 ch012 同 HEAD，如实登记）"
+  },
+  "server": {
+    "port": 5115,
+    "env": "SERVER_PORT=5115 + DATABASE_URL=...x029_ch013_verify + JWT 四键（JWT_SIGNING_KEY=dev-key-32-bytes-minimum-length!/ISSUER=saas-identity-platform/AUDIENCE=saas-identity-platform-clients/TTL=3600）+ SAAS_CORS_ALLOWED_ORIGINS（fail-fast 必需）",
+    "start": "快照目录 go run ./cmd/server → listening addr=:5115",
+    "server_log": "raw/server.log 仅 listening 一行；本轮零 GORM SLOW SQL 行（ch012 冷启动慢查询未复现，如实登记）"
+  },
+  "probe_results": [
+    {"probe": "GET /health 无 token（JWT 无关端点对照）", "status": 200, "body": "{\"ok\":true,\"mode\":\"go\"}", "raw": "01-health-no-token.txt"},
+    {"probe": "POST /api/v1/auth/login alice/dev123456/lab-management", "status": 200, "body": "accessToken(HS256 JWT)+refreshToken(rt_uuid)+currentTenantId+availableTenants(2)+expiresIn=3600+tokenType=Bearer", "raw": "02-login-alice.txt + 02-login-alice-headers.txt"},
+    {"probe": "access token 解码", "reading": "header={alg:HS256,typ:JWT}；claims=aud/iss/sub/tenant_id/iat/exp 六键；exp-iat=3600；签名段 43 字符=32B SHA-256 b64url 无填充", "raw": "03-access-token-decoded.txt"},
+    {"probe": "GET /api/v1/me/tenants 带 access token（有效性基线）", "status": 200, "raw": "04-me-tenants-with-token.txt"},
+    {"probe": "POST /api/v1/oauth/token grantType=refresh_token（M04.F03.I02 换发）", "status": 200, "body": "新 accessToken（新 iat/exp/新签名）+新 refreshToken(rt_uuid 轮换)+tenantId 继承+scope 空+expiresIn=3600", "raw": "05-oauth-refresh.txt + 05-oauth-refresh-headers.txt"},
+    {"probe": "换发前/后 token 解码对照", "reading": "claim 六键前后同形同值（仅 iat/exp+256s）；签名段不同（新签）；refresh rt_uuid 轮换", "raw": "06-refresh-compare.txt"},
+    {"probe": "旧 refresh token 复用", "status": 400, "body": "{\"code\":\"INVALID_GRANT\",\"message\":\"revoked refresh_token\"}——rotate-once 实证（与 token.go:123-125 分支逐字对上）", "raw": "07-refresh-reuse-old.txt"},
+    {"probe": "过期 token（同钥重签 iat=now-7200/exp=now-3600）打 /me/tenants", "status": 401, "body": "{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"invalid credentials\"} + WWW-Authenticate: Bearer realm=\"api\"——与源码「token 已过期→上层统一转 401」对上；具体错误语义不透出 HTTP 层", "raw": "08-expired-token.txt + 08-expired-response.txt + 08-expired-response-headers.txt"},
+    {"probe": "篡改 token（payload b64 等长单字节翻转：位 11 字符，签名段原样）打 /me/tenants", "status": 401, "body": "{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"invalid credentials\"} + WWW-Authenticate: Bearer realm=\"api\"——与源码「签名校验失败（hmac.Equal）→401」对上", "raw": "09-tampered-token.txt + 09-tampered-response.txt + 09-tampered-response-headers.txt"}
+  ],
+  "three_line_reading": {
+    "绿": "fn 绑定面 4 path 全在位注释对上；手写 HS256 实码=jwt.go 唯一位零三方库；令牌对实录全绿（登录/换发/复用 400/过期 401/篡改 401/health 对照 200）；g-077 两仓 claim 面差异逐字登记；隔离库 13 表 145 行",
+    "黄": "实测响应只透出统一 401 INVALID_CREDENTIALS，过期/篡改/iss/aud 细分错误语义不进 HTTP 层（正文写分支须按源码错误值讲，禁写成响应差异）；token 端点真路径=/api/v1/oauth/token（exec 散文写 /oauth/token 需带前缀）；本轮 server.log 零 SLOW SQL（ch012 冷启动读数不可迁移引用）；saas 无 ≥32B 钥长约束=与 lab 差异之一",
+    "红": "无阻塞项"
+  },
+  "raw_files": [
+    "01-health-no-token.txt", "02-login-alice.txt", "02-login-alice-headers.txt",
+    "03-access-token-decoded.txt", "04-me-tenants-with-token.txt",
+    "05-oauth-refresh.txt", "05-oauth-refresh-headers.txt",
+    "06-refresh-compare.txt", "07-refresh-reuse-old.txt",
+    "08-expired-token.txt", "08-expired-response.txt", "08-expired-response-headers.txt",
+    "09-tampered-token.txt", "09-tampered-response.txt", "09-tampered-response-headers.txt",
+    "10-saas-jwt-excerpts.txt", "11-lab-jwt-excerpts.txt", "12-g077-claims-compare.txt", "server.log"
+  ],
+  "cleanup": "隔离库 x029_ch013_verify 保留（批末清理挂账编排层，同 ch010/ch012 口径）；:5115 起服进程本臂收尾即停（防端口残留，ch012 挂账判例）；_work（双 scratch 快照+6 脚本+server.log 源）不入库"
+}

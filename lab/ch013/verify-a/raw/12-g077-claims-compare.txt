@@ -1,0 +1,148 @@
+探针12：g-077 lab JWT 无 aud 家族差异——两仓 JWT claim 面对照（快照实件逐字）
+saas=saas-identity-platform-go@v0.2.6-20261215（commit acd71a74）；lab=lab-management-system-go@v0.2.6-20261210（commit b6b2d7f2，工作树 v0.2.7 越态禁读走快照）
+
+== saas 侧签发面 ==
+internal/impl/auth/jwt.go:53| // Encode 签发 HS256：payload 注入 iat/exp/iss/aud（rails Auth::JwtVerifier.encode 同形）。
+internal/impl/auth/jwt.go:54| func Encode(payload map[string]any) (string, error) {
+internal/impl/auth/jwt.go:55| 	key, issuer, audience, ttl, err := jwtEnv()
+internal/impl/auth/jwt.go:56| 	if err != nil {
+internal/impl/auth/jwt.go:57| 		return "", err
+internal/impl/auth/jwt.go:58| 	}
+internal/impl/auth/jwt.go:59| 	now := time.Now().Unix()
+internal/impl/auth/jwt.go:60| 	full := make(map[string]any, len(payload)+4)
+internal/impl/auth/jwt.go:61| 	for k, v := range payload {
+internal/impl/auth/jwt.go:62| 		full[k] = v
+internal/impl/auth/jwt.go:63| 	}
+internal/impl/auth/jwt.go:64| 	full["iat"] = now
+internal/impl/auth/jwt.go:65| 	full["exp"] = now + int64(ttl)
+internal/impl/auth/jwt.go:66| 	full["iss"] = issuer
+internal/impl/auth/jwt.go:67| 	full["aud"] = audience
+internal/impl/service/login_service.go:156| func (s *LoginService) loginPayload(user *entity.SysUser, tenantID, refreshToken string) (map[string]any, error) {
+internal/impl/service/login_service.go:157| 	token, err := auth.Encode(map[string]any{"sub": user.Id, "tenant_id": tenantID})
+internal/impl/service/login_service.go:158| 	if err != nil {
+internal/impl/service/login_service.go:159| 		return nil, err
+internal/impl/service/login_service.go:160| 	}
+internal/impl/service/login_service.go:161| 	ttl, err := auth.TTLSeconds()
+internal/impl/service/login_service.go:162| 	if err != nil {
+saas env 面四件：JWT_SIGNING_KEY / JWT_ISSUER / JWT_AUDIENCE / JWT_TTL_SECONDS（jwt.go:17 jwtEnv 四件 fail-fast）
+saas .env.test: JWT_ISSUER=saas-identity-platform / JWT_AUDIENCE=saas-identity-platform-clients / JWT_TTL_SECONDS=3600
+
+== lab 侧签发面 ==
+internal/impl/auth/jwt.go:1| // Package auth — 认证基础件：手写 HS256 JWT（禁三方 jwt 库，version-lock 裁定）、
+internal/impl/auth/jwt.go:2| // Bearer 守卫（镜像 rails lab_auth/token_service + jwt_guard concern）。
+internal/impl/auth/jwt.go:3| //
+internal/impl/auth/jwt.go:4| // lab 家族有意差异（REQ-2026-004，镜像 rails token_service L6-8）：lab 契约
+internal/impl/auth/jwt.go:5| // token **不带 audience claim**，验签也不读 aud——与 saas 家族 verifier 分叉。
+internal/impl/auth/jwt.go:6| package auth
+internal/impl/auth/jwt.go:20| // env 必需三件（fail-fast，无兜底——suite-hard-rules §1）。无 JWT_AUDIENCE：
+internal/impl/auth/jwt.go:21| // lab token 不带 aud（家族有意差异，见包注释）。
+internal/impl/auth/jwt.go:22| func jwtEnv() (key, issuer string, ttl int, err error) {
+internal/impl/auth/jwt.go:23| 	key = os.Getenv("JWT_SIGNING_KEY")
+internal/impl/auth/jwt.go:24| 	if key == "" {
+internal/impl/auth/jwt.go:25| 		return "", "", 0, errors.New("缺少环境变量 JWT_SIGNING_KEY（禁默认值兜底）")
+internal/impl/auth/jwt.go:26| 	}
+internal/impl/auth/jwt.go:27| 	issuer = os.Getenv("JWT_ISSUER")
+internal/impl/auth/jwt.go:28| 	if issuer == "" {
+internal/impl/auth/jwt.go:29| 		return "", "", 0, errors.New("缺少环境变量 JWT_ISSUER（禁默认值兜底）")
+internal/impl/auth/jwt.go:30| 	}
+internal/impl/auth/jwt.go:31| 	raw := os.Getenv("JWT_TTL_SECONDS")
+internal/impl/auth/jwt.go:32| 	ttl, err = strconv.Atoi(raw)
+internal/impl/auth/jwt.go:33| 	if err != nil || ttl <= 0 {
+internal/impl/auth/jwt.go:34| 		return "", "", 0, fmt.Errorf("JWT_TTL_SECONDS 非法 %q: %w", raw, err)
+internal/impl/auth/jwt.go:35| 	}
+internal/impl/auth/jwt.go:36| 	return key, issuer, ttl, nil
+internal/impl/auth/jwt.go:37| }
+internal/impl/auth/jwt.go:53| // Encode 签发 HS256：payload 注入 iat/exp/iss（**无 aud**，rails token_service 同形：
+internal/impl/auth/jwt.go:54| // access {sub, tenant_id?, typ=access, iss, iat, exp}）。
+internal/impl/auth/jwt.go:55| func Encode(payload map[string]any) (string, error) {
+internal/impl/auth/jwt.go:56| 	key, issuer, ttl, err := jwtEnv()
+internal/impl/auth/jwt.go:57| 	if err != nil {
+internal/impl/auth/jwt.go:58| 		return "", err
+internal/impl/auth/jwt.go:59| 	}
+internal/impl/auth/jwt.go:60| 	now := time.Now().Unix()
+internal/impl/auth/jwt.go:61| 	full := make(map[string]any, len(payload)+3)
+internal/impl/auth/jwt.go:62| 	for k, v := range payload {
+internal/impl/auth/jwt.go:63| 		full[k] = v
+internal/impl/auth/jwt.go:64| 	}
+internal/impl/auth/jwt.go:65| 	full["iat"] = now
+internal/impl/auth/jwt.go:66| 	full["exp"] = now + int64(ttl)
+internal/impl/auth/jwt.go:67| 	full["iss"] = issuer
+internal/impl/auth/token_service.go:68| // IssueAccess 签发 access token（tenant_id 空 → 不出 claim）。
+internal/impl/auth/token_service.go:69| func (TokenService) IssueAccess(userID, tenantID string) (string, error) {
+internal/impl/auth/token_service.go:70| 	e, err := tokenEnvRead()
+internal/impl/auth/token_service.go:71| 	if err != nil {
+internal/impl/auth/token_service.go:72| 		return "", err
+internal/impl/auth/token_service.go:73| 	}
+internal/impl/auth/token_service.go:74| 	now := time.Now().Unix()
+internal/impl/auth/token_service.go:75| 	claims := map[string]any{
+internal/impl/auth/token_service.go:76| 		"sub": userID, "iat": now, "exp": now + e.accessTTL, "typ": TypAccess, "iss": e.issuer,
+internal/impl/auth/token_service.go:77| 	}
+internal/impl/auth/token_service.go:78| 	if tenantID != "" {
+internal/impl/auth/token_service.go:79| 		claims["tenant_id"] = tenantID
+internal/impl/auth/token_service.go:80| 	}
+internal/impl/auth/token_service.go:81| 	return signClaims(e.key, claims)
+internal/impl/auth/token_service.go:82| }
+internal/impl/auth/token_service.go:83| 
+internal/impl/auth/token_service.go:84| // IssueRefresh 签发 refresh token（内嵌 saas_refresh_token，rotate-once 载体；
+internal/impl/auth/token_service.go:85| // 1.B⑯② 增 tenantID 可变参——非空嵌 tenant_id claim，刷新链保留已选租户用，
+internal/impl/auth/token_service.go:86| // 两参旧形不嵌存量兼容）。
+internal/impl/auth/token_service.go:87| func (TokenService) IssueRefresh(userID, saasRefreshToken string, tenantID ...string) (string, error) {
+internal/impl/auth/token_service.go:88| 	e, err := tokenEnvRead()
+internal/impl/auth/token_service.go:89| 	if err != nil {
+internal/impl/auth/token_service.go:90| 		return "", err
+internal/impl/auth/token_service.go:91| 	}
+internal/impl/auth/token_service.go:92| 	now := time.Now().Unix()
+internal/impl/auth/token_service.go:93| 	claims := map[string]any{
+internal/impl/auth/token_service.go:94| 		"sub": userID, "saas_refresh_token": saasRefreshToken,
+internal/impl/auth/token_service.go:95| 		"iat": now, "exp": now + e.refreshTTL, "typ": TypRefresh, "iss": e.issuer,
+internal/impl/auth/token_service.go:96| 	}
+internal/impl/auth/token_service.go:97| 	if len(tenantID) > 0 && tenantID[0] != "" {
+internal/impl/auth/token_service.go:98| 		claims["tenant_id"] = tenantID[0]
+internal/impl/auth/token_service.go:99| 	}
+internal/impl/auth/token_service.go:100| 	return signClaims(e.key, claims)
+internal/impl/auth/token_service.go:101| }
+lab env 面三件：JWT_SIGNING_KEY / JWT_ISSUER / JWT_TTL_SECONDS（jwt.go:20 jwtEnv 三件，无 JWT_AUDIENCE）+ JWT_REFRESH_TTL_SECONDS（token_service.go:53）
+lab .env.example/.env.test: JWT_ISSUER=lab-management-system
+
+== 校验面差异 ==
+internal/impl/auth/jwt.go:117| 	if exp, ok := numField(claims, "exp"); ok && time.Now().Unix() >= int64(exp) {
+internal/impl/auth/jwt.go:118| 		return nil, errors.New("token 已过期")
+internal/impl/auth/jwt.go:119| 	}
+internal/impl/auth/jwt.go:120| 	if iss, _ := claims["iss"].(string); iss != issuer {
+internal/impl/auth/jwt.go:121| 		return nil, fmt.Errorf("iss %q 不符", iss)
+internal/impl/auth/jwt.go:122| 	}
+internal/impl/auth/jwt.go:123| 	if aud, _ := claims["aud"].(string); aud != audience {
+internal/impl/auth/jwt.go:124| 		return nil, fmt.Errorf("aud %q 不符", aud)
+internal/impl/auth/jwt.go:125| 	}
+internal/impl/auth/jwt.go:126| 	return claims, nil
+internal/impl/auth/jwt.go:81| // Verify 验签 HS256：结构三段、header alg 恒等 HS256（alg 混淆拒）、签名 HMAC 比对、
+internal/impl/auth/jwt.go:82| // exp/iss 全验；**不读 aud**（lab 分叉）。任一不过返回带语义的错误（上层统一转 401）。
+internal/impl/auth/jwt.go:83| // 1.B⑯② 增 ignoreExpiration 可变参——跳过 exp 检查（其余照验），refresh 头链
+internal/impl/auth/jwt.go:84| // 消费过期 access 的 tenant_id claim 用；陈旧/异签/伪造仍被拒。
+internal/impl/auth/jwt.go:85| func Verify(token string, ignoreExpiration ...bool) (map[string]any, error) {
+internal/impl/auth/jwt.go:119| 	if len(ignoreExpiration) == 0 || !ignoreExpiration[0] {
+internal/impl/auth/jwt.go:120| 		if exp, ok := numField(claims, "exp"); ok && time.Now().Unix() >= int64(exp) {
+internal/impl/auth/jwt.go:121| 			return nil, errors.New("token 已过期")
+internal/impl/auth/jwt.go:122| 		}
+internal/impl/auth/jwt.go:123| 	}
+internal/impl/auth/jwt.go:124| 	if iss, _ := claims["iss"].(string); iss != issuer {
+internal/impl/auth/jwt.go:125| 		return nil, fmt.Errorf("iss %q 不符", iss)
+internal/impl/auth/jwt.go:126| 	}
+internal/impl/auth/jwt.go:127| 	return claims, nil
+internal/impl/auth/token_service.go:103| // VerifyTyp 验签 + exp/iss/typ 校验（无效返回错误，上层统一转 401；
+internal/impl/auth/token_service.go:104| // 1.B⑯② 增 ignoreExpiration 可变参——跳过 exp 检查但签名/iss/typ 仍验，
+internal/impl/auth/token_service.go:105| // refresh 头链消费过期 access 的 tenant_id claim 用）。
+internal/impl/auth/token_service.go:106| func (TokenService) VerifyTyp(token, wantTyp string, ignoreExpiration ...bool) (map[string]any, error) {
+internal/impl/auth/token_service.go:107| 	_, err := tokenEnvRead()
+internal/impl/auth/token_service.go:108| 	if err != nil {
+internal/impl/auth/token_service.go:109| 		return nil, err
+internal/impl/auth/token_service.go:110| 	}
+internal/impl/auth/token_service.go:111| 	claims, err := Verify(token, ignoreExpiration...)
+internal/impl/auth/token_service.go:112| 	if err != nil {
+internal/impl/auth/token_service.go:113| 		return nil, err
+internal/impl/auth/token_service.go:114| 	}
+internal/impl/auth/token_service.go:115| 	if claims["typ"] != wantTyp {
+internal/impl/auth/token_service.go:116| 		return nil, fmt.Errorf("unexpected typ: %v", claims["typ"])
+internal/impl/auth/token_service.go:117| 	}
+internal/impl/auth/token_service.go:118| 	return claims, nil
+internal/impl/auth/token_service.go:119| }

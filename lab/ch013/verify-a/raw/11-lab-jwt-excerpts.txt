@@ -1,0 +1,179 @@
+探针11 底料：lab 仓 JWT 签发/校验面源码逐字摘录（g-077 家族差异对照底料）
+快照=lab-management-system-go@v0.2.6-20261210 git archive（源 commit b6b2d7f2；仓工作树 v0.2.7 越态禁读，全程走快照）
+
+### internal/impl/auth/jwt.go (_work\lab-baseline @ v0.2.6 快照实件逐字，行号=文件真实行号)
+-- 行 1-6 --
+   1| // Package auth — 认证基础件：手写 HS256 JWT（禁三方 jwt 库，version-lock 裁定）、
+   2| // Bearer 守卫（镜像 rails lab_auth/token_service + jwt_guard concern）。
+   3| //
+   4| // lab 家族有意差异（REQ-2026-004，镜像 rails token_service L6-8）：lab 契约
+   5| // token **不带 audience claim**，验签也不读 aud——与 saas 家族 verifier 分叉。
+   6| package auth
+-- 行 20-37 --
+  20| // env 必需三件（fail-fast，无兜底——suite-hard-rules §1）。无 JWT_AUDIENCE：
+  21| // lab token 不带 aud（家族有意差异，见包注释）。
+  22| func jwtEnv() (key, issuer string, ttl int, err error) {
+  23| 	key = os.Getenv("JWT_SIGNING_KEY")
+  24| 	if key == "" {
+  25| 		return "", "", 0, errors.New("缺少环境变量 JWT_SIGNING_KEY（禁默认值兜底）")
+  26| 	}
+  27| 	issuer = os.Getenv("JWT_ISSUER")
+  28| 	if issuer == "" {
+  29| 		return "", "", 0, errors.New("缺少环境变量 JWT_ISSUER（禁默认值兜底）")
+  30| 	}
+  31| 	raw := os.Getenv("JWT_TTL_SECONDS")
+  32| 	ttl, err = strconv.Atoi(raw)
+  33| 	if err != nil || ttl <= 0 {
+  34| 		return "", "", 0, fmt.Errorf("JWT_TTL_SECONDS 非法 %q: %w", raw, err)
+  35| 	}
+  36| 	return key, issuer, ttl, nil
+  37| }
+-- 行 53-79 --
+  53| // Encode 签发 HS256：payload 注入 iat/exp/iss（**无 aud**，rails token_service 同形：
+  54| // access {sub, tenant_id?, typ=access, iss, iat, exp}）。
+  55| func Encode(payload map[string]any) (string, error) {
+  56| 	key, issuer, ttl, err := jwtEnv()
+  57| 	if err != nil {
+  58| 		return "", err
+  59| 	}
+  60| 	now := time.Now().Unix()
+  61| 	full := make(map[string]any, len(payload)+3)
+  62| 	for k, v := range payload {
+  63| 		full[k] = v
+  64| 	}
+  65| 	full["iat"] = now
+  66| 	full["exp"] = now + int64(ttl)
+  67| 	full["iss"] = issuer
+  68| 
+  69| 	header, err := json.Marshal(map[string]string{"alg": "HS256", "typ": "JWT"})
+  70| 	if err != nil {
+  71| 		return "", err
+  72| 	}
+  73| 	body, err := json.Marshal(full)
+  74| 	if err != nil {
+  75| 		return "", err
+  76| 	}
+  77| 	signingInput := b64(header) + "." + b64(body)
+  78| 	return signingInput + "." + hs256(key, signingInput), nil
+  79| }
+-- 行 81-128 --
+  81| // Verify 验签 HS256：结构三段、header alg 恒等 HS256（alg 混淆拒）、签名 HMAC 比对、
+  82| // exp/iss 全验；**不读 aud**（lab 分叉）。任一不过返回带语义的错误（上层统一转 401）。
+  83| // 1.B⑯② 增 ignoreExpiration 可变参——跳过 exp 检查（其余照验），refresh 头链
+  84| // 消费过期 access 的 tenant_id claim 用；陈旧/异签/伪造仍被拒。
+  85| func Verify(token string, ignoreExpiration ...bool) (map[string]any, error) {
+  86| 	key, issuer, _, err := jwtEnv()
+  87| 	if err != nil {
+  88| 		return nil, err
+  89| 	}
+  90| 	parts := splitSegments(token)
+  91| 	if len(parts) != 3 {
+  92| 		return nil, errors.New("token 段数非 3")
+  93| 	}
+  94| 	headerRaw, err := base64.RawURLEncoding.DecodeString(parts[0])
+  95| 	if err != nil {
+  96| 		return nil, fmt.Errorf("header 解码失败: %w", err)
+  97| 	}
+  98| 	var header struct {
+  99| 		Alg string `json:"alg"`
+ 100| 	}
+ 101| 	if err := json.Unmarshal(headerRaw, &header); err != nil {
+ 102| 		return nil, fmt.Errorf("header 解析失败: %w", err)
+ 103| 	}
+ 104| 	if header.Alg != "HS256" {
+ 105| 		return nil, fmt.Errorf("alg %q 非法（仅接受 HS256）", header.Alg)
+ 106| 	}
+ 107| 	signingInput := parts[0] + "." + parts[1]
+ 108| 	if !hmac.Equal([]byte(hs256(key, signingInput)), []byte(parts[2])) {
+ 109| 		return nil, errors.New("签名校验失败")
+ 110| 	}
+ 111| 	payloadRaw, err := base64.RawURLEncoding.DecodeString(parts[1])
+ 112| 	if err != nil {
+ 113| 		return nil, fmt.Errorf("payload 解码失败: %w", err)
+ 114| 	}
+ 115| 	var claims map[string]any
+ 116| 	if err := json.Unmarshal(payloadRaw, &claims); err != nil {
+ 117| 		return nil, fmt.Errorf("payload 解析失败: %w", err)
+ 118| 	}
+ 119| 	if len(ignoreExpiration) == 0 || !ignoreExpiration[0] {
+ 120| 		if exp, ok := numField(claims, "exp"); ok && time.Now().Unix() >= int64(exp) {
+ 121| 			return nil, errors.New("token 已过期")
+ 122| 		}
+ 123| 	}
+ 124| 	if iss, _ := claims["iss"].(string); iss != issuer {
+ 125| 		return nil, fmt.Errorf("iss %q 不符", iss)
+ 126| 	}
+ 127| 	return claims, nil
+ 128| }
+
+### internal/impl/auth/token_service.go (_work\lab-baseline @ v0.2.6 快照实件逐字，行号=文件真实行号)
+-- 行 1-6 --
+   1| package auth
+   2| 
+   3| // token_service.go — lab 自签 JWT 双 token（镜像 rails lab_auth/token_service，
+   4| // lab-springboot LabJwtSigner 谱系）：
+   5| //   - access:  {sub, tenant_id?, typ=access, iss, iat, exp}（JWT_TTL_SECONDS；无 aud）
+   6| //   - refresh: {sub, saas_refresh_token, typ=refresh, iss, iat, exp}（JWT_REFRESH_TTL_SECONDS）
+-- 行 21-28 --
+  21| const (
+  22| 	// TypAccess access token 类型 claim。
+  23| 	TypAccess = "access"
+  24| 	// TypRefresh refresh token 类型 claim。
+  25| 	TypRefresh = "refresh"
+  26| 	// MinSigningKeyLength 签名钥最小长度（rails 同款 ≥32B 硬约束）。
+  27| 	MinSigningKeyLength = 32
+  28| )
+-- 行 68-101 --
+  68| // IssueAccess 签发 access token（tenant_id 空 → 不出 claim）。
+  69| func (TokenService) IssueAccess(userID, tenantID string) (string, error) {
+  70| 	e, err := tokenEnvRead()
+  71| 	if err != nil {
+  72| 		return "", err
+  73| 	}
+  74| 	now := time.Now().Unix()
+  75| 	claims := map[string]any{
+  76| 		"sub": userID, "iat": now, "exp": now + e.accessTTL, "typ": TypAccess, "iss": e.issuer,
+  77| 	}
+  78| 	if tenantID != "" {
+  79| 		claims["tenant_id"] = tenantID
+  80| 	}
+  81| 	return signClaims(e.key, claims)
+  82| }
+  83| 
+  84| // IssueRefresh 签发 refresh token（内嵌 saas_refresh_token，rotate-once 载体；
+  85| // 1.B⑯② 增 tenantID 可变参——非空嵌 tenant_id claim，刷新链保留已选租户用，
+  86| // 两参旧形不嵌存量兼容）。
+  87| func (TokenService) IssueRefresh(userID, saasRefreshToken string, tenantID ...string) (string, error) {
+  88| 	e, err := tokenEnvRead()
+  89| 	if err != nil {
+  90| 		return "", err
+  91| 	}
+  92| 	now := time.Now().Unix()
+  93| 	claims := map[string]any{
+  94| 		"sub": userID, "saas_refresh_token": saasRefreshToken,
+  95| 		"iat": now, "exp": now + e.refreshTTL, "typ": TypRefresh, "iss": e.issuer,
+  96| 	}
+  97| 	if len(tenantID) > 0 && tenantID[0] != "" {
+  98| 		claims["tenant_id"] = tenantID[0]
+  99| 	}
+ 100| 	return signClaims(e.key, claims)
+ 101| }
+-- 行 103-119 --
+ 103| // VerifyTyp 验签 + exp/iss/typ 校验（无效返回错误，上层统一转 401；
+ 104| // 1.B⑯② 增 ignoreExpiration 可变参——跳过 exp 检查但签名/iss/typ 仍验，
+ 105| // refresh 头链消费过期 access 的 tenant_id claim 用）。
+ 106| func (TokenService) VerifyTyp(token, wantTyp string, ignoreExpiration ...bool) (map[string]any, error) {
+ 107| 	_, err := tokenEnvRead()
+ 108| 	if err != nil {
+ 109| 		return nil, err
+ 110| 	}
+ 111| 	claims, err := Verify(token, ignoreExpiration...)
+ 112| 	if err != nil {
+ 113| 		return nil, err
+ 114| 	}
+ 115| 	if claims["typ"] != wantTyp {
+ 116| 		return nil, fmt.Errorf("unexpected typ: %v", claims["typ"])
+ 117| 	}
+ 118| 	return claims, nil
+ 119| }
+
