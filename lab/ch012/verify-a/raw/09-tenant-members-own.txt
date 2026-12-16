@@ -1,0 +1,6 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 06:21:26 GMT
+Content-Length: 906
+
+{"items":[{"createdAt":"2026-01-20T16:00:00+08:00","email":"alice@acme.io","id":"00000000-0000-0000-0000-b00000000001","roleIds":["00000000-0000-0000-0000-a00000000001"],"status":"active","tenantId":"00000000-0000-0000-0000-000000000001","updatedAt":"2026-01-20T16:00:00+08:00","username":"alice"},{"createdAt":"2026-01-20T16:00:00+08:00","email":"bob@acme.io","id":"00000000-0000-0000-0000-b00000000002","roleIds":["00000000-0000-0000-0000-a00000000002"],"status":"active","tenantId":"00000000-0000-0000-0000-000000000001","updatedAt":"2026-01-20T16:00:00+08:00","username":"bob"},{"createdAt":"2026-01-20T16:00:00+08:00","email":"carol@acme.io","id":"00000000-0000-0000-0000-b00000000003","roleIds":["00000000-0000-0000-0000-a00000000002"],"status":"invited","tenantId":"00000000-0000-0000-0000-000000000001","updatedAt":"2026-01-20T16:00:00+08:00","username":"carol"}],"page":0,"pageSize":20,"total":3}

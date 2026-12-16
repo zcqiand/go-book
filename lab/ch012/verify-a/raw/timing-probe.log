@@ -1,0 +1,25 @@
+[probe] listening addr=:5114
+[probe] outer IN  GET /health
+[probe] inner IN  GET /health
+[probe] inner OUT GET /health layer=0s total=0s
+[probe] outer OUT GET /health layer=0s total=0s
+[probe] outer IN  GET /health
+[probe] inner IN  GET /health
+[probe] inner OUT GET /health layer=0s total=0s
+[probe] outer OUT GET /health layer=503.9µs total=503.9µs
+[probe] outer IN  GET /api/v1/admin/tenants
+[probe] inner IN  GET /api/v1/admin/tenants
+[probe] inner OUT GET /api/v1/admin/tenants layer=0s total=0s
+[probe] outer OUT GET /api/v1/admin/tenants layer=0s total=0s
+[probe] outer IN  GET /api/v1/admin/tenants
+[probe] inner IN  GET /api/v1/admin/tenants
+[probe] inner OUT GET /api/v1/admin/tenants layer=16.5299ms total=16.5299ms
+[probe] outer OUT GET /api/v1/admin/tenants layer=17.0334ms total=17.0334ms
+[probe] outer IN  GET /api/v1/me/tenants
+[probe] inner IN  GET /api/v1/me/tenants
+[probe] inner OUT GET /api/v1/me/tenants layer=2.9228ms total=2.9228ms
+[probe] outer OUT GET /api/v1/me/tenants layer=2.9228ms total=2.9228ms
+[probe] outer IN  GET /api/v1/tenants/00000000-0000-0000-0000-000000000003/members
+[probe] inner IN  GET /api/v1/tenants/00000000-0000-0000-0000-000000000003/members
+[probe] inner OUT GET /api/v1/tenants/00000000-0000-0000-0000-000000000003/members layer=0s total=0s
+[probe] outer OUT GET /api/v1/tenants/00000000-0000-0000-0000-000000000003/members layer=0s total=0s

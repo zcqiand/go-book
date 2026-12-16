@@ -1,0 +1,5 @@
+alg/header+payload decoded:
+{"alg":"HS256","typ":"JWT"}
+{"aud":"saas-identity-platform-clients","exp":1797405668,"iat":1797402068,"iss":"saas-identity-platform","sub":"00000000-0000-0000-0000-b00000000001","tenant_id":"00000000-0000-0000-0000-000000000001"}
+exp-iat=3600
+sig(b64url) len=43

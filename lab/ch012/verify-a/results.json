@@ -1,0 +1,108 @@
+{
+  "chapter": 12,
+  "arm": "A",
+  "date": "2026-12-16",
+  "snapshot": {
+    "repo": "saas-identity-platform-go",
+    "tag": "v0.2.6-20261215",
+    "source_commit": "acd71a740df7769f710baa144d102078efb3d4be",
+    "export": "git archive v0.2.6-20261215 | tar -x",
+    "path": "output/xr-know-029/code/go-book/lab/ch012/saas-baseline/",
+    "worktree_drift": "仓工作树=tag+3 commit 越态（HEAD 25e13b4），零触碰；快照与工作树差异未逐文件盘点"
+  },
+  "isolated_db": {
+    "name": "x029_ch012_verify",
+    "host": "127.0.0.1:54321",
+    "user": "postgres/postgres",
+    "tables_public": 13,
+    "business_tables": 12,
+    "migration_table": "__drizzle_migrations",
+    "seed_rows_total": 145,
+    "seed_detail": {
+      "tenant": 3,
+      "oauth_client": 4,
+      "sys_user": 5,
+      "sys_role": 4,
+      "tenant_member": 6,
+      "tenant_member_role": 6,
+      "tenant_application": 3,
+      "sys_menu": 42,
+      "sys_role_menu": 72
+    },
+    "migration": "shared 仓 scripts/migrate-db.mjs（PG_* env 指向隔离库），3 迁移",
+    "seed": "shared 仓 scripts/seed-db.mjs（DATABASE_URL env；TRUNCATE 全量重灌语义）",
+    "shared_repo_head": "47ad8c1（非冻结态，如实登记）"
+  },
+  "assembly_chain_source": {
+    "composition_root": "cmd/server/main.go: env(SERVER_PORT/DATABASE_URL fail-fast) → gorm.Open(postgres) → harness.Assemble(db) → server.New(addr,handler) → ListenAndServe；slog.Info(\"listening\",\"addr\",addr)",
+    "harness_assemble": "internal/impl/harness/app.go:25-28 Assemble(db)=withCORS(corsAllowedOrigins(), assembleMux(db))——CORS 是装配链唯一真实中间件层",
+    "assemble_mux": "app.go:31-37 裸 mux：GET /health（家族探活契约 {\"ok\":true,\"mode\":\"go\"}）+ mountDocsFace(/api-docs go:embed) + genapi.HandlerFromMux(apiserver.NewServer(db), mux)（oapi-codegen 逐 op 注册同一 ServeMux）",
+    "cors_middleware": "internal/impl/harness/cors.go: corsAllowedOrigins() env 白名单解析缺失/空→panic fail-fast；withCORS：origin 精确匹配→回显 ACAO+Vary:Origin+Expose Authorization；预检 OPTIONS→204+Allow-Methods/Headers+Max-Age 600；非白名单 origin 不出 CORS 头请求照常处理",
+    "auth_guard": "internal/impl/auth/tenant_guard.go: Authenticate(w,r)(map[string]any,bool)（无/坏 Bearer→401+WWW-Authenticate）；Guard(next http.HandlerFunc) http.HandlerFunc（Authenticate+claims 进 context）；RequirePathTenant(r) error（路径 {tenantId}≠claim tenant_id→403）",
+    "guard_mount_point": "源码注释实锤：oapi-codegen 无中间件挂点→每个 protected handler 首行 s.auth(w,r)/s.authOrStop(w,r)（me_impl.go:15-20 auth 薄包装；admin_*/client_menus/me/tenant_* 全域同款）——守卫在 handler 体内不在链上",
+    "generated_middleware_machinery": "gen_api.go 每 op 有 siw.HandlerMiddlewares 循环（机制在），全仓零注册（生成层无手工中间件）"
+  },
+  "request_logging_middleware": {
+    "exists_in_repo": false,
+    "evidence": "全仓（非测试）grep middleware/Logger/slog 唯一命中=main.go slog.Info(\"listening\")；无任何 per-request 日志代码",
+    "server_log_reading": "raw/server.log 仅 2 类行：①listening addr=:5113；②GORM 默认 Warn 级慢查询 1 条（login INSERT oauth_access_token 639.755ms SLOW SQL >=200ms——冷启动读数禁当稳态性能数据，ch011 判例同口径）",
+    "writing_rule": "正文引用请求日志中间件一律按教学片段口径，禁反写成仓内实码"
+  },
+  "fn_bindings_check": {
+    "status": "all_in_place",
+    "files": [
+      "internal/impl/api/me_impl.go",
+      "internal/impl/service/me_service.go",
+      "internal/impl/api/tenant_members_impl.go",
+      "internal/impl/service/tenant_members_service.go"
+    ],
+    "fn_id_comments": {
+      "M01.F03.I01": "me_impl.go:36 MeListMyTenants GET /api/v1/me/tenants —— active memberships 裸数组",
+      "M01.F03.I02": "me_impl.go:66 MeSwitchTenant POST /api/v1/me/tenants/{tenantId}/switch —— 换签 JWT",
+      "M00.F02.I01": "tenant_members_impl.go:73 TenantMembersListTenantUsers GET .../members —— 分页+status DB 级过滤"
+    },
+    "note_swap_check": "fn-id 注释与 exec fn_bindings 三条全对上（无 ch010 式 note 对调）；service 侧 ListMyTenants/SwitchTenant/List 方法在位"
+  },
+  "auth_chain_results": [
+    {"probe": "GET /health", "status": 200, "body": "{\"ok\":true,\"mode\":\"go\"}", "raw": "01-health-cors-whitelisted.txt"},
+    {"probe": "GET /health Origin=http://localhost:5101（白名单）", "status": 200, "headers": "Access-Control-Allow-Origin 回显 origin + Vary: Origin + Access-Control-Expose-Headers: Authorization", "raw": "01-health-cors-whitelisted.txt"},
+    {"probe": "GET /health Origin=http://evil.example.com（非白名单）", "status": 200, "headers": "零 CORS 头（请求照常处理）", "raw": "02-health-cors-nonwhitelisted.txt"},
+    {"probe": "POST /api/v1/auth/login alice/dev123456/lab-management", "status": 200, "body": "accessToken(HS256)+refreshToken+currentTenantId+availableTenants", "raw": "03-login-alice.txt"},
+    {"probe": "JWT 解码", "reading": "alg=HS256；claims=aud/iss/sub/tenant_id；exp-iat=3600（TTL 实证 3600s）", "raw": "04-jwt-decoded.txt"},
+    {"probe": "GET /api/v1/admin/tenants 无 token", "status": 401, "body": "{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"invalid credentials\"}；Www-Authenticate: Bearer realm=\"api\"", "raw": "05-admin-tenants-no-token.txt"},
+    {"probe": "GET /api/v1/admin/tenants 带 token", "status": 200, "body": "租户分页信封", "raw": "06-admin-tenants-with-token.txt"},
+    {"probe": "GET /api/v1/me/tenants (M01.F03.I01)", "status": 200, "body": "active memberships 裸数组（alice 2 条：tenant ...0001 + ...0002，含 roleIds/status/joinedAt）", "raw": "07-me-tenants.txt + 08-me-tenants-parsed.txt"},
+    {"probe": "GET /api/v1/tenants/...0001/members 本租户 (M00.F02.I01)", "status": 200, "raw": "09-tenant-members-own.txt"},
+    {"probe": "POST /api/v1/me/tenants/...0002/switch (M01.F03.I02)", "status": 200, "body": "换签新 accessToken（tenant_id claim=...0002 实证）+新 refreshToken+tenantId+expiresAt", "raw": "10-switch-tenant.txt + 12-switched-token-decoded.txt"},
+    {"probe": "GET /api/v1/tenants/...0003/members 跨租户（alice 非成员）", "status": 403, "body": "{\"code\":\"FORBIDDEN\",\"message\":\"forbidden\"}——租户缝校验先于行查询", "raw": "11-tenant-members-cross.txt"},
+    {"probe": "换签 token 打旧租户 ...0001 members", "status": 403, "reading": "RequirePathTenant：路径 tenantId≠claim tenant_id→403（切换语义=旧 claim 权限随换签失效）", "raw": "13-switched-token-old-tenant.txt"},
+    {"probe": "换签 token 打新租户 ...0002 members", "status": 200, "raw": "14-switched-token-new-tenant-code.txt"}
+  ],
+  "timing_probe": {
+    "kind": "教学片段口径（仓内无请求日志中间件；探针壳非仓内实码，快照 scratch 副本 _work/snapshot-work/cmd/timingprobe 上构建，saas-baseline 正式快照零改动）",
+    "wrapper": "probeLayer(outer, probeLayer(inner, harness.Assemble(db)))——真实装配链双层观测壳",
+    "onion_order": "outer IN → inner IN → （withCORS→ServeMux→handler→s.auth）→ inner OUT → outer OUT（逐字打印见 raw/timing-probe.log）",
+    "readings": [
+      "GET /health 首查 total=503.9µs（冷）→ 0s（暖）",
+      "GET /api/v1/admin/tenants 无 token：total=0s——守卫拒绝路径零 DB 触达",
+      "GET /api/v1/admin/tenants 带 token 首查：inner=16.5ms/outer=17.0ms（冷查询）",
+      "GET /api/v1/me/tenants 暖查：2.9ms",
+      "GET 跨租户 members 403：total=0s——租户缝校验先于行查询的耗时层实证"
+    ],
+    "raw": "timing-probe.log"
+  },
+  "middleware_signature_patterns": {
+    "source_derived": [
+      "harness 层（http.Handler 形）：func withCORS(allowed map[string]bool, next http.Handler) http.Handler——闭包捕获配置+包 next",
+      "auth 层（http.HandlerFunc 形）：func Guard(next http.HandlerFunc) http.HandlerFunc",
+      "handler 内挂点（oapi-codegen 形态）：protected handler 首行 if !s.auth(w,r)/s.authOrStop(w,r) { return }——守卫不进链"
+    ]
+  },
+  "differences": [
+    "仓内无请求日志中间件（差异读数，正文按教学片段口径，禁反写成仓内实码）",
+    "生成层 HandlerMiddlewares 机制在但零注册——『中间件链』正文措辞须精确：真实链=CORS 一层壳；鉴权/租户缝在 handler 体内",
+    "GORM SLOW SQL 639.755ms 为登录冷启动读数，禁当稳态性能数据（ch011 判例同口径）",
+    "shared 仓 HEAD=47ad8c1 非冻结态（迁移/种子脚本来源），如实登记",
+    "切换租户语义=换签 JWT（非服务端会话态修改），旧 token 本身未测失效性（换签后旧 token 对旧租户是否仍 200 未采样，登记为未测点）"
+  ]
+}

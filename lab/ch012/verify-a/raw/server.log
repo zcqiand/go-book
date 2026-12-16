@@ -1,0 +1,6 @@
+2026/12/16 14:20:48 INFO listening addr=:5113
+
+2026/12/16 14:21:08 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch012/saas-baseline/internal/impl/service/login_service.go:135 [33mSLOW SQL >= 200ms
+[0m[31;1m[639.755ms] [33m[rows:1][35m INSERT INTO "oauth_access_token" ("id","token_id","access_token","client_id","user_id","tenant_id","scope","token_type","expires_at","revoked","created_at") VALUES ('dca71f6a-8d63-407e-8ba5-a9cdbc02d633','at_4725ba3b-e9e7-4bda-8811-b373231ed460','n/a','lab-management','00000000-0000-0000-0000-b00000000001','00000000-0000-0000-0000-000000000001',NULL,'Bearer','2026-12-16 15:21:07.589',false,'2026-12-16 14:21:07.589')[0m
+
+[killed]
