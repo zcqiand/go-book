@@ -1,0 +1,135 @@
+{
+  "00-health": {
+    "status": 200,
+    "body": {
+      "ok": true,
+      "mode": "go"
+    }
+  },
+  "01-login-alice": {
+    "status": 200,
+    "currentTenantId": "00000000-0000-0000-0000-000000000001",
+    "availableTenants_n": 2,
+    "availableTenantIds": [
+      "00000000-0000-0000-0000-000000000001",
+      "00000000-0000-0000-0000-000000000002"
+    ]
+  },
+  "02-members-acme": {
+    "status": 200,
+    "rows": [
+      null,
+      null,
+      null
+    ],
+    "shape": [
+      "items",
+      "page",
+      "pageSize",
+      "total"
+    ]
+  },
+  "03-members-globex-neg": {
+    "status": 403,
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "forbidden"
+    }
+  },
+  "04-roles-acme": {
+    "status": 200,
+    "shape": [
+      "items",
+      "page",
+      "pageSize",
+      "total"
+    ],
+    "codes": [
+      "admin",
+      "member"
+    ]
+  },
+  "05-roles-globex-neg": {
+    "status": 403,
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "forbidden"
+    }
+  },
+  "06-apps-acme": {
+    "status": 200,
+    "shape": [
+      "items",
+      "page",
+      "pageSize",
+      "total"
+    ],
+    "clientIds": [
+      "lab-management"
+    ]
+  },
+  "07-apps-globex-neg": {
+    "status": 403,
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "forbidden"
+    }
+  },
+  "08-switch-alice-globex": {
+    "status": 200,
+    "currentTenantId": null
+  },
+  "09-members-globex": {
+    "status": 200,
+    "rows": [
+      null,
+      null
+    ]
+  },
+  "10-members-acme-neg": {
+    "status": 403,
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "forbidden"
+    }
+  },
+  "11-roles-globex": {
+    "status": 200,
+    "codes": [
+      "admin"
+    ]
+  },
+  "12-apps-globex": {
+    "status": 200,
+    "clientIds": [
+      "lab-management"
+    ]
+  },
+  "13-login-bob": {
+    "status": 200,
+    "availableTenantIds": [
+      "00000000-0000-0000-0000-000000000001"
+    ]
+  },
+  "14-switch-bob-globex-neg": {
+    "status": 404,
+    "body": {
+      "code": "NOT_FOUND",
+      "message": "membership not found"
+    }
+  },
+  "15-members-globex-bob-neg": {
+    "status": 403,
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "forbidden"
+    }
+  },
+  "16-members-no-token-neg": {
+    "status": 401,
+    "body": {
+      "code": "INVALID_CREDENTIALS",
+      "message": "invalid credentials"
+    }
+  }
+}

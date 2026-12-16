@@ -1,0 +1,17 @@
+### REQUEST (script echo, exact bytes sent)
+POST /api/v1/me/tenants/00000000-0000-0000-0000-000000000002/switch HTTP/1.1
+Host: 127.0.0.1:5117
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0MzQzODgsImlhdCI6MTc5NzQzMDc4OCwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLWIwMDAwMDAwMDAwMSIsInRlbmFudF9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJ9.Sdnr1OPriXhv7I-htlH6-62PvVuTHmAlj2Nrsv70NSA
+
+### RESPONSE (verbatim)
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 14:19:48 GMT
+Content-Length: 573
+
+{"accessToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0MzQzODgsImlhdCI6MTc5NzQzMDc4OCwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLWIwMDAwMDAwMDAwMSIsInRlbmFudF9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMiJ9.6r-D89rZcX1Cra5cKwVRQFHDOPPkj4_jzfavdefE5GM","expiresAt":"2026-12-16T23:19:48.87543+08:00","refreshToken":"saas-rt-00000000-0000-0000-0000-b00000000001-1797430788875-g8ArBqWPoD-NZHWdfDv2QqbtRT0R0f_Z","tenantId":"00000000-0000-0000-0000-000000000002"}
+
+
+### NOTE (probe intent, not evidence)
+正向：alice 在 globex 有 membership c000000006；期望换签 token tenant_id=globex

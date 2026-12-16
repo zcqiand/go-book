@@ -1,0 +1,14 @@
+### REQUEST (script echo, exact bytes sent)
+GET /api/v1/tenants/00000000-0000-0000-0000-000000000001/roles HTTP/1.1
+Host: 127.0.0.1:5117
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0MzQzODgsImlhdCI6MTc5NzQzMDc4OCwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLWIwMDAwMDAwMDAwMSIsInRlbmFudF9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJ9.Sdnr1OPriXhv7I-htlH6-62PvVuTHmAlj2Nrsv70NSA
+
+### RESPONSE (verbatim)
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 14:19:48 GMT
+Content-Length: 631
+
+{"items":[{"clientId":"lab-management","createdAt":"2026-01-15T16:00:00+08:00","description":null,"id":"00000000-0000-0000-0000-a00000000001","isPreset":true,"roleCode":"admin","roleName":"Administrator","status":1,"tenantId":"00000000-0000-0000-0000-000000000001","updatedAt":"2026-01-15T16:00:00+08:00"},{"clientId":"lab-management","createdAt":"2026-01-15T16:00:00+08:00","description":null,"id":"00000000-0000-0000-0000-a00000000002","isPreset":true,"roleCode":"member","roleName":"Member","status":1,"tenantId":"00000000-0000-0000-0000-000000000001","updatedAt":"2026-01-15T16:00:00+08:00"}],"page":0,"pageSize":20,"total":2}
+

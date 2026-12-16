@@ -1,0 +1,17 @@
+### REQUEST (script echo, exact bytes sent)
+GET /api/v1/tenants/00000000-0000-0000-0000-000000000001/members HTTP/1.1
+Host: 127.0.0.1:5117
+Accept: application/json
+
+### RESPONSE (verbatim)
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Www-Authenticate: Bearer realm="api"
+Date: Wed, 16 Dec 2026 14:19:49 GMT
+Content-Length: 63
+
+{"code":"INVALID_CREDENTIALS","message":"invalid credentials"}
+
+
+### NOTE (probe intent, not evidence)
+守卫面：无 Authorization 头；期望 401 + WWW-Authenticate

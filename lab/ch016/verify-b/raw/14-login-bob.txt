@@ -1,0 +1,19 @@
+### REQUEST (script echo, exact bytes sent)
+POST /api/v1/auth/login HTTP/1.1
+Host: 127.0.0.1:5117
+Accept: application/json
+Content-Type: application/json
+
+{"username": "bob", "password": "dev123456", "clientId": "lab-management"}
+
+### RESPONSE (verbatim)
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 14:19:49 GMT
+Content-Length: 961
+
+{"accessToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0MzQzODksImlhdCI6MTc5NzQzMDc4OSwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLWIwMDAwMDAwMDAwMiIsInRlbmFudF9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJ9.DAXe1o3Anx9vnRYEU_kOB-ogcUg7ubkxwPvgh-lLwtk","availableTenants":[{"id":"00000000-0000-0000-0000-c00000000002","joinedAt":"2026-01-20T16:00:00+08:00","roleIds":["00000000-0000-0000-0000-a00000000002"],"status":"active","tenantId":"00000000-0000-0000-0000-000000000001","userId":"00000000-0000-0000-0000-b00000000002"}],"clientId":"lab-management","currentTenantId":"00000000-0000-0000-0000-000000000001","expiresIn":3600,"refreshToken":"rt_4e5576ae-57fa-4d0a-87b5-0bf0fdd7ac5e","tokenType":"Bearer","user":{"email":"bob@acme.io","id":"00000000-0000-0000-0000-b00000000002","username":"bob"},"userId":"00000000-0000-0000-0000-b00000000002"}
+
+
+### NOTE (probe intent, not evidence)
+bob fixture=仅 acme（c00000002）；期望 availableTenants 1 条

@@ -1,0 +1,14 @@
+### REQUEST (script echo, exact bytes sent)
+GET /api/v1/tenants/00000000-0000-0000-0000-000000000002/applications HTTP/1.1
+Host: 127.0.0.1:5117
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0MzQzODgsImlhdCI6MTc5NzQzMDc4OCwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLWIwMDAwMDAwMDAwMSIsInRlbmFudF9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJ9.Sdnr1OPriXhv7I-htlH6-62PvVuTHmAlj2Nrsv70NSA
+
+### RESPONSE (verbatim)
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 14:19:48 GMT
+Content-Length: 43
+
+{"code":"FORBIDDEN","message":"forbidden"}
+

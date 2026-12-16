@@ -1,0 +1,12 @@
+### REQUEST (script echo, exact bytes sent)
+GET /health HTTP/1.1
+Host: 127.0.0.1:5117
+Accept: application/json
+
+### RESPONSE (verbatim)
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 14:19:48 GMT
+Content-Length: 23
+
+{"ok":true,"mode":"go"}

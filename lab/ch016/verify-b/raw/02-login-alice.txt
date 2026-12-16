@@ -1,0 +1,19 @@
+### REQUEST (script echo, exact bytes sent)
+POST /api/v1/auth/login HTTP/1.1
+Host: 127.0.0.1:5117
+Accept: application/json
+Content-Type: application/json
+
+{"username": "alice", "password": "dev123456", "clientId": "lab-management"}
+
+### RESPONSE (verbatim)
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 14:19:48 GMT
+Content-Length: 1217
+
+{"accessToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0MzQzODgsImlhdCI6MTc5NzQzMDc4OCwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLWIwMDAwMDAwMDAwMSIsInRlbmFudF9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJ9.Sdnr1OPriXhv7I-htlH6-62PvVuTHmAlj2Nrsv70NSA","availableTenants":[{"id":"00000000-0000-0000-0000-c00000000001","joinedAt":"2026-01-20T16:00:00+08:00","roleIds":["00000000-0000-0000-0000-a00000000001"],"status":"active","tenantId":"00000000-0000-0000-0000-000000000001","userId":"00000000-0000-0000-0000-b00000000001"},{"id":"00000000-0000-0000-0000-c00000000006","joinedAt":"2026-09-11T08:00:00+08:00","roleIds":["00000000-0000-0000-0000-a00000000002"],"status":"active","tenantId":"00000000-0000-0000-0000-000000000002","userId":"00000000-0000-0000-0000-b00000000001"}],"clientId":"lab-management","currentTenantId":"00000000-0000-0000-0000-000000000001","expiresIn":3600,"refreshToken":"rt_f38360ec-c74d-4871-b9af-f8dc181ee3b6","tokenType":"Bearer","user":{"email":"alice@acme.io","id":"00000000-0000-0000-0000-b00000000001","username":"alice"},"userId":"00000000-0000-0000-0000-b00000000001"}
+
+
+### NOTE (probe intent, not evidence)
+alice fixture=acme+globex 双租户（c00000001+c00000006）；期望 availableTenants 2 条

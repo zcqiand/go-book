@@ -1,0 +1,17 @@
+### REQUEST (script echo, exact bytes sent)
+POST /api/v1/me/tenants/00000000-0000-0000-0000-000000000002/switch HTTP/1.1
+Host: 127.0.0.1:5117
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzYWFzLWlkZW50aXR5LXBsYXRmb3JtLWNsaWVudHMiLCJleHAiOjE3OTc0MzQzODksImlhdCI6MTc5NzQzMDc4OSwiaXNzIjoic2Fhcy1pZGVudGl0eS1wbGF0Zm9ybSIsInN1YiI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLWIwMDAwMDAwMDAwMiIsInRlbmFudF9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJ9.DAXe1o3Anx9vnRYEU_kOB-ogcUg7ubkxwPvgh-lLwtk
+
+### RESPONSE (verbatim)
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 14:19:49 GMT
+Content-Length: 54
+
+{"code":"NOT_FOUND","message":"membership not found"}
+
+
+### NOTE (probe intent, not evidence)
+反面探针：bob 非 globex 成员仍发切换；期望 404 membership not found
