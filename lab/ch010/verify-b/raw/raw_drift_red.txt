@@ -1,0 +1,23 @@
+=== RUN   TestS1_TenantsList
+    contract_test.go:177: [s1_tenants_list] 信封缺键 "pageSize"；实有键集=[items page pageLimit total]
+    contract_test.go:178: [s1_tenants_list] 响应形状漂移！
+        --- golden (golden\s1_tenants_list.json) ---
+        {"items":[{"createdAt":"2026-01-15T16:00:00+08:00","id":"00000000-0000-0000-0000-000000000001","name":"ACME Corp","status":"active","tenantKey":"acme","updatedAt":"2026-08-12T18:00:00+08:00"},{"createdAt":"2026-02-20T17:00:00+08:00","id":"00000000-0000-0000-0000-000000000002","name":"Globex Industries","status":"active","tenantKey":"globex","updatedAt":"2026-08-10T22:00:00+08:00"},{"createdAt":"2026-03-10T18:00:00+08:00","id":"00000000-0000-0000-0000-000000000003","name":"Initech","status":"active","tenantKey":"initech","updatedAt":"2026-08-01T20:00:00+08:00"},{"createdAt":"2026-12-16T12:58:47.851494+08:00","id":"bc616e87-0e82-49d4-95d7-9485230cdaf3","name":"Probe Tenant","status":"active","tenantKey":"a","updatedAt":"2026-12-16T12:58:47.851494+08:00"}],"page":0,"pageSize":20,"total":4}
+        --- live ---
+        {"items":[{"createdAt":"2026-01-15T16:00:00+08:00","id":"00000000-0000-0000-0000-000000000001","name":"ACME Corp","status":"active","tenantKey":"acme","updatedAt":"2026-08-12T18:00:00+08:00"},{"createdAt":"2026-02-20T17:00:00+08:00","id":"00000000-0000-0000-0000-000000000002","name":"Globex Industries","status":"active","tenantKey":"globex","updatedAt":"2026-08-10T22:00:00+08:00"},{"createdAt":"2026-03-10T18:00:00+08:00","id":"00000000-0000-0000-0000-000000000003","name":"Initech","status":"active","tenantKey":"initech","updatedAt":"2026-08-01T20:00:00+08:00"},{"createdAt":"2026-12-16T12:58:47.851494+08:00","id":"bc616e87-0e82-49d4-95d7-9485230cdaf3","name":"Probe Tenant","status":"active","tenantKey":"a","updatedAt":"2026-12-16T12:58:47.851494+08:00"}],"page":0,"pageLimit":20,"total":4}
+--- FAIL: TestS1_TenantsList (0.00s)
+=== RUN   TestS2a_CreateMissingName
+    contract_test.go:192: [s2a_create_missing_name] snapshot match (52 bytes)
+--- PASS: TestS2a_CreateMissingName (0.00s)
+=== RUN   TestS3a_RolesList
+    contract_test.go:202: [s3a_roles_list] snapshot match (630 bytes)
+--- PASS: TestS3a_RolesList (0.00s)
+=== RUN   TestS3b_RoleNotFound
+    contract_test.go:216: [s3b_role_404] snapshot match (49 bytes)
+--- PASS: TestS3b_RoleNotFound (0.00s)
+=== RUN   TestS3c_CrossTenantForbidden
+    contract_test.go:230: [s3c_roles_tenant_mismatch] snapshot match (42 bytes)
+--- PASS: TestS3c_CrossTenantForbidden (0.00s)
+FAIL
+FAIL	verifyb	0.045s
+FAIL

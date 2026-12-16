@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "task_card": "_ch010_measure_card_B.md",
+    "arm": "B（契约快照测试落地 + 漂移拦截实测）",
+    "repo": "saas-identity-platform-go",
+    "frozen_tag": "v0.2.6-20261215",
+    "snapshot_dir": "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch010/saas-baseline",
+    "verify_project": "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch010/verify-b",
+    "server": {
+      "cmd": "SERVER_PORT=5111 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54321/x029_ch010_verify go run ./cmd/server（另带 .env.test 镜像 JWT/CORS env，同 A 臂 receipt）",
+      "cwd": "快照目录 saas-baseline/",
+      "health": "{\"ok\":true,\"mode\":\"go\"}"
+    },
+    "database": { "host": "127.0.0.1:54321", "name": "x029_ch010_verify", "note": "复用 A 臂隔离库（drizzle 迁移+家族种子已灌，未重灌）" },
+    "snapshot_test_form": "golden 逐字节快照（compact 后 JSON 原文对照）+ 信封键集断言（items/page/pageSize/total + 列表项键集，来自 A 臂读数非录制派生）；录制模式 SNAPSHOT_UPDATE=1，断言模式 go test -count=1",
+    "auth_chain": "测试内自登录 alice/dev123456/lab-management → accessToken，不依赖 A 臂 token"
+  },
+  "golden_files": [
+    "golden/s1_tenants_list.json（797B，envelope+items[4]，total=4 含 A 臂 s2b 探针租户 'a'，隔离库实态如实登记）",
+    "golden/s2a_create_missing_name.json（52B，400 {BAD_REQUEST,name: is required}）",
+    "golden/s3a_roles_list.json（630B，acme 4 角色 envelope）",
+    "golden/s3b_role_404.json（49B，404 {NOT_FOUND,record not found}）",
+    "golden/s3c_roles_tenant_mismatch.json（42B，403 {FORBIDDEN,forbidden}）"
+  ],
+  "readings": {
+    "green_baseline": {
+      "cmd": "SNAPSHOT_UPDATE=1 go test -v ./...（录制）→ go test -v ./...（断言）",
+      "result": "PASS ok verifyb（5/5 snapshot match）",
+      "raw": "raw/raw_record.txt + raw/raw_green.txt",
+      "detail": "5 golden 录制后断言逐字节匹配；信封键集断言同过（s1 租户 6 键 / s3a 角色 10 键 / 四键信封）"
+    },
+    "drift_red": {
+      "injection_point": "saas-baseline/internal/impl/service/admin_tenants_service.go List() 信封键 \"page_size\" → \"page_limit\"（render/camel 转换后 live 信封变 pageLimit）",
+      "restart": "杀 :5111 进程树 → 带漂移源重启 → curl 实测 live 信封键集=['items','page','pageLimit','total']",
+      "result": "FAIL（TestS1_TenantsList）",
+      "assertions_fired": [
+        "信封缺键 \"pageSize\"；实有键集=[items page pageLimit total]",
+        "响应形状漂移！golden vs live 逐字节对照（pageSize:20 vs pageLimit:20 全文 diff 输出，见 raw/raw_drift_red.txt）"
+      ],
+      "unaffected": "TestS2a/S3a/S3b/S3c 仍 PASS（漂移注入点只作用于 admin tenants 信封——拦截面精确性对照）",
+      "raw": "raw/raw_drift_red.txt"
+    },
+    "restore_green": {
+      "restore_proof": "Edit 还原后 git -C go-book status/diff 对 lab/ch010/saas-baseline/ 零输出（快照逐字节回到 v0.2.6-20261215 原味）",
+      "restart": "杀漂移进程树 → 还原源重启 → /health 200",
+      "result": "PASS ok verifyb 0.036s（5/5，含 TestS1）",
+      "raw": "raw/raw_restore_green.txt"
+    }
+  },
+  "pitfall_real_logged": "go test 结果缓存会重放旧 PASS（漂移态首跑显示 cached snapshot match）——快照/漂移类测试必须 -count=1 绕缓存；本臂红读数以 -count=1 重跑为准，缓存重放段未采信",
+  "three_line_reading": {
+    "绿": "go test 5/5 PASS，golden 逐字节匹配（s1=797B/s2a=52B/s3a=630B/s3b=49B/s3c=42B）",
+    "红": "page_size→page_limit 注入后 TestS1 FAIL（缺键 pageSize + golden/live diff），-count=1 实测",
+    "复绿": "还原零残留（git diff 空）+ 重启后 5/5 PASS ok verifyb 0.036s"
+  },
+  "cleanup_promise": "隔离库 x029_ch010_verify 批末清理挂账（编排层记 pending，沿 A 臂口径）；:5111 服务留存运行（B 臂还原源重启实例）",
+  "timestamp": "2026-12-16T05:04:10Z"
+}

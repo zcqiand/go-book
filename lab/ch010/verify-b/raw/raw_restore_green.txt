@@ -1,0 +1,17 @@
+=== RUN   TestS1_TenantsList
+    contract_test.go:178: [s1_tenants_list] snapshot match (797 bytes)
+--- PASS: TestS1_TenantsList (0.00s)
+=== RUN   TestS2a_CreateMissingName
+    contract_test.go:192: [s2a_create_missing_name] snapshot match (52 bytes)
+--- PASS: TestS2a_CreateMissingName (0.00s)
+=== RUN   TestS3a_RolesList
+    contract_test.go:202: [s3a_roles_list] snapshot match (630 bytes)
+--- PASS: TestS3a_RolesList (0.00s)
+=== RUN   TestS3b_RoleNotFound
+    contract_test.go:216: [s3b_role_404] snapshot match (49 bytes)
+--- PASS: TestS3b_RoleNotFound (0.00s)
+=== RUN   TestS3c_CrossTenantForbidden
+    contract_test.go:230: [s3c_roles_tenant_mismatch] snapshot match (42 bytes)
+--- PASS: TestS3c_CrossTenantForbidden (0.00s)
+PASS
+ok  	verifyb	0.036s
