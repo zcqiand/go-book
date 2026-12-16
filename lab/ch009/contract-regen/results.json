@@ -1,0 +1,60 @@
+{
+  "experiment": "ch009 A 臂：契约先行基线复现（契约源定位 + 零 diff 生成复现）",
+  "date": "2026-12-16",
+  "frozen_sources": {
+    "baseline_checkout": "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch001/toolchain-baseline/baseline",
+    "baseline_verified": "detached HEAD b6b2d7f2c87e3010b62b1f68f6d92703382e4b76 == tag v0.2.6-20261210（git describe 复核一致，全程只读未 checkout 未改文件）",
+    "baseline_tag_commit_time": "2026-12-10 08:14:46 +0800",
+    "shared_repo": "D:/qiand-life/1-projects/xr-code-suite/output/lab-management-system-shared",
+    "contract_source_path": "D:/qiand-life/1-projects/xr-code-suite/output/lab-management-system-shared/generated/openapi/openapi.yaml",
+    "shared_dir_resolution": "gen-shared.sh v0.2.6-20261210 内 SHARED_DIR=\"$(cd ../lab-management-system-shared && pwd)\"，即按相邻目录解析，无 submodule 指针"
+  },
+  "cfg": {
+    "source": "git show v0.2.6-20261210:oapi-codegen.cfg.yaml 原字节拷贝（cmp 验证一致）",
+    "generator": ["models", "std-http-server"],
+    "package": "genapi",
+    "output": "internal/gen/api/gen_api.go"
+  },
+  "go_env": {
+    "go_version_local": "go1.27.3 windows/amd64",
+    "go_directive": "1.26.0（go.mod 下限；本机未钉 toolchain 行，实际以 1.27.3 构建生成工具——零 diff 结果证明版本偏移不影响生成字节）",
+    "oapi_codegen_version": "v2.8.1（go.mod tool 指令 + go get 显式回钉；`go tool oapi-codegen --version` 自报 v2.8.1；首次 go mod tidy 曾解析到 v2.9.0，已回钉）"
+  },
+  "generation_command": "go tool oapi-codegen -config oapi-codegen.cfg.yaml frozen-contract-c60e586.yaml",
+  "generation_command_equivalence": "与 scripts/gen-shared.sh step 2 `go tool oapi-codegen -config oapi-codegen.cfg.yaml \"$SHARED_DIR/generated/openapi/openapi.yaml\"` 逐字同口径，仅契约输入路径换成冻结快照文件",
+  "results": [
+    {
+      "case": "契约源=shared master 工作树（6b5b6a4，2026-12-14，含 REQ-2026-044 批④）",
+      "contract_bytes": 206612,
+      "generated_bytes": 300090,
+      "diff_vs_baseline": "+1949/-650 行，非零 diff",
+      "conclusion": "shared master 契约已大幅越过 baseline 生成区（新增 calc 求值段/报告名界面/摘 ExtFieldDef 等）"
+    },
+    {
+      "case": "契约源=shared a7fc88f（2026-12-01，与 baseline 打点时点 2026-12-10 08:14 的 git 态 yaml 相同；4bd07fc 快照同为 188716 字节）",
+      "contract_bytes": 188716,
+      "generated_bytes": 294066,
+      "diff_vs_baseline": "+1014/-243 行，非零 diff（我的输出含 CalcErrorCode 而 baseline 无）",
+      "conclusion": "baseline 打点时点的契约仍不是 baseline 生成区的来源——生成区比打点契约还要旧"
+    },
+    {
+      "case": "契约源=shared c60e586（2026-10-11，lab 生成区末次提交 5cd04d0 2026-10-27 之前的最近一次 yaml 变更）",
+      "contract_bytes": 163707,
+      "generated_sha256": "7e3b17c008dff87eaf9bb38cf570fa9f3e8baedcc5a74ead772f12512f0f77d9",
+      "baseline_sha256": "7e3b17c008dff87eaf9bb38cf570fa9f3e8baedcc5a74ead772f12512f0f77d9",
+      "diff_vs_baseline": "零 diff（sha256 逐字节一致）",
+      "conclusion": "同契约+同钉版工具+同 cfg ⇒ 重生成字节级一致，基线复现成立"
+    }
+  ],
+  "verdict": {
+    "contract_source_located": true,
+    "zero_diff_reproduction": true,
+    "key_finding": "baseline(v0.2.6-20261210) 生成区 gen_api.go 实际生成于 2026-10-27（5cd04d0 初代生成链），对应 shared 契约 c60e586（2026-10-11）；它落后于 baseline 打点时点（2026-12-10）的 shared 契约两个月——gen-shared.sh 的漂移护栏只校验 lab 仓内 git 一致性，不校验 shared 契约新鲜度，生成区滞后无告警。此即 ch009 契约漂移拦截实测的真实数据点。",
+    "drift_quantification": "自 baseline 生成区以来契约漂移量（以 shared master 6b5b6a4 为端点）：gen_api.go 263872→300090 字节（+13.8%），生成代码 +1949/-650 行"
+  },
+  "scope_notes": [
+    "baseline 在树唯一件 docs/api-docs/openapi.json（手写区）与 c60e586 的逐字节一致性未在本卡复推导（genopenapi 步属 step 3.5，非 cfg 口径），ch009 正文如需可作 B 臂事项",
+    "generated/api_manifest.json（genmanifest 步）同为非 cfg 口径，未复现",
+    "冻结契约快照 frozen-contract-c60e586.yaml 已随工程入库作为复现输入"
+  ]
+}
