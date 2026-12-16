@@ -1,0 +1,12 @@
+written: D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch018\verify-b\results.json
+written: D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch018\verify-b\raw\12-stmt-dump.txt
+stmt_count_n1_over_preload = 16.142857142857142
+stmt_count_n1_over_raw = 18.833333333333332
+stmt_count_n1_over_i08 = 28.25
+avg_ns_n1_over_preload = 6.916957648355802
+avg_ns_n1_over_raw = 7.206316555706411
+avg_ns_n1_over_i08 = 23.957010235195867
+avg_ns_n1_over_i02 = 82.22003372726243
+avg_ns_n1_over_list_my_tenants = 42.04292151222239
+repeat_avg_ns_n1_over_preload = 3.67031423362712
+repeat_avg_ns_n1_over_raw = 3.9002709879074207

@@ -1,0 +1,14 @@
+DB exists (no create): x029_ch018_verify
+=== impl=set_n1 shape="I03 Set 写路径 N+1 基线（仓内实码形态：逐行 count+create 循环）" warmup=5 runs=50 stmts=113 (expect 113, PASS) avg=21707.200us (21707200ns) semantic=PASS
+result written: results-repeat-set_n1.json
+=== impl=cure_preload shape="根治路线①预载批量：一次预载既有授权集替代 N 次逐行 COUNT + GORM 批量补插（教学片段级）" warmup=5 runs=50 stmts=7 (expect 7, PASS) avg=5914.262us (5914262ns) semantic=PASS
+result written: results-repeat-cure_preload.json
+=== impl=cure_raw shape="根治路线②手写批量 upsert：单条 INSERT..ON CONFLICT DO NOTHING 替代逐行循环（教学片段级）" warmup=5 runs=50 stmts=6 (expect 6, PASS) avg=5565.562us (5565562ns) semantic=PASS
+result written: results-repeat-cure_raw.json
+=== impl=avoid_i08 shape="规避形态参照 I08 GetMyMenus：分段 Pluck 恒 4 条（仓内实码形态）" warmup=5 runs=50 stmts=4 (expect 4, PASS) avg=917.840us (917840ns) semantic=
+result written: results-repeat-avoid_i08.json
+=== impl=avoid_i02 shape="规避形态参照 I02 List：locate + Pluck 恒 2 条（仓内实码形态）" warmup=5 runs=50 stmts=2 (expect 2, PASS) avg=275.512us (275512ns) semantic=
+result written: results-repeat-avoid_i02.json
+=== impl=list_my_tenants shape="对照样本 ListMyTenants 1+N：members 1 条 + 每成员 role_ids 1 条（仓内实码形态）" warmup=5 runs=50 stmts=4 (expect 4, PASS) avg=431.006us (431006ns) semantic=
+result written: results-repeat-list_my_tenants.json
+=== bench exit=0

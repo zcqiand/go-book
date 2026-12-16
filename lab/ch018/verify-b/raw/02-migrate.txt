@@ -1,0 +1,73 @@
+DB dropped: x029_ch018_verify
+=== dropdb exit=0
+DB created: x029_ch018_verify
+[23:31:34.978] preamble: CREATE EXTENSION IF NOT EXISTS "uuid-ossp" OK (16ms)
+[23:31:34.990] migration raw/migrations/0000_target_ddl.sql: 58 statements
+  [01] OK (6ms) CREATE TABLE IF NOT EXISTS "oauth_access_token" (
+  [02] OK (2ms) CREATE TABLE IF NOT EXISTS "oauth_client" (
+  [03] OK (2ms) ALTER TABLE "oauth_client" ADD CONSTRAINT "uk_oauth_client_id" UNIQUE ("client_id");
+  [04] OK (2ms) CREATE TABLE IF NOT EXISTS "oauth_code" (
+  [05] OK (2ms) CREATE TABLE IF NOT EXISTS "oauth_refresh_token" (
+  [06] OK (3ms) CREATE TABLE IF NOT EXISTS "sys_menu" (
+  [07] OK (1ms) CREATE TABLE IF NOT EXISTS "sys_role_menu" (
+  [08] OK (1ms) CREATE TABLE IF NOT EXISTS "sys_role" (
+  [09] OK (2ms) CREATE TABLE IF NOT EXISTS "sys_user" (
+  [10] OK (1ms) CREATE TABLE IF NOT EXISTS "tenant_application" (
+  [11] OK (1ms) CREATE TABLE IF NOT EXISTS "tenant_member_role" (
+  [12] OK (1ms) CREATE TABLE IF NOT EXISTS "tenant_member" (
+  [13] OK (2ms) CREATE TABLE IF NOT EXISTS "tenant" (
+  [14] OK (2ms) DO $$ BEGIN
+  [15] OK (0ms) DO $$ BEGIN
+  [16] OK (1ms) DO $$ BEGIN
+  [17] OK (1ms) DO $$ BEGIN
+  [18] OK (1ms) DO $$ BEGIN
+  [19] OK (0ms) DO $$ BEGIN
+  [20] OK (1ms) DO $$ BEGIN
+  [21] OK (0ms) DO $$ BEGIN
+  [22] OK (1ms) DO $$ BEGIN
+  [23] OK (1ms) DO $$ BEGIN
+  [24] OK (1ms) DO $$ BEGIN
+  [25] OK (0ms) DO $$ BEGIN
+  [26] OK (2ms) DO $$ BEGIN
+  [27] OK (1ms) DO $$ BEGIN
+  [28] OK (1ms) DO $$ BEGIN
+  [29] OK (1ms) DO $$ BEGIN
+  [30] OK (1ms) DO $$ BEGIN
+  [31] OK (1ms) DO $$ BEGIN
+  [32] OK (1ms) DO $$ BEGIN
+  [33] OK (0ms) DO $$ BEGIN
+  [34] OK (1ms) DO $$ BEGIN
+  [35] OK (1ms) CREATE UNIQUE INDEX IF NOT EXISTS "uk_access_token_id" ON "oauth_access_token" USING btree ("token_i
+  [36] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_access_token_user_tenant" ON "oauth_access_token" USING btree ("user
+  [37] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_access_token_expires" ON "oauth_access_token" USING btree ("expires_
+  [38] OK (1ms) CREATE UNIQUE INDEX IF NOT EXISTS "uk_oauth_code" ON "oauth_code" USING btree ("code");
+  [39] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_oauth_code_expires" ON "oauth_code" USING btree ("expires_at");
+  [40] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_oauth_code_client_user_tenant" ON "oauth_code" USING btree ("client_
+  [41] OK (1ms) CREATE UNIQUE INDEX IF NOT EXISTS "uk_refresh_token" ON "oauth_refresh_token" USING btree ("refresh_
+  [42] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_refresh_token_access_id" ON "oauth_refresh_token" USING btree ("acce
+  [43] OK (0ms) CREATE INDEX IF NOT EXISTS "idx_refresh_token_user_tenant" ON "oauth_refresh_token" USING btree ("us
+  [44] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_sys_menu_client_parent" ON "sys_menu" USING btree ("client_id","pare
+  [45] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_sys_menu_client_type" ON "sys_menu" USING btree ("client_id","type")
+  [46] OK (0ms) CREATE INDEX IF NOT EXISTS "idx_sys_role_menu_menu_id" ON "sys_role_menu" USING btree ("menu_id");
+  [47] OK (1ms) CREATE UNIQUE INDEX IF NOT EXISTS "uk_tenant_client_role_code" ON "sys_role" USING btree ("tenant_id
+  [48] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_sys_role_tenant_client" ON "sys_role" USING btree ("tenant_id","clie
+  [49] OK (1ms) CREATE UNIQUE INDEX IF NOT EXISTS "uk_sys_user_username" ON "sys_user" USING btree ("username");
+  [50] OK (1ms) CREATE UNIQUE INDEX IF NOT EXISTS "uk_sys_user_email" ON "sys_user" USING btree ("email");
+  [51] OK (1ms) CREATE UNIQUE INDEX IF NOT EXISTS "uk_sys_user_mobile" ON "sys_user" USING btree ("mobile");
+  [52] OK (0ms) CREATE UNIQUE INDEX IF NOT EXISTS "uk_tenant_client" ON "tenant_application" USING btree ("tenant_id
+  [53] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_tenant_application_client_id" ON "tenant_application" USING btree ("
+  [54] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_tenant_member_role_role_id" ON "tenant_member_role" USING btree ("ro
+  [55] OK (1ms) CREATE UNIQUE INDEX IF NOT EXISTS "uk_tenant_user" ON "tenant_member" USING btree ("tenant_id","user
+  [56] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_tenant_member_user_id" ON "tenant_member" USING btree ("user_id");
+  [57] OK (1ms) CREATE INDEX IF NOT EXISTS "idx_tenant_member_tenant_id" ON "tenant_member" USING btree ("tenant_id"
+  [58] OK (0ms) CREATE UNIQUE INDEX IF NOT EXISTS "uk_tenant_key" ON "tenant" USING btree ("tenant_key");
+  -> ok=58 skip=0 fail=0
+[23:31:35.081] migration raw/migrations/0001_colorful_sugar_man.sql: 1 statements
+  [01] SKIP (comment-only)
+  -> ok=0 skip=1 fail=0
+[23:31:35.081] migration raw/migrations/0002_typical_reaper.sql: 2 statements
+  [01] OK (0ms) ALTER TABLE "sys_user" ADD COLUMN "failed_attempts" integer DEFAULT 0 NOT NULL;
+  [02] OK (0ms) ALTER TABLE "sys_user" ADD COLUMN "locked_until" timestamp with time zone;
+  -> ok=2 skip=0 fail=0
+[23:31:35.082] all migrations applied to x029_ch018_verify
+=== migrate exit=0

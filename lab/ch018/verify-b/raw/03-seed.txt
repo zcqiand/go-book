@@ -1,0 +1,427 @@
+DB exists (no create): x029_ch018_verify
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[4.802ms] [34;1m[rows:1][0m INSERT INTO "oauth_client" ("id","client_id","client_secret","client_name","grant_types","redirect_uris","scopes","access_token_validity","refresh_token_validity","auto_approve","status","created_at","updated_at") VALUES ('99999999-9999-4999-8999-999999999801','lab-ch018','ch018-secret-not-real','ch018 verify client','client_credentials','http://localhost/callback',NULL,7200,2592000,false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.899ms] [34;1m[rows:1][0m INSERT INTO "tenant" ("id","tenant_key","name","status","created_at","updated_at") VALUES ('11111111-1111-4111-8111-111111111801','ch018-acme','ACME ch018 verify',1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[13.944ms] [34;1m[rows:1][0m INSERT INTO "tenant" ("id","tenant_key","name","status","created_at","updated_at") VALUES ('11111111-1111-4111-8111-111111111802','ch018-beta','Beta ch018 verify',1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.386ms] [34;1m[rows:1][0m INSERT INTO "tenant" ("id","tenant_key","name","status","created_at","updated_at") VALUES ('11111111-1111-4111-8111-111111111803','ch018-gamma','Gamma ch018 verify',1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.477ms] [34;1m[rows:1][0m INSERT INTO "sys_user" ("id","username","password","email","mobile","status","created_at","updated_at","failed_attempts","locked_until") VALUES ('22222222-2222-4222-8222-222222222101','ch018-alice','pw-ch018-ch018-alice',NULL,NULL,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412',0,NULL)
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.231ms] [34;1m[rows:1][0m INSERT INTO "sys_user" ("id","username","password","email","mobile","status","created_at","updated_at","failed_attempts","locked_until") VALUES ('22222222-2222-4222-8222-222222222102','ch018-bob','pw-ch018-ch018-bob',NULL,NULL,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412',0,NULL)
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.158ms] [34;1m[rows:1][0m INSERT INTO "sys_user" ("id","username","password","email","mobile","status","created_at","updated_at","failed_attempts","locked_until") VALUES ('22222222-2222-4222-8222-222222222103','ch018-carol','pw-ch018-ch018-carol',NULL,NULL,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412',0,NULL)
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.330ms] [34;1m[rows:1][0m INSERT INTO "tenant_member" ("id","tenant_id","user_id","member_name","is_owner","status","created_at","updated_at") VALUES ('44444444-4444-4444-8444-444444444101','11111111-1111-4111-8111-111111111801','22222222-2222-4222-8222-222222222101','ch018-alice',true,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.432ms] [34;1m[rows:1][0m INSERT INTO "tenant_member" ("id","tenant_id","user_id","member_name","is_owner","status","created_at","updated_at") VALUES ('44444444-4444-4444-8444-444444444102','11111111-1111-4111-8111-111111111802','22222222-2222-4222-8222-222222222101','ch018-alice',false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.210ms] [34;1m[rows:1][0m INSERT INTO "tenant_member" ("id","tenant_id","user_id","member_name","is_owner","status","created_at","updated_at") VALUES ('44444444-4444-4444-8444-444444444103','11111111-1111-4111-8111-111111111803','22222222-2222-4222-8222-222222222101','ch018-alice',false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.257ms] [34;1m[rows:1][0m INSERT INTO "tenant_member" ("id","tenant_id","user_id","member_name","is_owner","status","created_at","updated_at") VALUES ('44444444-4444-4444-8444-444444444104','11111111-1111-4111-8111-111111111801','22222222-2222-4222-8222-222222222102','ch018-bob',false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.960ms] [34;1m[rows:1][0m INSERT INTO "tenant_member" ("id","tenant_id","user_id","member_name","is_owner","status","created_at","updated_at") VALUES ('44444444-4444-4444-8444-444444444105','11111111-1111-4111-8111-111111111801','22222222-2222-4222-8222-222222222103','ch018-carol',false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.599ms] [34;1m[rows:1][0m INSERT INTO "sys_role" ("id","tenant_id","client_id","role_code","role_name","description","is_preset","status","created_at","updated_at") VALUES ('33333333-3333-4333-8333-333333333012','11111111-1111-4111-8111-111111111801','lab-ch018','role-r01','ch018 role 01',NULL,false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.293ms] [34;1m[rows:1][0m INSERT INTO "tenant_member_role" ("member_id","role_id") VALUES ('44444444-4444-4444-8444-444444444101','33333333-3333-4333-8333-333333333012')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.066ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555501015555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R01-1',2,'/r01/m1',NULL,NULL,NULL,1,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.590ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333012','55555555-5555-4555-8555-555501015555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.269ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555501025555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R01-2',2,'/r01/m2',NULL,NULL,NULL,2,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[9.503ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333012','55555555-5555-4555-8555-555501025555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.196ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555501035555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R01-3',2,'/r01/m3',NULL,NULL,NULL,3,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.287ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333012','55555555-5555-4555-8555-555501035555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.248ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555501045555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R01-4',2,'/r01/m4',NULL,NULL,NULL,4,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.736ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333012','55555555-5555-4555-8555-555501045555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.788ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555501055555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R01-5',2,'/r01/m5',NULL,NULL,NULL,5,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.511ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333012','55555555-5555-4555-8555-555501055555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[16.318ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555501065555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R01-6',2,'/r01/m6',NULL,NULL,NULL,6,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.479ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333012','55555555-5555-4555-8555-555501065555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.715ms] [34;1m[rows:1][0m INSERT INTO "sys_role" ("id","tenant_id","client_id","role_code","role_name","description","is_preset","status","created_at","updated_at") VALUES ('33333333-3333-4333-8333-333333333022','11111111-1111-4111-8111-111111111801','lab-ch018','role-r02','ch018 role 02',NULL,false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[2.306ms] [34;1m[rows:1][0m INSERT INTO "tenant_member_role" ("member_id","role_id") VALUES ('44444444-4444-4444-8444-444444444101','33333333-3333-4333-8333-333333333022')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[14.078ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555502015555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R02-1',2,'/r02/m1',NULL,NULL,NULL,1,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[2.094ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333022','55555555-5555-4555-8555-555502015555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[30.181ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555502025555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R02-2',2,'/r02/m2',NULL,NULL,NULL,2,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.822ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333022','55555555-5555-4555-8555-555502025555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.642ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555502035555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R02-3',2,'/r02/m3',NULL,NULL,NULL,3,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.153ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333022','55555555-5555-4555-8555-555502035555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.089ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555502045555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R02-4',2,'/r02/m4',NULL,NULL,NULL,4,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[6.932ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333022','55555555-5555-4555-8555-555502045555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[3.588ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555502055555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R02-5',2,'/r02/m5',NULL,NULL,NULL,5,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[30.192ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333022','55555555-5555-4555-8555-555502055555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.564ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555502065555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R02-6',2,'/r02/m6',NULL,NULL,NULL,6,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.221ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333022','55555555-5555-4555-8555-555502065555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.322ms] [34;1m[rows:1][0m INSERT INTO "sys_role" ("id","tenant_id","client_id","role_code","role_name","description","is_preset","status","created_at","updated_at") VALUES ('33333333-3333-4333-8333-333333333032','11111111-1111-4111-8111-111111111801','lab-ch018','role-r03','ch018 role 03',NULL,false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.282ms] [34;1m[rows:1][0m INSERT INTO "tenant_member_role" ("member_id","role_id") VALUES ('44444444-4444-4444-8444-444444444101','33333333-3333-4333-8333-333333333032')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.320ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555503015555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R03-1',2,'/r03/m1',NULL,NULL,NULL,1,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.270ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333032','55555555-5555-4555-8555-555503015555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.427ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555503025555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R03-2',2,'/r03/m2',NULL,NULL,NULL,2,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.191ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333032','55555555-5555-4555-8555-555503025555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.812ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555503035555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R03-3',2,'/r03/m3',NULL,NULL,NULL,3,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.717ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333032','55555555-5555-4555-8555-555503035555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.842ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555503045555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R03-4',2,'/r03/m4',NULL,NULL,NULL,4,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[3.083ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333032','55555555-5555-4555-8555-555503045555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[13.414ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555503055555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R03-5',2,'/r03/m5',NULL,NULL,NULL,5,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.562ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333032','55555555-5555-4555-8555-555503055555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[30.569ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555503065555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R03-6',2,'/r03/m6',NULL,NULL,NULL,6,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.696ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333032','55555555-5555-4555-8555-555503065555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.783ms] [34;1m[rows:1][0m INSERT INTO "sys_role" ("id","tenant_id","client_id","role_code","role_name","description","is_preset","status","created_at","updated_at") VALUES ('33333333-3333-4333-8333-333333333042','11111111-1111-4111-8111-111111111801','lab-ch018','role-r04','ch018 role 04',NULL,false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.264ms] [34;1m[rows:1][0m INSERT INTO "tenant_member_role" ("member_id","role_id") VALUES ('44444444-4444-4444-8444-444444444104','33333333-3333-4333-8333-333333333042')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.216ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555504015555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R04-1',2,'/r04/m1',NULL,NULL,NULL,1,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.298ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333042','55555555-5555-4555-8555-555504015555')
+
+2026/12/16 23:32:11 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[2.281ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555504025555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R04-2',2,'/r04/m2',NULL,NULL,NULL,2,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[63.724ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333042','55555555-5555-4555-8555-555504025555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.213ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555504035555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R04-3',2,'/r04/m3',NULL,NULL,NULL,3,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.128ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333042','55555555-5555-4555-8555-555504035555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.916ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555504045555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R04-4',2,'/r04/m4',NULL,NULL,NULL,4,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.970ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333042','55555555-5555-4555-8555-555504045555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.113ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555504055555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R04-5',2,'/r04/m5',NULL,NULL,NULL,5,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.734ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333042','55555555-5555-4555-8555-555504055555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.335ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555504065555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R04-6',2,'/r04/m6',NULL,NULL,NULL,6,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.800ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333042','55555555-5555-4555-8555-555504065555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.391ms] [34;1m[rows:1][0m INSERT INTO "sys_role" ("id","tenant_id","client_id","role_code","role_name","description","is_preset","status","created_at","updated_at") VALUES ('33333333-3333-4333-8333-333333333052','11111111-1111-4111-8111-111111111801','lab-ch018','role-r05','ch018 role 05',NULL,false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.588ms] [34;1m[rows:1][0m INSERT INTO "tenant_member_role" ("member_id","role_id") VALUES ('44444444-4444-4444-8444-444444444104','33333333-3333-4333-8333-333333333052')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.393ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555505015555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R05-1',2,'/r05/m1',NULL,NULL,NULL,1,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.041ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333052','55555555-5555-4555-8555-555505015555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.482ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555505025555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R05-2',2,'/r05/m2',NULL,NULL,NULL,2,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.089ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333052','55555555-5555-4555-8555-555505025555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[2.660ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555505035555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R05-3',2,'/r05/m3',NULL,NULL,NULL,3,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[64.057ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333052','55555555-5555-4555-8555-555505035555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.799ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555505045555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R05-4',2,'/r05/m4',NULL,NULL,NULL,4,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[7.970ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333052','55555555-5555-4555-8555-555505045555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[8.550ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555505055555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R05-5',2,'/r05/m5',NULL,NULL,NULL,5,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.252ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333052','55555555-5555-4555-8555-555505055555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[89.641ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555505065555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R05-6',2,'/r05/m6',NULL,NULL,NULL,6,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.254ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333052','55555555-5555-4555-8555-555505065555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.419ms] [34;1m[rows:1][0m INSERT INTO "sys_role" ("id","tenant_id","client_id","role_code","role_name","description","is_preset","status","created_at","updated_at") VALUES ('33333333-3333-4333-8333-333333333062','11111111-1111-4111-8111-111111111801','lab-ch018','role-r06','ch018 role 06',NULL,false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.075ms] [34;1m[rows:1][0m INSERT INTO "tenant_member_role" ("member_id","role_id") VALUES ('44444444-4444-4444-8444-444444444104','33333333-3333-4333-8333-333333333062')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.744ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555506015555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R06-1',2,'/r06/m1',NULL,NULL,NULL,1,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.954ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333062','55555555-5555-4555-8555-555506015555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555506025555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R06-2',2,'/r06/m2',NULL,NULL,NULL,2,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.509ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333062','55555555-5555-4555-8555-555506025555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.504ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555506035555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R06-3',2,'/r06/m3',NULL,NULL,NULL,3,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.681ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333062','55555555-5555-4555-8555-555506035555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.519ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555506045555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R06-4',2,'/r06/m4',NULL,NULL,NULL,4,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.797ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333062','55555555-5555-4555-8555-555506045555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555506055555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R06-5',2,'/r06/m5',NULL,NULL,NULL,5,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.000ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333062','55555555-5555-4555-8555-555506055555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.504ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555506065555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R06-6',2,'/r06/m6',NULL,NULL,NULL,6,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.504ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333062','55555555-5555-4555-8555-555506065555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.763ms] [34;1m[rows:1][0m INSERT INTO "sys_role" ("id","tenant_id","client_id","role_code","role_name","description","is_preset","status","created_at","updated_at") VALUES ('33333333-3333-4333-8333-333333333072','11111111-1111-4111-8111-111111111801','lab-ch018','role-r07','ch018 role 07',NULL,false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.926ms] [34;1m[rows:1][0m INSERT INTO "tenant_member_role" ("member_id","role_id") VALUES ('44444444-4444-4444-8444-444444444105','33333333-3333-4333-8333-333333333072')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.894ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555507015555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R07-1',2,'/r07/m1',NULL,NULL,NULL,1,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.653ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333072','55555555-5555-4555-8555-555507015555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.827ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555507025555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R07-2',2,'/r07/m2',NULL,NULL,NULL,2,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.691ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333072','55555555-5555-4555-8555-555507025555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.074ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555507035555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R07-3',2,'/r07/m3',NULL,NULL,NULL,3,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.513ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333072','55555555-5555-4555-8555-555507035555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.014ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555507045555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R07-4',2,'/r07/m4',NULL,NULL,NULL,4,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.130ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333072','55555555-5555-4555-8555-555507045555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.629ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555507055555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R07-5',2,'/r07/m5',NULL,NULL,NULL,5,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.765ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333072','55555555-5555-4555-8555-555507055555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555507065555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R07-6',2,'/r07/m6',NULL,NULL,NULL,6,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.561ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333072','55555555-5555-4555-8555-555507065555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.613ms] [34;1m[rows:1][0m INSERT INTO "sys_role" ("id","tenant_id","client_id","role_code","role_name","description","is_preset","status","created_at","updated_at") VALUES ('33333333-3333-4333-8333-333333333082','11111111-1111-4111-8111-111111111801','lab-ch018','role-r08','ch018 role 08',NULL,false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "tenant_member_role" ("member_id","role_id") VALUES ('44444444-4444-4444-8444-444444444105','33333333-3333-4333-8333-333333333082')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.681ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555508015555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R08-1',2,'/r08/m1',NULL,NULL,NULL,1,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.748ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333082','55555555-5555-4555-8555-555508015555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.111ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555508025555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R08-2',2,'/r08/m2',NULL,NULL,NULL,2,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.555ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333082','55555555-5555-4555-8555-555508025555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.107ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555508035555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R08-3',2,'/r08/m3',NULL,NULL,NULL,3,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.516ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333082','55555555-5555-4555-8555-555508035555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.058ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555508045555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R08-4',2,'/r08/m4',NULL,NULL,NULL,4,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.506ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333082','55555555-5555-4555-8555-555508045555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555508055555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R08-5',2,'/r08/m5',NULL,NULL,NULL,5,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.024ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333082','55555555-5555-4555-8555-555508055555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555508065555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R08-6',2,'/r08/m6',NULL,NULL,NULL,6,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333082','55555555-5555-4555-8555-555508065555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "sys_role" ("id","tenant_id","client_id","role_code","role_name","description","is_preset","status","created_at","updated_at") VALUES ('33333333-3333-4333-8333-333333333092','11111111-1111-4111-8111-111111111801','lab-ch018','role-r09','ch018 role 09',NULL,false,1,'2026-12-16 23:32:11.412','2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "tenant_member_role" ("member_id","role_id") VALUES ('44444444-4444-4444-8444-444444444105','33333333-3333-4333-8333-333333333092')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555509015555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R09-1',2,'/r09/m1',NULL,NULL,NULL,1,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.503ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333092','55555555-5555-4555-8555-555509015555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.961ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555509025555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R09-2',2,'/r09/m2',NULL,NULL,NULL,2,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.591ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333092','55555555-5555-4555-8555-555509025555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.523ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555509035555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R09-3',2,'/r09/m3',NULL,NULL,NULL,3,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.550ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333092','55555555-5555-4555-8555-555509035555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.000ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555509045555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R09-4',2,'/r09/m4',NULL,NULL,NULL,4,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.999ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333092','55555555-5555-4555-8555-555509045555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.016ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555509055555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R09-5',2,'/r09/m5',NULL,NULL,NULL,5,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.678ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333092','55555555-5555-4555-8555-555509055555')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[1.016ms] [34;1m[rows:1][0m INSERT INTO "sys_menu" ("id","client_id","parent_id","title","type","path","component","perms","icon","sort_order","status","created_at") VALUES ('55555555-5555-4555-8555-555509065555','lab-ch018','00000000-0000-0000-0000-000000000000','菜单-R09-6',2,'/r09/m6',NULL,NULL,NULL,6,1,'2026-12-16 23:32:11.412')
+
+2026/12/16 23:32:12 [32mD:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch018/verify-b/migrate_seed.go:227
+[0m[33m[0.526ms] [34;1m[rows:1][0m INSERT INTO "sys_role_menu" ("role_id","menu_id") VALUES ('33333333-3333-4333-8333-333333333092','55555555-5555-4555-8555-555509065555')
+DB exists (no create): x029_ch018_verify
+--- row counts ---
+oauth_client         1
+tenant               3
+sys_user             3
+tenant_member        5
+sys_role             9
+tenant_member_role   9
+sys_menu             54
+sys_role_menu        54
+four-hop joined rows for alice@t1: 18 (expect 3*6 = 18)
+=== seed exit=0

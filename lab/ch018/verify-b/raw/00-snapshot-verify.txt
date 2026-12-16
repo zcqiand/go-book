@@ -1,0 +1,19 @@
+saas-baseline-b tree entries=152 match=152 missing=0 differ=0 extra=0
+TREE_MATCH = PASS
+ENTITY internal/gen/entity/oauth_access_token.go blob=6126ac22a79f8998 tag=6126ac22a79f8998 MATCH
+ENTITY internal/gen/entity/oauth_client.go blob=1c5beb94fc0573cc tag=1c5beb94fc0573cc MATCH
+ENTITY internal/gen/entity/oauth_code.go blob=ecec2ccb3cd66774 tag=ecec2ccb3cd66774 MATCH
+ENTITY internal/gen/entity/oauth_refresh_token.go blob=27a88960ed9aadd7 tag=27a88960ed9aadd7 MATCH
+ENTITY internal/gen/entity/sys_menu.go blob=ffb8cb5f9bb899fc tag=ffb8cb5f9bb899fc MATCH
+ENTITY internal/gen/entity/sys_role.go blob=6c874e78fc400ba0 tag=6c874e78fc400ba0 MATCH
+ENTITY internal/gen/entity/sys_role_menu.go blob=98927bf35c96dd4d tag=98927bf35c96dd4d MATCH
+ENTITY internal/gen/entity/sys_user.go blob=fdc5df306a695521 tag=fdc5df306a695521 MATCH
+ENTITY internal/gen/entity/tenant.go blob=c58bd980552f194f tag=c58bd980552f194f MATCH
+ENTITY internal/gen/entity/tenant_application.go blob=284965ec6a4c5f4d tag=284965ec6a4c5f4d MATCH
+ENTITY internal/gen/entity/tenant_member.go blob=212f39b08fb5035c tag=212f39b08fb5035c MATCH
+ENTITY internal/gen/entity/tenant_member_role.go blob=5ef0473e185fb338 tag=5ef0473e185fb338 MATCH
+ENTITY_MATCH = 12/12 PASS
+MIG 0000_target_ddl.sql tag_sha256=d0f5c07f7fd39a925112b45ff723ee5b80f3566b4ea9bd9d7ab5680ff668def7 disk_sha256=d0f5c07f7fd39a925112b45ff723ee5b80f3566b4ea9bd9d7ab5680ff668def7 MATCH
+MIG 0001_colorful_sugar_man.sql tag_sha256=9397ef19408d475397859e942767bc240365fd7d24b49a8ba1e62eeac9904507 disk_sha256=9397ef19408d475397859e942767bc240365fd7d24b49a8ba1e62eeac9904507 MATCH
+MIG 0002_typical_reaper.sql tag_sha256=99e3b632a702f95749603968b9bd956e8e992a5d78028add8067f72757d79c71 disk_sha256=99e3b632a702f95749603968b9bd956e8e992a5d78028add8067f72757d79c71 MATCH
+MIGRATION_MATCH = 3/3 PASS
