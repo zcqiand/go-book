@@ -1,0 +1,54 @@
+{
+  "pass": "warm",
+  "tiers": [
+    {
+      "cost": 8,
+      "rounds": 7,
+      "generate_avg_ms": 12.28132857142857,
+      "compare_correct_avg_ms": 12.437257142857144,
+      "compare_wrong_avg_ms": 12.2113
+    },
+    {
+      "cost": 9,
+      "rounds": 7,
+      "generate_avg_ms": 24.0822,
+      "compare_correct_avg_ms": 24.50977142857143,
+      "compare_wrong_avg_ms": 24.513485714285714
+    },
+    {
+      "cost": 10,
+      "rounds": 7,
+      "generate_avg_ms": 48.81041428571428,
+      "compare_correct_avg_ms": 48.95324285714286,
+      "compare_wrong_avg_ms": 48.68277142857143
+    },
+    {
+      "cost": 11,
+      "rounds": 7,
+      "generate_avg_ms": 96.19084285714285,
+      "compare_correct_avg_ms": 96.87238571428571,
+      "compare_wrong_avg_ms": 96.32198571428572
+    },
+    {
+      "cost": 12,
+      "rounds": 7,
+      "generate_avg_ms": 194.28057142857142,
+      "compare_correct_avg_ms": 195.09435714285712,
+      "compare_wrong_avg_ms": 193.84848571428572
+    },
+    {
+      "cost": 13,
+      "rounds": 3,
+      "generate_avg_ms": 392.42993333333334,
+      "compare_correct_avg_ms": 390.0531666666667,
+      "compare_wrong_avg_ms": 388.7927666666667
+    },
+    {
+      "cost": 14,
+      "rounds": 3,
+      "generate_avg_ms": 786.0355666666667,
+      "compare_correct_avg_ms": 795.5586,
+      "compare_wrong_avg_ms": 786.5589
+    }
+  ]
+}

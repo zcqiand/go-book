@@ -1,0 +1,4 @@
+=== RUN   TestBcryptCostCurve
+--- PASS: TestBcryptCostCurve (18.41s)
+PASS
+ok  	x029_ch014_verify_b	18.418s

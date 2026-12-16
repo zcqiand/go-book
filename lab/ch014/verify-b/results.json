@@ -1,0 +1,93 @@
+{
+  "task": "ch014 实测任务卡 B：bcrypt 成本因子-耗时实测曲线",
+  "measured_at": "2026-12-16T21:18:02",
+  "go_version": "go version go1.27.3 windows/amd64",
+  "platform": "Windows-10-10.0.22631-SP0",
+  "xcrypto_version": "golang.org/x/crypto v0.58.0（对照 saas-baseline go.mod:35 // indirect，实锚一致）",
+  "stats_policy": "仅 avg（ch011 判例：本机计时粒度，median/P95 禁引）",
+  "password_sample": "measurement-password-014",
+  "password_bad_sample": "measurement-password-015（同长度，末位差 1 字符，恒时面对照用）",
+  "rounds_policy": "cost 8-12 每值 7 轮；cost 13/14 每值 3 轮；冷身遍另录 raw/cold/ 不当稳态（ch012 判例）",
+  "steady_state_pass": "warm",
+  "login_qps_per_core_cost10": 20.4,
+  "cost14_under_1s": true,
+  "cold_generate_avg_ms": {
+    "8": 12.019,
+    "9": 24.878,
+    "10": 47.92,
+    "11": 97.215,
+    "12": 195.404,
+    "13": 387.121,
+    "14": 777.148
+  },
+  "tiers": [
+    {
+      "cost": 8,
+      "rounds": 7,
+      "generate_avg_ms": 12.281,
+      "compare_correct_avg_ms": 12.437,
+      "compare_wrong_avg_ms": 12.211,
+      "login_qps_per_core_at_this_cost": null
+    },
+    {
+      "cost": 9,
+      "rounds": 7,
+      "generate_avg_ms": 24.082,
+      "compare_correct_avg_ms": 24.51,
+      "compare_wrong_avg_ms": 24.513,
+      "generate_ratio_vs_prev_cost": 1.961,
+      "compare_ratio_vs_prev_cost": 1.971,
+      "login_qps_per_core_at_this_cost": null
+    },
+    {
+      "cost": 10,
+      "rounds": 7,
+      "generate_avg_ms": 48.81,
+      "compare_correct_avg_ms": 48.953,
+      "compare_wrong_avg_ms": 48.683,
+      "generate_ratio_vs_prev_cost": 2.027,
+      "compare_ratio_vs_prev_cost": 1.997,
+      "login_qps_per_core_at_this_cost": 20.4
+    },
+    {
+      "cost": 11,
+      "rounds": 7,
+      "generate_avg_ms": 96.191,
+      "compare_correct_avg_ms": 96.872,
+      "compare_wrong_avg_ms": 96.322,
+      "generate_ratio_vs_prev_cost": 1.971,
+      "compare_ratio_vs_prev_cost": 1.979,
+      "login_qps_per_core_at_this_cost": null
+    },
+    {
+      "cost": 12,
+      "rounds": 7,
+      "generate_avg_ms": 194.281,
+      "compare_correct_avg_ms": 195.094,
+      "compare_wrong_avg_ms": 193.848,
+      "generate_ratio_vs_prev_cost": 2.02,
+      "compare_ratio_vs_prev_cost": 2.014,
+      "login_qps_per_core_at_this_cost": null
+    },
+    {
+      "cost": 13,
+      "rounds": 3,
+      "generate_avg_ms": 392.43,
+      "compare_correct_avg_ms": 390.053,
+      "compare_wrong_avg_ms": 388.793,
+      "generate_ratio_vs_prev_cost": 2.02,
+      "compare_ratio_vs_prev_cost": 1.999,
+      "login_qps_per_core_at_this_cost": null
+    },
+    {
+      "cost": 14,
+      "rounds": 3,
+      "generate_avg_ms": 786.036,
+      "compare_correct_avg_ms": 795.559,
+      "compare_wrong_avg_ms": 786.559,
+      "generate_ratio_vs_prev_cost": 2.003,
+      "compare_ratio_vs_prev_cost": 2.04,
+      "login_qps_per_core_at_this_cost": null
+    }
+  ]
+}
