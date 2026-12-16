@@ -1,0 +1,302 @@
+{
+  "card": "ch009 实测臂 B2 合同 CRUD 参数形态递进实测",
+  "frozen_source": "lab-management-system-go @ v0.2.6-20261210 (commit b6b2d7f)，baseline 只读检出拷贝 _run/baseline-copy 构建",
+  "server": {
+    "port": 5212,
+    "db": "x029_ch009_verify",
+    "binary": "lab-server-ch009.exe"
+  },
+  "measured_at": "2026-12-16T12:32:54",
+  "cases": [
+    {
+      "case": "c01_create_ok",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 4.54,
+      "pass": true,
+      "desc": "I03 body 全必填+中文文件体 → 200 缺省 active",
+      "response_verbatim_b64": "eyJidWlsZGluZ1VuaXQiOm51bGwsImNsaWVudFVuaXQiOiJjaDAwOeWunua1i+WnlOaJmOWNleS9jUMiLCJjb25zdHJ1Y3Rpb25Vbml0IjoiY2gwMDnlrp7mtYvmlr3lt6XljZXkvY1DIiwiY29udGFjdFBlcnNvbiI6ImNoMDA55a6e5rWL6IGU57O75Lq6QyIsImNvbnRhY3RQaG9uZSI6bnVsbCwiY29udHJhY3RDb2RlIjoiSFQtQ0gwMDktQyIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMTZUMDQ6MzI6MDYrMDA6MDAiLCJlbnRydXN0ZWREYXRlIjpudWxsLCJpZCI6IkMtYWI5N2YxYTYtMmU3MC00NmNhLWI4OGQtNDU2ZmJkZDBiZDY1IiwiaW5zcGVjdGlvblBlcnNvbiI6bnVsbCwiaW5zcGVjdGlvblBob25lIjpudWxsLCJpbnNwZWN0aW9uU3BlY2lhbHR5Q29kZSI6bnVsbCwicHJvamVjdExvY2F0aW9uIjoiY2gwMDnlrp7mtYvlnLDngrlDIiwicHJvamVjdE5hbWUiOiJjaDAwOeWunua1i+mhueebrkMiLCJzdGF0dXMiOiJhY3RpdmUiLCJzdXBlcnZpc29yVW5pdCI6bnVsbCwidGVuYW50SWQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTE2VDA0OjMyOjA2KzAwOjAwIiwid2l0bmVzcyI6ImNoMDA55a6e5rWL6KeB6K+B5Lq6QyIsIndpdG5lc3NQaG9uZSI6bnVsbCwid2l0bmVzc1VuaXQiOiJjaDAwOeWunua1i+ingeivgeWNleS9jUMifQo=",
+      "key": {
+        "id": "C-ab97f1a6-2e70-46ca-b88d-456fbdd0bd65",
+        "contractCode": "HT-CH009-C",
+        "status": "active",
+        "clientUnit": "ch009实测委托单位C",
+        "projectLocation": "ch009实测地点C",
+        "contactPerson": "ch009实测联系人C"
+      }
+    },
+    {
+      "case": "d01_get_seed_a",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 3.53,
+      "pass": true,
+      "desc": "I02 path 已知 id → 200",
+      "response_verbatim_b64": "eyJjbGllbnRVbml0IjoiY2gwMDnlrp7mtYvlp5TmiZjljZXkvY1BIiwiY29uc3RydWN0aW9uVW5pdCI6ImNoMDA55a6e5rWL5pa95bel5Y2V5L2NQSIsImNvbnRyYWN0Q29kZSI6IkhULUNIMDA5LUEiLCJjcmVhdGVkQXQiOiIyMDI2LTEyLTE2VDEyOjMxOjUyLjk0NjQ5NiswODowMCIsImlkIjoiY3RyLWNoMDA5LXNlZWQtYSIsInByb2plY3ROYW1lIjoiY2gwMDnlrp7mtYvnp43lrZDpobnnm65BIiwic3RhdHVzIjoiYWN0aXZlIiwidGVuYW50SWQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTE2VDEyOjMxOjUyLjk0NjQ5NiswODowMCIsIndpdG5lc3MiOiJjaDAwOeWunua1i+ingeivgeS6ukEiLCJ3aXRuZXNzVW5pdCI6ImNoMDA55a6e5rWL6KeB6K+B5Y2V5L2NQSJ9Cg==",
+      "key": {
+        "id": "ctr-ch009-seed-a",
+        "contractCode": "HT-CH009-A",
+        "status": "active",
+        "clientUnit": "ch009实测委托单位A",
+        "fieldCount": 11
+      }
+    },
+    {
+      "case": "e400_create_bad_status",
+      "expect_status": 400,
+      "status": 400,
+      "latency_ms": 1.75,
+      "pass": true,
+      "desc": "I03 body 非法枚举 status → 400",
+      "response_verbatim_b64": "eyJjb2RlIjoiQkFEX1JFUVVFU1QiLCJtZXNzYWdlIjoidW5leHBlY3RlZCBzdGF0dXMgJ3Rlcm1pbmF0ZWQnIn0K",
+      "key": {
+        "error": "BAD_REQUEST",
+        "message": "unexpected status 'terminated'"
+      }
+    },
+    {
+      "case": "e400_create_missing",
+      "expect_status": 400,
+      "status": 400,
+      "latency_ms": 3.03,
+      "pass": true,
+      "desc": "I03 body 必填缺失 → 400",
+      "response_verbatim_b64": "eyJjb2RlIjoiQkFEX1JFUVVFU1QiLCJtZXNzYWdlIjoiY29udHJhY3RDb2RlL2NsaWVudFVuaXQvcHJvamVjdE5hbWUvY29uc3RydWN0aW9uVW5pdC93aXRuZXNzVW5pdC93aXRuZXNzIGFyZSByZXF1aXJlZCJ9Cg==",
+      "key": {
+        "error": "BAD_REQUEST",
+        "message": "contractCode/clientUnit/projectName/constructionUnit/witnessUnit/witness are required"
+      }
+    },
+    {
+      "case": "e400_page_abc",
+      "expect_status": 400,
+      "status": 400,
+      "latency_ms": 1.2,
+      "pass": true,
+      "desc": "I01 非法整型 page=abc → 400（生成层绑定校验）",
+      "response_verbatim_b64": "SW52YWxpZCBmb3JtYXQgZm9yIHBhcmFtZXRlciBwYWdlOiBlcnJvciBiaW5kaW5nIHN0cmluZyBwYXJhbWV0ZXI6IHN0cmNvbnYuUGFyc2VJbnQ6IHBhcnNpbmcgImFiYyI6IGludmFsaWQgc3ludGF4Cg==",
+      "key": {
+        "error": null,
+        "message": null,
+        "body_is_plain_text": true,
+        "plain_text": "Invalid format for parameter page: error binding string parameter: strconv.ParseInt: parsing \"abc\": invalid syntax\n"
+      }
+    },
+    {
+      "case": "e400_status_bogus",
+      "expect_status": 400,
+      "status": 400,
+      "latency_ms": 2.85,
+      "pass": true,
+      "desc": "I01 非法枚举 status=bogus → 400（handler 层校验）",
+      "response_verbatim_b64": "eyJjb2RlIjoiQkFEX1JFUVVFU1QiLCJtZXNzYWdlIjoidW5leHBlY3RlZCBzdGF0dXMgJ2JvZ3VzJyJ9Cg==",
+      "key": {
+        "error": "BAD_REQUEST",
+        "message": "unexpected status 'bogus'"
+      }
+    },
+    {
+      "case": "e401_notoken",
+      "expect_status": 401,
+      "status": 401,
+      "latency_ms": 2.9,
+      "pass": true,
+      "desc": "无 token 访问合同列表 → 401",
+      "response_verbatim_b64": "eyJjb2RlIjoiSU5WQUxJRF9DUkVERU5USUFMUyIsIm1lc3NhZ2UiOiJpbnZhbGlkIGNyZWRlbnRpYWxzIn0K"
+    },
+    {
+      "case": "e404_get_unknown",
+      "expect_status": 404,
+      "status": 404,
+      "latency_ms": 1.66,
+      "pass": true,
+      "desc": "I02 path 未知 id → 404",
+      "response_verbatim_b64": "eyJjb2RlIjoiTk9UX0ZPVU5EIiwibWVzc2FnZSI6IkNvbnRyYWN0IG5vdCBmb3VuZCJ9Cg==",
+      "key": {
+        "error": "NOT_FOUND",
+        "message": "Contract not found"
+      }
+    },
+    {
+      "case": "e404_update_unknown",
+      "expect_status": 404,
+      "status": 404,
+      "latency_ms": 1.51,
+      "pass": true,
+      "desc": "I04 path 未知 id + body → 404",
+      "response_verbatim_b64": "eyJjb2RlIjoiTk9UX0ZPVU5EIiwibWVzc2FnZSI6IkNvbnRyYWN0IG5vdCBmb3VuZCJ9Cg==",
+      "key": {
+        "error": "NOT_FOUND",
+        "message": "Contract not found"
+      }
+    },
+    {
+      "case": "l01_list_noquery",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 18.54,
+      "pass": true,
+      "desc": "I01 无参全量：信封缺省 page=1/pageSize=20",
+      "response_verbatim_b64": "eyJpdGVtcyI6W3siY2xpZW50VW5pdCI6ImNoMDA55a6e5rWL5aeU5omY5Y2V5L2NQSIsImNvbnN0cnVjdGlvblVuaXQiOiJjaDAwOeWunua1i+aWveW3peWNleS9jUEiLCJjb250cmFjdENvZGUiOiJIVC1DSDAwOS1BIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJpZCI6ImN0ci1jaDAwOS1zZWVkLWEiLCJwcm9qZWN0TmFtZSI6ImNoMDA55a6e5rWL56eN5a2Q6aG555uuQSIsInN0YXR1cyI6ImFjdGl2ZSIsInRlbmFudElkIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJ3aXRuZXNzIjoiY2gwMDnlrp7mtYvop4Hor4HkurpBIiwid2l0bmVzc1VuaXQiOiJjaDAwOeWunua1i+ingeivgeWNleS9jUEifSx7ImNsaWVudFVuaXQiOiJjaDAwOeWunua1i+WnlOaJmOWNleS9jUIiLCJjb25zdHJ1Y3Rpb25Vbml0IjoiY2gwMDnlrp7mtYvmlr3lt6XljZXkvY1CIiwiY29udHJhY3RDb2RlIjoiSFQtQ0gwMDktQiIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMTZUMTI6MzE6NTIuOTQ2NDk2KzA4OjAwIiwiaWQiOiJjdHItY2gwMDktc2VlZC1iIiwicHJvamVjdE5hbWUiOiJjaDAwOeWunua1i+enjeWtkOmhueebrkIiLCJzdGF0dXMiOiJhcmNoaXZlZCIsInRlbmFudElkIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJ3aXRuZXNzIjoiY2gwMDnlrp7mtYvop4Hor4HkurpCIiwid2l0bmVzc1VuaXQiOiJjaDAwOeWunua1i+ingeivgeWNleS9jUIifV0sInBhZ2UiOjEsInBhZ2VTaXplIjoyMCwidG90YWwiOjJ9Cg==",
+      "key": {
+        "items": 2,
+        "page": 1,
+        "pageSize": 20,
+        "total": 2
+      }
+    },
+    {
+      "case": "l02_list_keyword",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 3.74,
+      "pass": true,
+      "desc": "I01 query 单键 keyword 过滤",
+      "response_verbatim_b64": "eyJpdGVtcyI6W3siY2xpZW50VW5pdCI6ImNoMDA55a6e5rWL5aeU5omY5Y2V5L2NQSIsImNvbnN0cnVjdGlvblVuaXQiOiJjaDAwOeWunua1i+aWveW3peWNleS9jUEiLCJjb250cmFjdENvZGUiOiJIVC1DSDAwOS1BIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJpZCI6ImN0ci1jaDAwOS1zZWVkLWEiLCJwcm9qZWN0TmFtZSI6ImNoMDA55a6e5rWL56eN5a2Q6aG555uuQSIsInN0YXR1cyI6ImFjdGl2ZSIsInRlbmFudElkIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJ3aXRuZXNzIjoiY2gwMDnlrp7mtYvop4Hor4HkurpBIiwid2l0bmVzc1VuaXQiOiJjaDAwOeWunua1i+ingeivgeWNleS9jUEifV0sInBhZ2UiOjEsInBhZ2VTaXplIjoyMCwidG90YWwiOjF9Cg==",
+      "key": {
+        "items": 1,
+        "codes": [
+          "HT-CH009-A"
+        ]
+      }
+    },
+    {
+      "case": "l03_list_status",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 1.81,
+      "pass": true,
+      "desc": "I01 query 单键 status 枚举过滤",
+      "response_verbatim_b64": "eyJpdGVtcyI6W3siY2xpZW50VW5pdCI6ImNoMDA55a6e5rWL5aeU5omY5Y2V5L2NQiIsImNvbnN0cnVjdGlvblVuaXQiOiJjaDAwOeWunua1i+aWveW3peWNleS9jUIiLCJjb250cmFjdENvZGUiOiJIVC1DSDAwOS1CIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJpZCI6ImN0ci1jaDAwOS1zZWVkLWIiLCJwcm9qZWN0TmFtZSI6ImNoMDA55a6e5rWL56eN5a2Q6aG555uuQiIsInN0YXR1cyI6ImFyY2hpdmVkIiwidGVuYW50SWQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTE2VDEyOjMxOjUyLjk0NjQ5NiswODowMCIsIndpdG5lc3MiOiJjaDAwOeWunua1i+ingeivgeS6ukIiLCJ3aXRuZXNzVW5pdCI6ImNoMDA55a6e5rWL6KeB6K+B5Y2V5L2NQiJ9XSwicGFnZSI6MSwicGFnZVNpemUiOjIwLCJ0b3RhbCI6MX0K",
+      "key": {
+        "items": 1,
+        "statuses": [
+          "archived"
+        ]
+      }
+    },
+    {
+      "case": "l04_list_keyword_status",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 3.75,
+      "pass": true,
+      "desc": "I01 query 双键组合 keyword+status",
+      "response_verbatim_b64": "eyJpdGVtcyI6W3siY2xpZW50VW5pdCI6ImNoMDA55a6e5rWL5aeU5omY5Y2V5L2NQiIsImNvbnN0cnVjdGlvblVuaXQiOiJjaDAwOeWunua1i+aWveW3peWNleS9jUIiLCJjb250cmFjdENvZGUiOiJIVC1DSDAwOS1CIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJpZCI6ImN0ci1jaDAwOS1zZWVkLWIiLCJwcm9qZWN0TmFtZSI6ImNoMDA55a6e5rWL56eN5a2Q6aG555uuQiIsInN0YXR1cyI6ImFyY2hpdmVkIiwidGVuYW50SWQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTE2VDEyOjMxOjUyLjk0NjQ5NiswODowMCIsIndpdG5lc3MiOiJjaDAwOeWunua1i+ingeivgeS6ukIiLCJ3aXRuZXNzVW5pdCI6ImNoMDA55a6e5rWL6KeB6K+B5Y2V5L2NQiJ9XSwicGFnZSI6MSwicGFnZVNpemUiOjIwLCJ0b3RhbCI6MX0K",
+      "key": {
+        "items": 1,
+        "codes": [
+          "HT-CH009-B"
+        ]
+      }
+    },
+    {
+      "case": "l05_list_page_shapes",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 1.91,
+      "pass": true,
+      "desc": "I01 分页形态：page/pageSize 回显不切片",
+      "response_verbatim_b64": "eyJpdGVtcyI6W3siY2xpZW50VW5pdCI6ImNoMDA55a6e5rWL5aeU5omY5Y2V5L2NQSIsImNvbnN0cnVjdGlvblVuaXQiOiJjaDAwOeWunua1i+aWveW3peWNleS9jUEiLCJjb250cmFjdENvZGUiOiJIVC1DSDAwOS1BIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJpZCI6ImN0ci1jaDAwOS1zZWVkLWEiLCJwcm9qZWN0TmFtZSI6ImNoMDA55a6e5rWL56eN5a2Q6aG555uuQSIsInN0YXR1cyI6ImFjdGl2ZSIsInRlbmFudElkIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJ3aXRuZXNzIjoiY2gwMDnlrp7mtYvop4Hor4HkurpBIiwid2l0bmVzc1VuaXQiOiJjaDAwOeWunua1i+ingeivgeWNleS9jUEifSx7ImNsaWVudFVuaXQiOiJjaDAwOeWunua1i+WnlOaJmOWNleS9jUIiLCJjb25zdHJ1Y3Rpb25Vbml0IjoiY2gwMDnlrp7mtYvmlr3lt6XljZXkvY1CIiwiY29udHJhY3RDb2RlIjoiSFQtQ0gwMDktQiIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMTZUMTI6MzE6NTIuOTQ2NDk2KzA4OjAwIiwiaWQiOiJjdHItY2gwMDktc2VlZC1iIiwicHJvamVjdE5hbWUiOiJjaDAwOeWunua1i+enjeWtkOmhueebrkIiLCJzdGF0dXMiOiJhcmNoaXZlZCIsInRlbmFudElkIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJ3aXRuZXNzIjoiY2gwMDnlrp7mtYvop4Hor4HkurpCIiwid2l0bmVzc1VuaXQiOiJjaDAwOeWunua1i+ingeivgeWNleS9jUIifV0sInBhZ2UiOjIsInBhZ2VTaXplIjoxLCJ0b3RhbCI6Mn0K",
+      "key": {
+        "items": 2,
+        "page_echo": 2,
+        "pageSize_echo": 1,
+        "total": 2,
+        "no_slice": true
+      }
+    },
+    {
+      "case": "l06_list_final",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 1.77,
+      "pass": true,
+      "desc": "闭链终态列表 3 行",
+      "response_verbatim_b64": "eyJpdGVtcyI6W3siY2xpZW50VW5pdCI6ImNoMDA55a6e5rWL5aeU5omY5Y2V5L2NQyIsImNvbnN0cnVjdGlvblVuaXQiOiJjaDAwOeWunua1i+aWveW3peWNleS9jUMiLCJjb250YWN0UGVyc29uIjoiY2gwMDnlrp7mtYvogZTns7vkurpDLeS6jOaUuSIsImNvbnRyYWN0Q29kZSI6IkhULUNIMDA5LUMiLCJjcmVhdGVkQXQiOiIyMDI2LTEyLTE2VDEyOjMyOjA2KzA4OjAwIiwiaWQiOiJDLWFiOTdmMWE2LTJlNzAtNDZjYS1iODhkLTQ1NmZiZGQwYmQ2NSIsInByb2plY3RMb2NhdGlvbiI6ImNoMDA55a6e5rWL5Zyw54K5Qy3mlLkiLCJwcm9qZWN0TmFtZSI6ImNoMDA55a6e5rWL6aG555uuQy3mlLkiLCJzdGF0dXMiOiJhcmNoaXZlZCIsInRlbmFudElkIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMjowNiswODowMCIsIndpdG5lc3MiOiJjaDAwOeWunua1i+ingeivgeS6ukMiLCJ3aXRuZXNzVW5pdCI6ImNoMDA55a6e5rWL6KeB6K+B5Y2V5L2NQyJ9LHsiY2xpZW50VW5pdCI6ImNoMDA55a6e5rWL5aeU5omY5Y2V5L2NQSIsImNvbnN0cnVjdGlvblVuaXQiOiJjaDAwOeWunua1i+aWveW3peWNleS9jUEiLCJjb250cmFjdENvZGUiOiJIVC1DSDAwOS1BIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJpZCI6ImN0ci1jaDAwOS1zZWVkLWEiLCJwcm9qZWN0TmFtZSI6ImNoMDA55a6e5rWL56eN5a2Q6aG555uuQSIsInN0YXR1cyI6ImFjdGl2ZSIsInRlbmFudElkIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJ3aXRuZXNzIjoiY2gwMDnlrp7mtYvop4Hor4HkurpBIiwid2l0bmVzc1VuaXQiOiJjaDAwOeWunua1i+ingeivgeWNleS9jUEifSx7ImNsaWVudFVuaXQiOiJjaDAwOeWunua1i+WnlOaJmOWNleS9jUIiLCJjb25zdHJ1Y3Rpb25Vbml0IjoiY2gwMDnlrp7mtYvmlr3lt6XljZXkvY1CIiwiY29udHJhY3RDb2RlIjoiSFQtQ0gwMDktQiIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMTZUMTI6MzE6NTIuOTQ2NDk2KzA4OjAwIiwiaWQiOiJjdHItY2gwMDktc2VlZC1iIiwicHJvamVjdE5hbWUiOiJjaDAwOeWunua1i+enjeWtkOmhueebrkIiLCJzdGF0dXMiOiJhcmNoaXZlZCIsInRlbmFudElkIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMTo1Mi45NDY0OTYrMDg6MDAiLCJ3aXRuZXNzIjoiY2gwMDnlrp7mtYvop4Hor4HkurpCIiwid2l0bmVzc1VuaXQiOiJjaDAwOeWunua1i+ingeivgeWNleS9jUIifV0sInBhZ2UiOjEsInBhZ2VTaXplIjoyMCwidG90YWwiOjN9Cg==",
+      "key": {
+        "items": 3,
+        "total": 3
+      }
+    },
+    {
+      "case": "u01_update_partial",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 5.16,
+      "pass": true,
+      "desc": "I04 path+body 组合部分更新 → 200",
+      "response_verbatim_b64": "eyJjbGllbnRVbml0IjoiY2gwMDnlrp7mtYvlp5TmiZjljZXkvY1DIiwiY29uc3RydWN0aW9uVW5pdCI6ImNoMDA55a6e5rWL5pa95bel5Y2V5L2NQyIsImNvbnRhY3RQZXJzb24iOiJjaDAwOeWunua1i+iBlOezu+S6ukMiLCJjb250cmFjdENvZGUiOiJIVC1DSDAwOS1DIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0xNlQxMjozMjowNiswODowMCIsImlkIjoiQy1hYjk3ZjFhNi0yZTcwLTQ2Y2EtYjg4ZC00NTZmYmRkMGJkNjUiLCJwcm9qZWN0TG9jYXRpb24iOiJjaDAwOeWunua1i+WcsOeCuUMt5pS5IiwicHJvamVjdE5hbWUiOiJjaDAwOeWunua1i+mhueebrkMt5pS5Iiwic3RhdHVzIjoiYXJjaGl2ZWQiLCJ0ZW5hbnRJZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMTZUMTI6MzI6MDYrMDg6MDAiLCJ3aXRuZXNzIjoiY2gwMDnlrp7mtYvop4Hor4HkurpDIiwid2l0bmVzc1VuaXQiOiJjaDAwOeWunua1i+ingeivgeWNleS9jUMifQo=",
+      "key": {
+        "projectName": "ch009实测项目C-改",
+        "status": "archived",
+        "projectLocation": "ch009实测地点C-改",
+        "updatedAt": "2026-12-16T12:32:06+08:00"
+      }
+    },
+    {
+      "case": "u02_update_contractcode_field",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 5.4,
+      "pass": true,
+      "desc": "I04 body.contractCode 静默忽略（不可变）→ 200",
+      "response_verbatim_b64": "eyJjbGllbnRVbml0IjoiY2gwMDnlrp7mtYvlp5TmiZjljZXkvY1DIiwiY29uc3RydWN0aW9uVW5pdCI6ImNoMDA55a6e5rWL5pa95bel5Y2V5L2NQyIsImNvbnRhY3RQZXJzb24iOiJjaDAwOeWunua1i+iBlOezu+S6ukMt5LqM5pS5IiwiY29udHJhY3RDb2RlIjoiSFQtQ0gwMDktQyIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMTZUMTI6MzI6MDYrMDg6MDAiLCJpZCI6IkMtYWI5N2YxYTYtMmU3MC00NmNhLWI4OGQtNDU2ZmJkZDBiZDY1IiwicHJvamVjdExvY2F0aW9uIjoiY2gwMDnlrp7mtYvlnLDngrlDLeaUuSIsInByb2plY3ROYW1lIjoiY2gwMDnlrp7mtYvpobnnm65DLeaUuSIsInN0YXR1cyI6ImFyY2hpdmVkIiwidGVuYW50SWQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTE2VDEyOjMyOjA2KzA4OjAwIiwid2l0bmVzcyI6ImNoMDA55a6e5rWL6KeB6K+B5Lq6QyIsIndpdG5lc3NVbml0IjoiY2gwMDnlrp7mtYvop4Hor4HljZXkvY1DIn0K",
+      "key": {
+        "contractCode_still": "HT-CH009-C",
+        "contactPerson": "ch009实测联系人C-二改",
+        "contractCode_change_accepted": false
+      }
+    },
+    {
+      "case": "u03_update_empty_clientunit",
+      "expect_status": 200,
+      "status": 200,
+      "latency_ms": 4.92,
+      "pass": true,
+      "desc": "I04 body.clientUnit 空串跳过（不可清空）→ 200",
+      "response_verbatim_b64": "eyJjbGllbnRVbml0IjoiY2gwMDnlrp7mtYvlp5TmiZjljZXkvY1DIiwiY29uc3RydWN0aW9uVW5pdCI6ImNoMDA55a6e5rWL5pa95bel5Y2V5L2NQyIsImNvbnRhY3RQZXJzb24iOiJjaDAwOeWunua1i+iBlOezu+S6ukMt5LqM5pS5IiwiY29udHJhY3RDb2RlIjoiSFQtQ0gwMDktQyIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMTZUMTI6MzI6MDYrMDg6MDAiLCJpZCI6IkMtYWI5N2YxYTYtMmU3MC00NmNhLWI4OGQtNDU2ZmJkZDBiZDY1IiwicHJvamVjdExvY2F0aW9uIjoiY2gwMDnlrp7mtYvlnLDngrlDLeaUuSIsInByb2plY3ROYW1lIjoiY2gwMDnlrp7mtYvpobnnm65DLeaUuSIsInN0YXR1cyI6ImFyY2hpdmVkIiwidGVuYW50SWQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTE2VDEyOjMyOjA2KzA4OjAwIiwid2l0bmVzcyI6ImNoMDA55a6e5rWL6KeB6K+B5Lq6QyIsIndpdG5lc3NVbml0IjoiY2gwMDnlrp7mtYvop4Hor4HljZXkvY1DIn0K",
+      "key": {
+        "clientUnit_still": "ch009实测委托单位C",
+        "clientUnit_cleared": false
+      }
+    }
+  ],
+  "db_final_rows": [
+    {
+      "id": "ctr-ch009-seed-a",
+      "contract_code": "HT-CH009-A",
+      "client_unit": "ch009实测委托单位A",
+      "project_name": "ch009实测种子项目A",
+      "status": "active",
+      "contact_person": null
+    },
+    {
+      "id": "ctr-ch009-seed-b",
+      "contract_code": "HT-CH009-B",
+      "client_unit": "ch009实测委托单位B",
+      "project_name": "ch009实测种子项目B",
+      "status": "archived",
+      "contact_person": null
+    },
+    {
+      "id": "C-ab97f1a6-2e70-46ca-b88d-456fbdd0bd65",
+      "contract_code": "HT-CH009-C",
+      "client_unit": "ch009实测委托单位C",
+      "project_name": "ch009实测项目C-改",
+      "status": "archived",
+      "contact_person": "ch009实测联系人C-二改"
+    }
+  ],
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "four_interfaces_covered": [
+      "I01 Contracts_listContracts",
+      "I02 Contracts_getContract",
+      "I03 Contracts_createContract",
+      "I04 Contracts_updateContract"
+    ],
+    "all_pass": true
+  }
+}
