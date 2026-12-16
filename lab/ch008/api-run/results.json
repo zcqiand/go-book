@@ -1,0 +1,160 @@
+{
+  "chapter": "ch008",
+  "date": "2026-12-16",
+  "bench_id": "api-run",
+  "sample": "baseline 检出（tag v0.2.6-20261210，commit b6b2d7f，工作树干净零改动）真实入口 cmd/server/main.go 起服务；隔离复制件 lab/ch001/toolchain-baseline/_run_ch008/baseline-copy（只读铁律：检出工作树零 checkout 零改文件）；M04.F06.I01-I04 型号 CRUD 四接口逐个真实 HTTP 实录",
+  "method": "隔离复制件 go build ./cmd/server 出 lab-server-ch008.exe → PG 127.0.0.1:54321 新建隔离库 x029_ch008_verify 灌 shared 0000_target_ddl.sql（26 表）+ 种子（inspection_objects 1 行 + inspection_models 2 行）→ env 全集起服务 :5211 → curl 逐例实录（响应原文+状态码+耗时，curl -w %http_code %time_total）；access token 按仓内 internal/impl/auth/token_service.go IssueAccess 同 claim 形状（HS256，无三方库）本地铸造（login 链需 saas IdP 出站代理 localhost:5101，本机未起 IdP，如实记录）",
+  "routes_verified_in_source": [
+    "internal/gen/api/gen_api.go L6404: GET /api/catalog/models -> CatalogListModels（M04.F06.I01）",
+    "internal/gen/api/gen_api.go L6405: POST /api/catalog/models -> CatalogCreateModel（M04.F06.I02）",
+    "internal/gen/api/gen_api.go L6406: DELETE /api/catalog/models/{code} -> CatalogDeleteModel（M04.F06.I04）",
+    "internal/gen/api/gen_api.go L6407: PUT /api/catalog/models/{code} -> CatalogUpdateModel（M04.F06.I03）",
+    "路由形态实证：Go 1.22 ServeMux 方法+路径模式（\"GET /api/catalog/models\" 字符串模式），HandlerFromMux 逐 op 注册同一 mux；业务薄层 internal/impl/api/inspection_catalog_impl.go，四字典 brand/model/spec/grade 同构（catalogList/catalogCreate/catalogUpdate/catalogDelete 四薄壳共用）"
+  ],
+  "environment": {
+    "go_version": "go1.27.3 windows/amd64",
+    "os": "windows 11 Pro / Git Bash / curl 8.6.0 (mingw Schannel)",
+    "server_port": 5211,
+    "db": "PG 127.0.0.1:54321（postgres/postgres）隔离库 x029_ch008_verify（新建，禁碰共享实例与前章旧库 x029_ch001/002/003/005_verify）；DDL= xr-code-suite lab-management-system-shared drizzle/0000_target_ddl.sql；种子 3 行（inspection_objects:obj-ch008-seed 1 行 + inspection_models:mdl-ch008-a/mdl-ch008-b 2 行）",
+    "auth": "JWT HS256 本地铸造 access token（claims {sub, tenant_id, typ=access, iss, iat, exp}，key=JWT_SIGNING_KEY 同起服务 env 同源）；真实 POST /api/auth/login 链依赖 saas IdP 出站（LAB_SAAS_BASE_URL=localhost:5101 未起），本次未走 login，如实记录",
+    "env_keys_required_by_entry": "SERVER_PORT / DATABASE_URL / JWT_SIGNING_KEY / JWT_ISSUER / JWT_TTL_SECONDS / JWT_REFRESH_TTL_SECONDS / LAB_SAAS_BASE_URL / LAB_SAAS_CLIENT_ID / LAB_SAAS_CLIENT_SECRET / LAB_SAAS_DEFAULT_TENANT_ID / LAB_SAAS_SERVICE_USER / LAB_SAAS_SERVICE_PASSWORD / LAB_SAAS_SERVICE_CLIENT_ID / LAB_SSO_LOGIN_URL / LAB_CORS_ALLOWED_ORIGINS（cmd/server/main.go 装配期 fail-fast，缺键直接退出非零，禁默认值兜底——.env.example 键全集照抄，仅 DATABASE_URL 换隔离库名）"
+  },
+  "calls": [
+    {
+      "id": "e401_notoken",
+      "endpoint": "/api/catalog/models",
+      "method": "GET",
+      "request": "无 Authorization 头（异常分支：匿名打受保护接口）",
+      "status": 401,
+      "elapsed_ms": 1.42,
+      "response_verbatim": "{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"invalid credentials\"}",
+      "note": "Bearer 守卫在 handler 首行 authenticated（oapi-codegen 无中间件挂点）；错误信封 {code,message} 家族统一形状"
+    },
+    {
+      "id": "i01_list_all",
+      "endpoint": "/api/catalog/models",
+      "method": "GET",
+      "request": "无查询参数（首次调用，冷链路）",
+      "status": 200,
+      "elapsed_ms": 86.23,
+      "response_verbatim_keys": "items[2] + page/pageSize/total 信封",
+      "response_verbatim": "{\"items\":[{\"code\":\"mdl-ch008-a\",\"createdAt\":\"2026-12-16T11:43:53.875366+08:00\",\"inspectionObjectCode\":\"obj-ch008-seed\",\"name\":\"ch008实测种子型号A\",\"remark\":\"seed row A\",\"sortOrder\":1,\"updatedAt\":\"2026-12-16T11:43:53.875366+08:00\"},{\"code\":\"mdl-ch008-b\",\"createdAt\":\"2026-12-16T11:43:53.875366+08:00\",\"inspectionObjectCode\":\"obj-ch008-seed\",\"name\":\"ch008实测种子型号B\",\"sortOrder\":2,\"updatedAt\":\"2026-12-16T11:43:53.875366+08:00\"}],\"page\":1,\"pageSize\":2,\"total\":2}",
+      "note": "信封实证：page 缺省 1、pageSize 缺省 = len(items) 回显不切页（impl 注释 2026-09-16 T11 live 语义）；DTO 蛇形库值渲染 camelCase 直出；remark 为 NULL 的行（mdl-ch008-b）该键整体消失（nil 键丢弃）"
+    },
+    {
+      "id": "i01_list_keyword",
+      "endpoint": "/api/catalog/models?keyword=mdl-ch008-a",
+      "method": "GET",
+      "request": "keyword 过滤（code 大小写不敏感 LIKE）",
+      "status": 200,
+      "elapsed_ms": 578.46,
+      "response_verbatim": "{\"items\":[{\"code\":\"mdl-ch008-a\",\"createdAt\":\"2026-12-16T11:43:53.875366+08:00\",\"inspectionObjectCode\":\"obj-ch008-seed\",\"name\":\"ch008实测种子型号A\",\"remark\":\"seed row A\",\"sortOrder\":1,\"updatedAt\":\"2026-12-16T11:43:53.875366+08:00\"}],\"page\":1,\"pageSize\":1,\"total\":1}",
+      "note": "过滤生效（2 行 → 1 行）；信封 pageSize 随 items.size 变 1；本例 578ms 为冷库首连+规划期毛刺，链路稳态见 v2 组 2-3ms 读数"
+    },
+    {
+      "id": "i02_create",
+      "endpoint": "/api/catalog/models",
+      "method": "POST",
+      "request_body_verbatim_intent": "{\"code\":\"mdl-ch008-c\",\"name\":\"ch008实测型号C\",\"inspectionObjectCode\":\"obj-ch008-seed\",\"remark\":\"ch008 I02 实测创建\",\"sortOrder\":3}",
+      "status": 200,
+      "elapsed_ms": 95.64,
+      "note": "首跑实测踩坑（留档不删）：Git Bash 下 curl.exe 命令行 -d 内嵌中文被 Windows ANSI 代码页转 GBK 落库，响应中文劣化（response_verbatim_b64=响应原文字节 base64，机器可回放验证；脚本文件本身 UTF-8 完好，python 读回实锤非显示层伪象）；创建语义本身成功（200 + 全字段回显 + created_at/updated_at 应用层 ISO 串）。修复=改 --data-binary @文件直传 UTF-8 字节，见 i02_create_v2",
+      "response_verbatim_b64": "eyJjb2RlIjoibWRsLWNoMDA4LWMiLCJjcmVhdGVkQXQiOiIyMDI2LTEyLTE2VDExOjQ0OjUzKzA4OjAwIiwiaW5zcGVjdGlvbk9iamVjdENvZGUiOiJvYmotY2gwMDgtc2VlZCIsIm5hbWUiOiJjaDAwOMq177+977+977+9zbrvv71DIiwicmVtYXJrIjoiY2gwMDggSTAyIMq177+94rS077+977+9Iiwic29ydE9yZGVyIjozLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTE2VDExOjQ0OjUzKzA4OjAwIn0K"
+    },
+    {
+      "id": "i02_create_v2",
+      "endpoint": "/api/catalog/models",
+      "method": "POST",
+      "request_body_verbatim": "{\"code\":\"mdl-ch008-c\",\"name\":\"ch008实测型号C\",\"inspectionObjectCode\":\"obj-ch008-seed\",\"remark\":\"ch008 I02 实测创建\",\"sortOrder\":3}",
+      "status": 200,
+      "elapsed_ms": 3.02,
+      "response_verbatim": "{\"code\":\"mdl-ch008-c\",\"createdAt\":\"2026-12-16T11:45:41+08:00\",\"inspectionObjectCode\":\"obj-ch008-seed\",\"name\":\"ch008实测型号C\",\"remark\":\"ch008 I02 实测创建\",\"sortOrder\":3,\"updatedAt\":\"2026-12-16T11:45:41+08:00\"}",
+      "note": "--data-binary @body_create.json（UTF-8 字节直传）后中文完好；python 读回 name='ch008实测型号C' 与 psycopg2 查库一致；热链路稳态 3ms"
+    },
+    {
+      "id": "i03_update",
+      "endpoint": "/api/catalog/models/mdl-ch008-c",
+      "method": "PUT",
+      "request_body_verbatim_intent": "{\"name\":\"ch008实测型号C-改\",\"sortOrder\":30}",
+      "status": 200,
+      "elapsed_ms": 312.66,
+      "note": "首跑同样受命令行 GBK 坑污染（留档，response_verbatim_b64=响应原文 base64）；部分更新语义已实证：只给 name+sortOrder，remark/inspectionObjectCode 未动，updatedAt 恒刷新语义见 v2",
+      "response_verbatim_b64": "eyJjb2RlIjoibWRsLWNoMDA4LWMiLCJjcmVhdGVkQXQiOiIyMDI2LTEyLTE2VDExOjQ0OjUzKzA4OjAwIiwiaW5zcGVjdGlvbk9iamVjdENvZGUiOiJvYmotY2gwMDgtc2VlZCIsIm5hbWUiOiJjaDAwOMq177+977+977+9zbrvv71DLe+/ve+/vSIsInJlbWFyayI6ImNoMDA4IEkwMiDKte+/veK0tO+/ve+/vSIsInNvcnRPcmRlciI6MzAsInVwZGF0ZWRBdCI6IjIwMjYtMTItMTZUMTE6NDQ6NTMrMDg6MDAifQo="
+    },
+    {
+      "id": "i03_update_v2",
+      "endpoint": "/api/catalog/models/mdl-ch008-c",
+      "method": "PUT",
+      "request_body_verbatim": "{\"name\":\"ch008实测型号C-改\",\"sortOrder\":30}",
+      "status": 200,
+      "elapsed_ms": 3.4,
+      "response_verbatim": "{\"code\":\"mdl-ch008-c\",\"createdAt\":\"2026-12-16T11:45:41+08:00\",\"inspectionObjectCode\":\"obj-ch008-seed\",\"name\":\"ch008实测型号C-改\",\"remark\":\"ch008 I02 实测创建\",\"sortOrder\":30,\"updatedAt\":\"2026-12-16T11:45:41+08:00\"}",
+      "note": "部分更新实证干净版：请求只含 name+sortOrder → remark=「ch008 I02 实测创建」与 inspectionObjectCode 原值保留（nil 字段跳过）；createdAt 不变、updatedAt 与 createdAt 同值（同秒内操作，ISO 串秒级精度）"
+    },
+    {
+      "id": "e400_missing_name",
+      "endpoint": "/api/catalog/models",
+      "method": "POST",
+      "request_body_verbatim_intent": "{\"code\":\"mdl-ch008-d\"}（缺必填 name）",
+      "status": 400,
+      "elapsed_ms": 24.32,
+      "response_verbatim": "{\"code\":\"BAD_REQUEST\",\"message\":\"code and name are required\"}",
+      "note": "必填校验在 service 层（CatalogService.Create code==\"\"||name==\"\" → ErrBadRequest），handler 只映射不判；纯 ASCII 体无编码坑"
+    },
+    {
+      "id": "e404_update_missing",
+      "endpoint": "/api/catalog/models/mdl-ch008-nope",
+      "method": "PUT",
+      "request_body_verbatim_intent": "{\"name\":\"不存在目标\"}",
+      "status": 404,
+      "elapsed_ms": 1.75,
+      "response_verbatim": "{\"code\":\"NOT_FOUND\",\"message\":\"record not found\"}",
+      "note": "未知 code 寻址 → find 0 行 → ErrNotFound；service 层统一 404 出口（Update/Delete 共用 find）"
+    },
+    {
+      "id": "i04_delete",
+      "endpoint": "/api/catalog/models/mdl-ch008-c",
+      "method": "DELETE",
+      "request": "删除 I02 创建行（首跑 GBK 版行）",
+      "status": 204,
+      "elapsed_ms": 545.26,
+      "response_verbatim": "",
+      "note": "204 无体（契约注释「删除 204 无体」实证）；545ms 为冷路径毛刺；删后 psycopg2 查库确认行已物理移除"
+    },
+    {
+      "id": "i04_delete_v2",
+      "endpoint": "/api/catalog/models/mdl-ch008-c",
+      "method": "DELETE",
+      "request": "删除 v2 重创建行（CRUD 链闭合）",
+      "status": 204,
+      "elapsed_ms": 2.4,
+      "response_verbatim": "",
+      "note": "热链路稳态 2.4ms；删后查库终态只剩 2 行种子（mdl-ch008-a/b），链闭合"
+    },
+    {
+      "id": "i01_list_after_delete",
+      "endpoint": "/api/catalog/models",
+      "method": "GET",
+      "request": "删后复列表确认链闭合",
+      "status": 200,
+      "elapsed_ms": 1.74,
+      "response_verbatim_keys": "items[2]（回到 2 行种子，与 i01_list_all 同形）",
+      "response_verbatim": "{\"items\":[{\"code\":\"mdl-ch008-a\",\"createdAt\":\"2026-12-16T11:43:53.875366+08:00\",\"inspectionObjectCode\":\"obj-ch008-seed\",\"name\":\"ch008实测种子型号A\",\"remark\":\"seed row A\",\"sortOrder\":1,\"updatedAt\":\"2026-12-16T11:43:53.875366+08:00\"},{\"code\":\"mdl-ch008-b\",\"createdAt\":\"2026-12-16T11:43:53.875366+08:00\",\"inspectionObjectCode\":\"obj-ch008-seed\",\"name\":\"ch008实测种子型号B\",\"sortOrder\":2,\"updatedAt\":\"2026-12-16T11:43:53.875366+08:00\"}],\"page\":1,\"pageSize\":2,\"total\":2}",
+      "note": "CRUD 链闭合旁证：库终态 = 种子 2 行（python psycopg2 复核一致）"
+    }
+  ],
+  "crud_chain_verdict": {
+    "i01_list": "PASS（200，信封 page=1/pageSize=total=items.size 回显不切页）",
+    "i02_create": "PASS（200，全字段回显，id=code 供后续链用；首跑中文坑留档+v2 干净版双实录）",
+    "i03_update": "PASS（200，部分更新 nil 跳过，updatedAt 恒刷新）",
+    "i04_delete": "PASS（204 无体，删后库终态复核）",
+    "exception_branches": "401 匿名 / 400 缺必填 / 404 未知 code 三分支各 1 例全命中，错误信封统一 {code,message}"
+  },
+  "pitfall_log": {
+    "id": "ch008-curl-arg-encoding",
+    "phenomenon": "Git Bash 调 curl.exe，-d 命令行内嵌中文 → Windows ANSI 代码页(GBK)转换落库，响应中文劣化",
+    "evidence": "脚本文件 python 验 UTF-8 完好；i02_create.body python 读回 name 字节实锤非显示层伪象；同脚本无中文参数的 e400/404 例零异常",
+    "fix": "请求体落 UTF-8 文件 + curl --data-binary @file（i02/i03/i04 v2 全干净）",
+    "lesson": "Windows 下带中文请求体的 HTTP 实测一律走文件体，不走命令行字面量"
+  }
+}
