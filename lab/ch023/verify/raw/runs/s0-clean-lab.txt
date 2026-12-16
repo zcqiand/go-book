@@ -1,0 +1,8 @@
+$ ./driftcheck.exe -example raw/scenarios/s0-clean-lab/env.example -env raw/scenarios/s0-clean-lab/env -nginx raw/scenarios/s0-clean-lab/nginx.conf -deploy raw/scenarios/s0-clean-lab/deploy.sh
+driftcheck report
+  example: D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s0-clean-lab\env.example
+  env:     D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s0-clean-lab\env
+  nginx:   D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s0-clean-lab\nginx.conf
+  deploy:  D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s0-clean-lab\deploy.sh
+RESULT: CLEAN (0 FAIL)
+exit=0

@@ -1,0 +1,9 @@
+$ ./driftcheck.exe -example raw/scenarios/s3-missing-key/env.example -env raw/scenarios/s3-missing-key/env -nginx raw/scenarios/s3-missing-key/nginx.conf -deploy raw/scenarios/s3-missing-key/deploy.sh
+driftcheck report
+  example: D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s3-missing-key\env.example
+  env:     D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s3-missing-key\env
+  nginx:   D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s3-missing-key\nginx.conf
+  deploy:  D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s3-missing-key\deploy.sh
+[FAIL] env-missing raw/scenarios/s3-missing-key/env:0 缺 key JWT_ISSUER（.env.example 声明，实际环境缺项，fail-fast 契约）
+RESULT: DRIFT DETECTED (1 FAIL)
+exit=2

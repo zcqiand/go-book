@@ -1,0 +1,9 @@
+$ ./driftcheck.exe -example raw/scenarios/s1-port-drift/env.example -env raw/scenarios/s1-port-drift/env -nginx raw/scenarios/s1-port-drift/nginx.conf -deploy raw/scenarios/s1-port-drift/deploy.sh
+driftcheck report
+  example: D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s1-port-drift\env.example
+  env:     D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s1-port-drift\env
+  nginx:   D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s1-port-drift\nginx.conf
+  deploy:  D:\qiand-life\1-projects\xr-knowledge-suite\output\xr-know-029\code\go-book\lab\ch023\verify\raw\scenarios\s1-port-drift\deploy.sh
+[FAIL] port-drift raw/scenarios/s1-port-drift/nginx.conf:48 proxy_pass 端口 5212 ≠ SERVER_PORT 5211（SERVER_PORT）
+RESULT: DRIFT DETECTED (1 FAIL)
+exit=2
