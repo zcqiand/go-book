@@ -1,0 +1,7 @@
+[2026-12-16T04:58:47Z] POST /api/v1/admin/tenants body={"tenantKey":"ch010probe"} (missing name)
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 04:58:47 GMT
+Content-Length: 53
+
+{"code":"BAD_REQUEST","message":"name: is required"}

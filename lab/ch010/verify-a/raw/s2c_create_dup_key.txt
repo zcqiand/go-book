@@ -1,0 +1,7 @@
+[2026-12-16T04:58:47Z] POST /api/v1/admin/tenants body={"tenantKey":"acme","name":"Duplicate Acme"} (duplicate unique key)
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 04:58:48 GMT
+Content-Length: 47
+
+{"code":"INTERNAL","message":"internal error"}

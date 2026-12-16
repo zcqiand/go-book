@@ -1,0 +1,7 @@
+[2026-12-16T04:58:58Z] GET /api/v1/tenants/00000000-0000-0000-0000-000000000002/roles (tenant mismatch: globex path, acme token)
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 04:58:58 GMT
+Content-Length: 43
+
+{"code":"FORBIDDEN","message":"forbidden"}

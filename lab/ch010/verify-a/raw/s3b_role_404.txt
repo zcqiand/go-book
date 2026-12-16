@@ -1,0 +1,7 @@
+[2026-12-16T04:58:58Z] GET /api/v1/tenants/00000000-0000-0000-0000-000000000001/roles/ffffffff-ffff-ffff-ffff-ffffffffffff (nonexistent id, own tenant)
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 04:58:58 GMT
+Content-Length: 50
+
+{"code":"NOT_FOUND","message":"record not found"}

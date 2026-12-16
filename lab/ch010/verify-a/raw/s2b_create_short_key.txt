@@ -1,0 +1,7 @@
+[2026-12-16T04:58:47Z] POST /api/v1/admin/tenants body={"tenantKey":"a","name":"Probe Tenant"} (tenantKey len 1)
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Wed, 16 Dec 2026 04:58:47 GMT
+Content-Length: 198
+
+{"createdAt":"2026-12-16T12:58:47.8514946+08:00","id":"bc616e87-0e82-49d4-95d7-9485230cdaf3","name":"Probe Tenant","status":"active","tenantKey":"a","updatedAt":"2026-12-16T12:58:47.8514946+08:00"}
