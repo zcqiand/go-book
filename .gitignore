@@ -1,0 +1,5 @@
+src/代码清单*
+!src/
+*.exe
+lab/**/bin/
+lab/**/obj/
