@@ -1,0 +1,12 @@
+$ ls -l artifacts/
+total 98648
+-rwxr-xr-x 1 zcqiand 197121 25909248 Dec 18 01:08 lab-cgo0.exe*
+-rwxr-xr-x 1 zcqiand 197121 25909248 Dec 18 01:08 lab-cgo1.exe*
+-rwxr-xr-x 1 zcqiand 197121 24596480 Dec 18 01:08 saas-cgo0.exe*
+-rwxr-xr-x 1 zcqiand 197121 24596480 Dec 18 01:08 saas-cgo1.exe*
+
+$ (字节级 Length 复核)
+lab-cgo0.exe: 25909248 bytes
+lab-cgo1.exe: 25909248 bytes
+saas-cgo0.exe: 24596480 bytes
+saas-cgo1.exe: 24596480 bytes

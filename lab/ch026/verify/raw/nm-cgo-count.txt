@@ -1,0 +1,11 @@
+$ go tool nm <artifact> | grep -c _cgo  (x4; Windows 无 ldd/file，nm 符号计数=判据之一)
+lab-cgo0.exe: _cgo 符号数=9 (grep-exit=0)
+lab-cgo1.exe: _cgo 符号数=9 (grep-exit=0)
+saas-cgo0.exe: _cgo 符号数=9 (grep-exit=0)
+saas-cgo1.exe: _cgo 符号数=9 (grep-exit=0)
+
+$ go tool nm <artifact> | grep -c 'runtime\.cgo'  (x4)
+lab-cgo0.exe: runtime.cgo 符号数=13
+lab-cgo1.exe: runtime.cgo 符号数=13
+saas-cgo0.exe: runtime.cgo 符号数=13
+saas-cgo1.exe: runtime.cgo 符号数=13

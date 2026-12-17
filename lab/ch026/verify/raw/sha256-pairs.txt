@@ -1,0 +1,5 @@
+$ sha256sum artifacts/*.exe
+6482620485277bc1613937cb1abbd2f8536a88ed3aedd48db8abc443a40908f9 */d/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch026/verify/artifacts/lab-cgo0.exe
+a3c54d72337e1628da072cf0c654fd457e16a6dd1611fde440f9b7033ccc6118 */d/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch026/verify/artifacts/lab-cgo1.exe
+e7f217ec4b58ee233c98d2234c8eb45824e61ca4bc760a36f586ca6aaa708ee3 */d/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch026/verify/artifacts/saas-cgo0.exe
+e3055cb7db4bdcf40f2bbb471f3f4069fbafbc76e7ae09d09c1fae1f5503602a */d/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-029/code/go-book/lab/ch026/verify/artifacts/saas-cgo1.exe

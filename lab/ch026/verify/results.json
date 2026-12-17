@@ -1,0 +1,89 @@
+{
+  "arm": "B1p",
+  "chapter": "ch026",
+  "date": "2026-12-18",
+  "degradation_note": "原 B1 四项镜像实测因宿主无 Docker 降级 B1′：任务一=宿主 CGO 0/1 真编译对照（本文件），任务二=Docker 面可复现步骤文档（chapters/_work/receipts-ch026/repro-docker-steps.md，写作期未实测）。降级经 coordinator 确认（exec writing_notes 预授权路线）。",
+  "frozen_tags": {
+    "saas": "saas-identity-platform-go@v0.2.6-20261215",
+    "lab": "lab-management-system-go@v0.2.6-20261210"
+  },
+  "snapshot_integrity": {
+    "method": "git -c core.autocrlf=false archive <tag> | tar -x，逐件 git hash-object 对拍 git ls-tree -r 第3列",
+    "saas_files": 152,
+    "saas_diff": 0,
+    "lab_files": 162,
+    "lab_diff": 0
+  },
+  "environment": {
+    "go": "go1.27.3 windows/amd64",
+    "go_env_CGO_ENABLED_default": "1",
+    "GOOS": "windows",
+    "GOARCH": "amd64",
+    "gcc": "gcc.exe (GCC) 15.2.0",
+    "gcc_path": "C:\\Users\\Administrator\\scoop\\apps\\gcc\\current\\bin\\gcc.exe",
+    "docker": "不可用（command not found / where 找不到 / com.docker.service 1060 未安装 / WSL 零发行版）——CGO 两档均在宿主真编译，无 Docker 依赖",
+    "judge_limit_note": "Windows 无 ldd/file；判据=go version -m 内嵌 CGO_ENABLED 字段（有效区分）+ go tool nm _cgo 符号计数（本环境下不区分，见 judgements）"
+  },
+  "measurements": [
+    {
+      "id": "saas-cgo0",
+      "cmd": "cd build-src/saas && CGO_ENABLED=0 go build -trimpath -o ../../artifacts/saas-cgo0.exe ./cmd/server",
+      "exit": 0,
+      "elapsed_s": 11.173,
+      "cache_note": "本臂四组编译中第一组，包级编译缓存冷态；时长仅记录不对比（缓存态不同不可比）",
+      "artifact": "artifacts/saas-cgo0.exe",
+      "size_bytes": 24596480,
+      "sha256": "e7f217ec4b58ee233c98d2234c8eb45824e61ca4bc760a36f586ca6aaa708ee3",
+      "raw": "raw/saas-cgo0-build.txt"
+    },
+    {
+      "id": "saas-cgo1",
+      "cmd": "cd build-src/saas && CGO_ENABLED=1 go build -trimpath -o ../../artifacts/saas-cgo1.exe ./cmd/server",
+      "exit": 0,
+      "elapsed_s": 1.216,
+      "cache_note": "共享 stdlib/依赖缓存热态；时长仅记录不对比",
+      "artifact": "artifacts/saas-cgo1.exe",
+      "size_bytes": 24596480,
+      "sha256": "e3055cb7db4bdcf40f2bbb471f3f4069fbafbc76e7ae09d09c1fae1f5503602a",
+      "raw": "raw/saas-cgo1-build.txt"
+    },
+    {
+      "id": "lab-cgo0",
+      "cmd": "cd build-src/lab && CGO_ENABLED=0 go build -trimpath -o ../../artifacts/lab-cgo0.exe ./cmd/server",
+      "exit": 0,
+      "elapsed_s": 2.073,
+      "cache_note": "依赖缓存已被 saas 组预热；时长仅记录不对比",
+      "artifact": "artifacts/lab-cgo0.exe",
+      "size_bytes": 25909248,
+      "sha256": "6482620485277bc1613937cb1abbd2f8536a88ed3aedd48db8abc443a40908f9",
+      "raw": "raw/lab-cgo0-build.txt"
+    },
+    {
+      "id": "lab-cgo1",
+      "cmd": "cd build-src/lab && CGO_ENABLED=1 go build -trimpath -o ../../artifacts/lab-cgo1.exe ./cmd/server",
+      "exit": 0,
+      "elapsed_s": 1.414,
+      "cache_note": "缓存热态；时长仅记录不对比",
+      "artifact": "artifacts/lab-cgo1.exe",
+      "size_bytes": 25909248,
+      "sha256": "a3c54d72337e1628da072cf0c654fd457e16a6dd1611fde440f9b7033ccc6118",
+      "raw": "raw/lab-cgo1-build.txt"
+    }
+  ],
+  "comparisons": {
+    "saas_size_cgo0_vs_cgo1": { "cgo0_bytes": 24596480, "cgo1_bytes": 24596480, "delta_bytes": 0, "sha_equal": false },
+    "lab_size_cgo0_vs_cgo1": { "cgo0_bytes": 25909248, "cgo1_bytes": 25909248, "delta_bytes": 0, "sha_equal": false },
+    "finding": "两仓 CGO 0/1 产物体积逐字节相同，但 sha256 不同（buildinfo 内嵌 CGO_ENABLED 值差异，go version -m 逐字在 raw/go-version-m.txt）——Windows 宿主+纯 Go 依赖树（gorm/pgx 等无 cgo 导入）下 CGO 开关不改变链接产物体积；教学点=CGO 取舍的真实分歧在 Linux 交叉/部署面与依赖树是否真含 cgo 包，不在 Windows 本机体积"
+  },
+  "judgements": {
+    "go_version_m": "四件均成功读出内嵌 build 设置：CGO_ENABLED=0/1 与编译时设定逐字一致（raw/go-version-m.txt）——有效判据",
+    "nm_cgo_symbols": "四件 _cgo 符号数均=9、runtime.cgo 符号数均=13（raw/nm-cgo-count.txt）——本环境下不区分：Windows 纯 Go 依赖树连 CGO_ENABLED=0 产物也含 runtime 常驻 cgo 支撑符号，该判据在此配置无区分力，如实登记",
+    "ldd_file": "Windows 宿主无 ldd/file，未做动态链接表对照——判据限界如实申报"
+  },
+  "honesty_ledger": [
+    "四组编译 exit=0，无失败无重试（宿主 gcc 在位，CGO_ENABLED=1 未触发缺 gcc 报错——卡面预设的『无 gcc 实况』未出现，gcc 15.2.0 在位这一实况本身即真实读数）",
+    "时长读数受构建缓存影响不可比，仅逐字记录（raw/*-build.txt）",
+    "快照零改动：构建在 build-src 只读快照内以默认 -mod=readonly 进行，未设 -mod=mod；四组编译完成后重跑逐件 hash-object 对拍，saas/lab 双仓均与 tag 零差（SAAS_POSTBUILD_MATCH / LAB_POSTBUILD_MATCH）",
+    "Docker 构建面（多阶段/单阶段/scratch-alpine/启动计时）写作期未实测，全部转 repro-docker-steps.md 可复现步骤，文档零体积零时长数字"
+  ]
+}

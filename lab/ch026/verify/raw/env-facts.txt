@@ -1,0 +1,20 @@
+$ go version
+go version go1.27.3 windows/amd64
+
+$ go env CGO_ENABLED GOOS GOARCH
+1
+windows
+amd64
+
+$ gcc --version (head -2)
+gcc.exe (GCC) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+
+$ where gcc
+C:\Users\Administrator\scoop\apps\gcc\current\bin\gcc.exe
+
+$ docker 可用性（B1 原判据四道，2026-12-18 实测）
+docker: command not found (Git Bash PATH)
+where docker/podman: 找不到文件
+sc query com.docker.service: 1060 指定的服务未安装
+wsl -l -v: 无发行版
