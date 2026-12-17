@@ -103,3 +103,5 @@
 - `raw/01-09`（九组实测输出逐字，禁手抄口径的提取源）
 - `receipt.md`（本件）
 - 随书仓 commit（禁 push）
+
+> 勘误（2026-12-16 编排层）：本文件上方「hw.Verify=10989.0 ns/op vs lib.Parse=6953.1 ns/op」为转录失真；实测真值以 raw/09-constant-time.txt 与 results.json group-09 为准：hw.Verify avg=10609.9 ns/op，lib.Parse avg=9377.3 ns/op。归因口径（jwtEnv per-call 读 env，禁归因签名比较）不变。

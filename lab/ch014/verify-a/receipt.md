@@ -86,3 +86,5 @@
 - `verify-a/raw/*`（00-11 探针与曲线逐字 + server.log；关键行提取全部 python 从 raw 源件逐字提取，禁手抄口径）
 - `verify-a/receipt.md`（本件）
 - 隔离库 `x029_ch014_verify` 保留（批末清理挂账编排层，同 ch010/ch013 口径）
+
+> 勘误（2026-12-16 编排层）：本文件如出现「ErrUpstreamUnavailable→503」类表述，以实码唯一事实源 internal/impl/errors/errors.go:72-73 为准：登录链 saas 不可达=**502 SAAS_UNAVAILABLE**（StatusBadGateway）；503 MENUS_UNAVAILABLE 系动态菜单链另一错误，与登录代理链无关。

@@ -6,3 +6,5 @@ lab/**/obj/
 lab/**/*.exe
 lab/**/*.log
 lab/ch001/toolchain-baseline/baseline/
+lab/**/_work/
+lab/**/_run*/
