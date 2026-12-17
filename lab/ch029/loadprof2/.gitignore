@@ -2,7 +2,10 @@ bench-raw/
 profiles/
 bench-raw-b1/
 profiles-b1/
+profiles-b2/
 resp-prefix/
 resp-fix1/
 resp-fix3/
+resp-fix2/
+resp-fix3b/
 *.exe

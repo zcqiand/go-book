@@ -26,6 +26,8 @@ LIST_C=20;  LIST_D=5s
 CREATE_C=10; CREATE_D=5s
 MENUS_C=20;  MENUS_D=5s
 ROUNDS=3
+# create 轮 -n0 基址（env N0BASE 可覆盖；ch029 B3 终测用 400000 新段避免撞历史 load-t-* 键）
+N0BASE="${N0BASE:-100000}"
 
 wait_up() {
   for i in $(seq 1 40); do
@@ -75,7 +77,7 @@ for r in $(seq 1 $ROUNDS); do
 done
 for r in $(seq 1 $ROUNDS); do
   # -n0 互斥区间: 每轮序号空间隔离（首跑曾因序号重数撞 uk_tenant_key 全 500，工装修复后重跑）
-  N0=$(( (r - 1) * 100000 + 100000 ))
+  N0=$(( (r - 1) * 100000 + N0BASE ))
   "$DIR/loadprof2.exe" -url "$BASE/api/v1/admin/tenants" -method POST -body "$CREATE_BODY" \
     -c $CREATE_C -d $CREATE_D -n0 $N0 -token "$TOKEN_ADMIN" \
     >"$RAW/create_r${r}.json"
