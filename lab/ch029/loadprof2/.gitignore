@@ -1,3 +1,8 @@
 bench-raw/
 profiles/
+bench-raw-b1/
+profiles-b1/
+resp-prefix/
+resp-fix1/
+resp-fix3/
 *.exe
