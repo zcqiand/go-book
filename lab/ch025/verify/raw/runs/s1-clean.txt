@@ -1,0 +1,3 @@
+APIGUARD DIFF old=../saas-baseline/internal/impl/harness/docs/api-docs/openapi.json new=../saas-baseline/internal/impl/harness/docs/api-docs/openapi.json
+summary: BREAK=0 SAFE=0 WARN=0 RESULT: CLEAN
+exit=0

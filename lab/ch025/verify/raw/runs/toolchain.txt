@@ -1,0 +1,5 @@
+go version go1.27.3 windows/amd64
+--- go build/vet/test ---
+build: OK
+vet: OK
+ok  	apiguard	(cached)

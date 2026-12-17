@@ -1,0 +1,320 @@
+APIGUARD LINT spec=../saas-baseline/internal/impl/harness/docs/api-docs/openapi.json
+[W-L8] WARN schema description empty: AuthorizeCodeRequest
+[W-L9] WARN property description empty: AuthorizeCodeRequest.clientId
+[W-L9] WARN property description empty: AuthorizeCodeRequest.redirectUri
+[W-L9] WARN property description empty: AuthorizeCodeRequest.responseType
+[W-L9] WARN property description empty: AuthorizeCodeRequest.scope
+[W-L9] WARN property description empty: AuthorizeCodeRequest.state
+[W-L8] WARN schema description empty: CreateOAuthClientRequest
+[W-L9] WARN property description empty: CreateOAuthClientRequest.accessTokenValidity
+[W-L9] WARN property description empty: CreateOAuthClientRequest.autoApprove
+[W-L9] WARN property description empty: CreateOAuthClientRequest.clientId
+[W-L9] WARN property description empty: CreateOAuthClientRequest.clientName
+[W-L9] WARN property description empty: CreateOAuthClientRequest.clientSecret
+[W-L9] WARN property description empty: CreateOAuthClientRequest.grantTypes
+[W-L9] WARN property description empty: CreateOAuthClientRequest.redirectUris
+[W-L9] WARN property description empty: CreateOAuthClientRequest.refreshTokenValidity
+[W-L9] WARN property description empty: CreateOAuthClientRequest.scopes
+[W-L8] WARN schema description empty: CreateSysMenuRequest
+[W-L9] WARN property description empty: CreateSysMenuRequest.component
+[W-L9] WARN property description empty: CreateSysMenuRequest.icon
+[W-L9] WARN property description empty: CreateSysMenuRequest.parentId
+[W-L9] WARN property description empty: CreateSysMenuRequest.path
+[W-L9] WARN property description empty: CreateSysMenuRequest.perms
+[W-L9] WARN property description empty: CreateSysMenuRequest.sortOrder
+[W-L9] WARN property description empty: CreateSysMenuRequest.title
+[W-L9] WARN property description empty: CreateSysMenuRequest.type
+[W-L8] WARN schema description empty: CreateSysRoleRequest
+[W-L9] WARN property description empty: CreateSysRoleRequest.clientId
+[W-L9] WARN property description empty: CreateSysRoleRequest.description
+[W-L9] WARN property description empty: CreateSysRoleRequest.isPreset
+[W-L9] WARN property description empty: CreateSysRoleRequest.roleCode
+[W-L9] WARN property description empty: CreateSysRoleRequest.roleName
+[W-L8] WARN schema description empty: CreateSysUserRequest
+[W-L9] WARN property description empty: CreateSysUserRequest.email
+[W-L9] WARN property description empty: CreateSysUserRequest.mobile
+[W-L9] WARN property description empty: CreateSysUserRequest.password
+[W-L9] WARN property description empty: CreateSysUserRequest.username
+[W-L8] WARN schema description empty: CreateTenantRequest
+[W-L9] WARN property description empty: CreateTenantRequest.name
+[W-L9] WARN property description empty: CreateTenantRequest.tenantKey
+[W-L8] WARN schema description empty: CurrentUser
+[W-L9] WARN property description empty: CurrentUser.currentTenantId
+[W-L9] WARN property description empty: CurrentUser.email
+[W-L9] WARN property description empty: CurrentUser.id
+[W-L9] WARN property description empty: CurrentUser.memberships
+[W-L8] WARN schema description empty: EffectiveMenuNode
+[W-L9] WARN property description empty: EffectiveMenuNode.children
+[W-L9] WARN property description empty: EffectiveMenuNode.clientId
+[W-L9] WARN property description empty: EffectiveMenuNode.component
+[W-L9] WARN property description empty: EffectiveMenuNode.icon
+[W-L9] WARN property description empty: EffectiveMenuNode.id
+[W-L9] WARN property description empty: EffectiveMenuNode.parentId
+[W-L9] WARN property description empty: EffectiveMenuNode.path
+[W-L9] WARN property description empty: EffectiveMenuNode.perms
+[W-L9] WARN property description empty: EffectiveMenuNode.sortOrder
+[W-L9] WARN property description empty: EffectiveMenuNode.title
+[W-L9] WARN property description empty: EffectiveMenuNode.type
+[W-L8] WARN schema description empty: ErrorResponse
+[W-L9] WARN property description empty: ErrorResponse.code
+[W-L9] WARN property description empty: ErrorResponse.details
+[W-L9] WARN property description empty: ErrorResponse.message
+[W-L8] WARN schema description empty: LockedAccountResponse
+[W-L9] WARN property description empty: LockedAccountResponse.code
+[W-L9] WARN property description empty: LockedAccountResponse.lockedUntil
+[W-L9] WARN property description empty: LockedAccountResponse.message
+[W-L9] WARN property description empty: LockedAccountResponse.remainingAttempts
+[W-L8] WARN schema description empty: LoginRequest
+[W-L9] WARN property description empty: LoginRequest.clientId
+[W-L9] WARN property description empty: LoginRequest.password
+[W-L9] WARN property description empty: LoginRequest.username
+[W-L8] WARN schema description empty: LoginResponse
+[W-L9] WARN property description empty: LoginResponse.accessToken
+[W-L9] WARN property description empty: LoginResponse.availableTenants
+[W-L9] WARN property description empty: LoginResponse.clientId
+[W-L9] WARN property description empty: LoginResponse.currentTenantId
+[W-L9] WARN property description empty: LoginResponse.expiresIn
+[W-L9] WARN property description empty: LoginResponse.refreshToken
+[W-L9] WARN property description empty: LoginResponse.tokenType
+[W-L9] WARN property description empty: LoginResponse.user
+[W-L9] WARN property description empty: LoginResponse.userId
+[W-L8] WARN schema description empty: OAuthClient
+[W-L9] WARN property description empty: OAuthClient.accessTokenValidity
+[W-L9] WARN property description empty: OAuthClient.autoApprove
+[W-L9] WARN property description empty: OAuthClient.clientId
+[W-L9] WARN property description empty: OAuthClient.clientName
+[W-L9] WARN property description empty: OAuthClient.createdAt
+[W-L9] WARN property description empty: OAuthClient.grantTypes
+[W-L9] WARN property description empty: OAuthClient.id
+[W-L9] WARN property description empty: OAuthClient.redirectUris
+[W-L9] WARN property description empty: OAuthClient.refreshTokenValidity
+[W-L9] WARN property description empty: OAuthClient.scopes
+[W-L9] WARN property description empty: OAuthClient.status
+[W-L9] WARN property description empty: OAuthClient.updatedAt
+[W-L8] WARN schema description empty: OAuthClientPublicInfo
+[W-L9] WARN property description empty: OAuthClientPublicInfo.clientId
+[W-L9] WARN property description empty: OAuthClientPublicInfo.clientName
+[W-L9] WARN property description empty: OAuthClientPublicInfo.status
+[W-L8] WARN schema description empty: ReorderSysMenuRequest
+[W-L9] WARN property description empty: ReorderSysMenuRequest.orderedMenuIds
+[W-L8] WARN schema description empty: RoleMenuGrant
+[W-L9] WARN property description empty: RoleMenuGrant.menuIds
+[W-L9] WARN property description empty: RoleMenuGrant.roleId
+[W-L9] WARN property description empty: RoleMenuGrant.tenantId
+[W-L9] WARN property description empty: RoleMenuGrant.updatedAt
+[W-L8] WARN schema description empty: SetSysRoleMenusRequest
+[W-L9] WARN property description empty: SetSysRoleMenusRequest.menuIds
+[W-L8] WARN schema description empty: SetTenantMemberRolesRequest
+[W-L9] WARN property description empty: SetTenantMemberRolesRequest.roleIds
+[W-L8] WARN schema description empty: SubscribeTenantApplicationRequest
+[W-L9] WARN property description empty: SubscribeTenantApplicationRequest.clientId
+[W-L9] WARN property description empty: SubscribeTenantApplicationRequest.expireTime
+[W-L8] WARN schema description empty: SwitchTenantResponse
+[W-L9] WARN property description empty: SwitchTenantResponse.accessToken
+[W-L9] WARN property description empty: SwitchTenantResponse.expiresAt
+[W-L9] WARN property description empty: SwitchTenantResponse.refreshToken
+[W-L9] WARN property description empty: SwitchTenantResponse.tenantId
+[W-L8] WARN schema description empty: SysMenu
+[W-L9] WARN property description empty: SysMenu.clientId
+[W-L9] WARN property description empty: SysMenu.component
+[W-L9] WARN property description empty: SysMenu.createdAt
+[W-L9] WARN property description empty: SysMenu.icon
+[W-L9] WARN property description empty: SysMenu.id
+[W-L9] WARN property description empty: SysMenu.parentId
+[W-L9] WARN property description empty: SysMenu.path
+[W-L9] WARN property description empty: SysMenu.perms
+[W-L9] WARN property description empty: SysMenu.sortOrder
+[W-L9] WARN property description empty: SysMenu.status
+[W-L9] WARN property description empty: SysMenu.title
+[W-L9] WARN property description empty: SysMenu.type
+[W-L8] WARN schema description empty: SysMenuType
+[W-L8] WARN schema description empty: SysRole
+[W-L9] WARN property description empty: SysRole.clientId
+[W-L9] WARN property description empty: SysRole.createdAt
+[W-L9] WARN property description empty: SysRole.description
+[W-L9] WARN property description empty: SysRole.id
+[W-L9] WARN property description empty: SysRole.isPreset
+[W-L9] WARN property description empty: SysRole.roleCode
+[W-L9] WARN property description empty: SysRole.roleName
+[W-L9] WARN property description empty: SysRole.status
+[W-L9] WARN property description empty: SysRole.tenantId
+[W-L9] WARN property description empty: SysRole.updatedAt
+[W-L8] WARN schema description empty: SysUser
+[W-L9] WARN property description empty: SysUser.createdAt
+[W-L9] WARN property description empty: SysUser.email
+[W-L9] WARN property description empty: SysUser.failedAttempts
+[W-L9] WARN property description empty: SysUser.id
+[W-L9] WARN property description empty: SysUser.lockedUntil
+[W-L9] WARN property description empty: SysUser.mobile
+[W-L9] WARN property description empty: SysUser.status
+[W-L9] WARN property description empty: SysUser.updatedAt
+[W-L9] WARN property description empty: SysUser.username
+[W-L8] WARN schema description empty: SysUserStatus
+[W-L8] WARN schema description empty: Tenant
+[W-L9] WARN property description empty: Tenant.createdAt
+[W-L9] WARN property description empty: Tenant.id
+[W-L9] WARN property description empty: Tenant.name
+[W-L9] WARN property description empty: Tenant.status
+[W-L9] WARN property description empty: Tenant.tenantKey
+[W-L9] WARN property description empty: Tenant.updatedAt
+[W-L8] WARN schema description empty: TenantApplication
+[W-L9] WARN property description empty: TenantApplication.clientId
+[W-L9] WARN property description empty: TenantApplication.createdAt
+[W-L9] WARN property description empty: TenantApplication.expireTime
+[W-L9] WARN property description empty: TenantApplication.id
+[W-L9] WARN property description empty: TenantApplication.status
+[W-L9] WARN property description empty: TenantApplication.tenantId
+[W-L8] WARN schema description empty: TenantMember
+[W-L9] WARN property description empty: TenantMember.createdAt
+[W-L9] WARN property description empty: TenantMember.id
+[W-L9] WARN property description empty: TenantMember.isOwner
+[W-L9] WARN property description empty: TenantMember.memberName
+[W-L9] WARN property description empty: TenantMember.status
+[W-L9] WARN property description empty: TenantMember.tenantId
+[W-L9] WARN property description empty: TenantMember.updatedAt
+[W-L9] WARN property description empty: TenantMember.userId
+[W-L8] WARN schema description empty: TenantMemberStatus
+[W-L8] WARN schema description empty: TenantMemberUserView
+[W-L9] WARN property description empty: TenantMemberUserView.createdAt
+[W-L9] WARN property description empty: TenantMemberUserView.email
+[W-L9] WARN property description empty: TenantMemberUserView.id
+[W-L9] WARN property description empty: TenantMemberUserView.roleIds
+[W-L9] WARN property description empty: TenantMemberUserView.status
+[W-L9] WARN property description empty: TenantMemberUserView.tenantId
+[W-L9] WARN property description empty: TenantMemberUserView.updatedAt
+[W-L9] WARN property description empty: TenantMemberUserView.username
+[W-L8] WARN schema description empty: TenantMemberView
+[W-L9] WARN property description empty: TenantMemberView.member
+[W-L9] WARN property description empty: TenantMemberView.roles
+[W-L9] WARN property description empty: TenantMemberView.user
+[W-L8] WARN schema description empty: TenantMembership
+[W-L9] WARN property description empty: TenantMembership.id
+[W-L9] WARN property description empty: TenantMembership.joinedAt
+[W-L9] WARN property description empty: TenantMembership.roleIds
+[W-L9] WARN property description empty: TenantMembership.status
+[W-L9] WARN property description empty: TenantMembership.tenantId
+[W-L9] WARN property description empty: TenantMembership.userId
+[W-L8] WARN schema description empty: TenantStatus
+[W-L8] WARN schema description empty: TokenRequest
+[W-L9] WARN property description empty: TokenRequest.clientId
+[W-L9] WARN property description empty: TokenRequest.clientSecret
+[W-L9] WARN property description empty: TokenRequest.code
+[W-L9] WARN property description empty: TokenRequest.grantType
+[W-L9] WARN property description empty: TokenRequest.redirectUri
+[W-L9] WARN property description empty: TokenRequest.refreshToken
+[W-L8] WARN schema description empty: TokenResponse
+[W-L9] WARN property description empty: TokenResponse.accessToken
+[W-L9] WARN property description empty: TokenResponse.clientId
+[W-L9] WARN property description empty: TokenResponse.expiresIn
+[W-L9] WARN property description empty: TokenResponse.refreshToken
+[W-L9] WARN property description empty: TokenResponse.scope
+[W-L9] WARN property description empty: TokenResponse.tenantId
+[W-L9] WARN property description empty: TokenResponse.tokenType
+[W-L9] WARN property description empty: TokenResponse.userId
+[W-L8] WARN schema description empty: UpdateOAuthClientRequest
+[W-L9] WARN property description empty: UpdateOAuthClientRequest.accessTokenValidity
+[W-L9] WARN property description empty: UpdateOAuthClientRequest.autoApprove
+[W-L9] WARN property description empty: UpdateOAuthClientRequest.clientName
+[W-L9] WARN property description empty: UpdateOAuthClientRequest.grantTypes
+[W-L9] WARN property description empty: UpdateOAuthClientRequest.redirectUris
+[W-L9] WARN property description empty: UpdateOAuthClientRequest.refreshTokenValidity
+[W-L9] WARN property description empty: UpdateOAuthClientRequest.scopes
+[W-L9] WARN property description empty: UpdateOAuthClientRequest.status
+[W-L8] WARN schema description empty: UpdateSysMenuRequest
+[W-L9] WARN property description empty: UpdateSysMenuRequest.component
+[W-L9] WARN property description empty: UpdateSysMenuRequest.icon
+[W-L9] WARN property description empty: UpdateSysMenuRequest.parentId
+[W-L9] WARN property description empty: UpdateSysMenuRequest.path
+[W-L9] WARN property description empty: UpdateSysMenuRequest.perms
+[W-L9] WARN property description empty: UpdateSysMenuRequest.sortOrder
+[W-L9] WARN property description empty: UpdateSysMenuRequest.status
+[W-L9] WARN property description empty: UpdateSysMenuRequest.title
+[W-L9] WARN property description empty: UpdateSysMenuRequest.type
+[W-L8] WARN schema description empty: UpdateSysRoleRequest
+[W-L9] WARN property description empty: UpdateSysRoleRequest.description
+[W-L9] WARN property description empty: UpdateSysRoleRequest.roleName
+[W-L9] WARN property description empty: UpdateSysRoleRequest.status
+[W-L8] WARN schema description empty: UpdateSysUserRequest
+[W-L9] WARN property description empty: UpdateSysUserRequest.email
+[W-L9] WARN property description empty: UpdateSysUserRequest.mobile
+[W-L8] WARN schema description empty: UpdateTenantApplicationRequest
+[W-L9] WARN property description empty: UpdateTenantApplicationRequest.expireTime
+[W-L9] WARN property description empty: UpdateTenantApplicationRequest.status
+[W-L8] WARN schema description empty: UpdateTenantRequest
+[W-L9] WARN property description empty: UpdateTenantRequest.name
+[W-L9] WARN property description empty: UpdateTenantRequest.status
+[W-L7] WARN parameter description empty: page (GET /api/v1/admin/clients)
+[W-L7] WARN parameter description empty: pageSize (GET /api/v1/admin/clients)
+[W-L7] WARN parameter description empty: clientId (DELETE /api/v1/admin/clients/{clientId})
+[W-L7] WARN parameter description empty: clientId (GET /api/v1/admin/clients/{clientId})
+[W-L7] WARN parameter description empty: clientId (PATCH /api/v1/admin/clients/{clientId})
+[W-L7] WARN parameter description empty: clientId (PATCH /api/v1/admin/clients/{clientId}/status)
+[W-L7] WARN parameter description empty: page (GET /api/v1/admin/tenants)
+[W-L7] WARN parameter description empty: pageSize (GET /api/v1/admin/tenants)
+[W-L7] WARN parameter description empty: id (DELETE /api/v1/admin/tenants/{id})
+[W-L7] WARN parameter description empty: id (GET /api/v1/admin/tenants/{id})
+[W-L7] WARN parameter description empty: id (PATCH /api/v1/admin/tenants/{id})
+[W-L6] WARN no error response (only 2xx): POST /api/v1/auth/logout
+[W-L7] WARN parameter description empty: clientId (GET /api/v1/clients/{clientId})
+[W-L7] WARN parameter description empty: clientId (GET /api/v1/clients/{clientId}/menus)
+[W-L7] WARN parameter description empty: clientId (POST /api/v1/clients/{clientId}/menus)
+[W-L7] WARN parameter description empty: clientId (DELETE /api/v1/clients/{clientId}/menus/{menuId})
+[W-L7] WARN parameter description empty: menuId (DELETE /api/v1/clients/{clientId}/menus/{menuId})
+[W-L7] WARN parameter description empty: clientId (GET /api/v1/clients/{clientId}/menus/{menuId})
+[W-L7] WARN parameter description empty: menuId (GET /api/v1/clients/{clientId}/menus/{menuId})
+[W-L7] WARN parameter description empty: clientId (PATCH /api/v1/clients/{clientId}/menus/{menuId})
+[W-L7] WARN parameter description empty: menuId (PATCH /api/v1/clients/{clientId}/menus/{menuId})
+[W-L7] WARN parameter description empty: clientId (PATCH /api/v1/clients/{clientId}/menus/{menuId}/parent)
+[W-L7] WARN parameter description empty: menuId (PATCH /api/v1/clients/{clientId}/menus/{menuId}/parent)
+[W-L7] WARN parameter description empty: clientId (PUT /api/v1/clients/{clientId}/menus/{menuId}/reorder)
+[W-L7] WARN parameter description empty: menuId (PUT /api/v1/clients/{clientId}/menus/{menuId}/reorder)
+[W-L7] WARN parameter description empty: clientId (GET /api/v1/me/menus)
+[W-L7] WARN parameter description empty: clientId (GET /api/v1/me/tenants)
+[W-L7] WARN parameter description empty: tenantId (POST /api/v1/me/tenants/{tenantId}/switch)
+[W-L7] WARN parameter description empty: clientId (POST /api/v1/me/tenants/{tenantId}/switch)
+[W-L7] WARN parameter description empty: tenantId (GET /api/v1/tenants/{tenantId}/applications)
+[W-L7] WARN parameter description empty: page (GET /api/v1/tenants/{tenantId}/applications)
+[W-L7] WARN parameter description empty: pageSize (GET /api/v1/tenants/{tenantId}/applications)
+[W-L7] WARN parameter description empty: tenantId (POST /api/v1/tenants/{tenantId}/applications)
+[W-L7] WARN parameter description empty: tenantId (DELETE /api/v1/tenants/{tenantId}/applications/{clientId})
+[W-L7] WARN parameter description empty: clientId (DELETE /api/v1/tenants/{tenantId}/applications/{clientId})
+[W-L7] WARN parameter description empty: tenantId (PATCH /api/v1/tenants/{tenantId}/applications/{clientId})
+[W-L7] WARN parameter description empty: clientId (PATCH /api/v1/tenants/{tenantId}/applications/{clientId})
+[W-L7] WARN parameter description empty: tenantId (GET /api/v1/tenants/{tenantId}/members)
+[W-L7] WARN parameter description empty: page (GET /api/v1/tenants/{tenantId}/members)
+[W-L7] WARN parameter description empty: pageSize (GET /api/v1/tenants/{tenantId}/members)
+[W-L7] WARN parameter description empty: status (GET /api/v1/tenants/{tenantId}/members)
+[W-L7] WARN parameter description empty: tenantId (POST /api/v1/tenants/{tenantId}/members)
+[W-L7] WARN parameter description empty: tenantId (POST /api/v1/tenants/{tenantId}/members/invitations)
+[W-L7] WARN parameter description empty: tenantId (DELETE /api/v1/tenants/{tenantId}/members/{userId})
+[W-L7] WARN parameter description empty: userId (DELETE /api/v1/tenants/{tenantId}/members/{userId})
+[W-L7] WARN parameter description empty: tenantId (GET /api/v1/tenants/{tenantId}/members/{userId})
+[W-L7] WARN parameter description empty: userId (GET /api/v1/tenants/{tenantId}/members/{userId})
+[W-L7] WARN parameter description empty: tenantId (PATCH /api/v1/tenants/{tenantId}/members/{userId})
+[W-L7] WARN parameter description empty: userId (PATCH /api/v1/tenants/{tenantId}/members/{userId})
+[W-L7] WARN parameter description empty: tenantId (PUT /api/v1/tenants/{tenantId}/members/{userId}/roles)
+[W-L7] WARN parameter description empty: userId (PUT /api/v1/tenants/{tenantId}/members/{userId}/roles)
+[W-L7] WARN parameter description empty: tenantId (PATCH /api/v1/tenants/{tenantId}/members/{userId}/status)
+[W-L7] WARN parameter description empty: userId (PATCH /api/v1/tenants/{tenantId}/members/{userId}/status)
+[W-L7] WARN parameter description empty: tenantId (GET /api/v1/tenants/{tenantId}/roles)
+[W-L7] WARN parameter description empty: clientId (GET /api/v1/tenants/{tenantId}/roles)
+[W-L7] WARN parameter description empty: page (GET /api/v1/tenants/{tenantId}/roles)
+[W-L7] WARN parameter description empty: pageSize (GET /api/v1/tenants/{tenantId}/roles)
+[W-L7] WARN parameter description empty: tenantId (POST /api/v1/tenants/{tenantId}/roles)
+[W-L7] WARN parameter description empty: tenantId (DELETE /api/v1/tenants/{tenantId}/roles/{roleId})
+[W-L7] WARN parameter description empty: roleId (DELETE /api/v1/tenants/{tenantId}/roles/{roleId})
+[W-L7] WARN parameter description empty: tenantId (GET /api/v1/tenants/{tenantId}/roles/{roleId})
+[W-L7] WARN parameter description empty: roleId (GET /api/v1/tenants/{tenantId}/roles/{roleId})
+[W-L7] WARN parameter description empty: tenantId (PATCH /api/v1/tenants/{tenantId}/roles/{roleId})
+[W-L7] WARN parameter description empty: roleId (PATCH /api/v1/tenants/{tenantId}/roles/{roleId})
+[W-L7] WARN parameter description empty: tenantId (DELETE /api/v1/tenants/{tenantId}/roles/{roleId}/menus)
+[W-L7] WARN parameter description empty: roleId (DELETE /api/v1/tenants/{tenantId}/roles/{roleId}/menus)
+[W-L7] WARN parameter description empty: clientId (DELETE /api/v1/tenants/{tenantId}/roles/{roleId}/menus)
+[W-L7] WARN parameter description empty: tenantId (GET /api/v1/tenants/{tenantId}/roles/{roleId}/menus)
+[W-L7] WARN parameter description empty: roleId (GET /api/v1/tenants/{tenantId}/roles/{roleId}/menus)
+[W-L7] WARN parameter description empty: clientId (GET /api/v1/tenants/{tenantId}/roles/{roleId}/menus)
+[W-L7] WARN parameter description empty: tenantId (PUT /api/v1/tenants/{tenantId}/roles/{roleId}/menus)
+[W-L7] WARN parameter description empty: roleId (PUT /api/v1/tenants/{tenantId}/roles/{roleId}/menus)
+[W-L7] WARN parameter description empty: clientId (PUT /api/v1/tenants/{tenantId}/roles/{roleId}/menus)
+summary: paths=28 ops=47 ERROR=0 WARN=317 RESULT: PASS
+exit=0

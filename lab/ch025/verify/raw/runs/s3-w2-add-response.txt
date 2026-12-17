@@ -1,0 +1,4 @@
+APIGUARD DIFF old=../saas-baseline/internal/impl/harness/docs/api-docs/openapi.json new=fixtures/w2-add-response.json
+[W2] SAFE response added: POST /api/v1/oauth/token gains 429
+summary: BREAK=0 SAFE=1 WARN=0 RESULT: CLEAN
+exit=0

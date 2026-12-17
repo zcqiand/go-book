@@ -1,0 +1,4 @@
+APIGUARD DIFF old=../saas-baseline/internal/impl/harness/docs/api-docs/openapi.json new=fixtures/d5-required-added.json
+[D5] BREAK required added on request schema TokenRequest: code
+summary: BREAK=1 SAFE=0 WARN=0 RESULT: BLOCKED
+exit=2

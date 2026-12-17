@@ -1,0 +1,4 @@
+APIGUARD DIFF old=../saas-baseline/internal/impl/harness/docs/api-docs/openapi.json new=fixtures/d3-delete-response.json
+[D3] BREAK response removed: POST /api/v1/oauth/token loses 200
+summary: BREAK=1 SAFE=0 WARN=0 RESULT: BLOCKED
+exit=2

@@ -1,0 +1,881 @@
+APIGUARD LINT spec=../lab-baseline/internal/impl/harness/docs/api-docs/openapi.json
+[W-L8] WARN schema description empty: AssignTaskRequest
+[W-L9] WARN property description empty: AssignTaskRequest.assigneeId
+[W-L9] WARN property description empty: AssignTaskRequest.assigneeName
+[W-L9] WARN property description empty: AssignTaskRequest.plannedTestDate
+[W-L8] WARN schema description empty: AuthStateAnonymous
+[W-L9] WARN property description empty: AuthStateAnonymous.kind
+[W-L9] WARN property description empty: AuthStateAnonymous.value
+[W-L8] WARN schema description empty: AuthStateAuthenticated
+[W-L9] WARN property description empty: AuthStateAuthenticated.kind
+[W-L9] WARN property description empty: AuthStateAuthenticated.value
+[W-L8] WARN schema description empty: AuthStateAwaiting_tenant
+[W-L9] WARN property description empty: AuthStateAwaiting_tenant.kind
+[W-L9] WARN property description empty: AuthStateAwaiting_tenant.value
+[W-L8] WARN schema description empty: AuthStateIdle
+[W-L9] WARN property description empty: AuthStateIdle.kind
+[W-L9] WARN property description empty: AuthStateIdle.value
+[W-L8] WARN schema description empty: CalculationAlgorithmType
+[W-L8] WARN schema description empty: CalculationMethod
+[W-L9] WARN property description empty: CalculationMethod.algorithmType
+[W-L9] WARN property description empty: CalculationMethod.conditions
+[W-L9] WARN property description empty: CalculationMethod.createdAt
+[W-L9] WARN property description empty: CalculationMethod.formula
+[W-L9] WARN property description empty: CalculationMethod.inspectionObjectCode
+[W-L9] WARN property description empty: CalculationMethod.inspectionParameterCode
+[W-L9] WARN property description empty: CalculationMethod.remark
+[W-L9] WARN property description empty: CalculationMethod.reportNameCode
+[W-L9] WARN property description empty: CalculationMethod.roundingRule
+[W-L9] WARN property description empty: CalculationMethod.sortOrder
+[W-L9] WARN property description empty: CalculationMethod.specimenCount
+[W-L9] WARN property description empty: CalculationMethod.testingStandardCode
+[W-L9] WARN property description empty: CalculationMethod.updatedAt
+[W-L8] WARN schema description empty: Contract
+[W-L9] WARN property description empty: Contract.buildingUnit
+[W-L9] WARN property description empty: Contract.clientUnit
+[W-L9] WARN property description empty: Contract.constructionUnit
+[W-L9] WARN property description empty: Contract.contactPerson
+[W-L9] WARN property description empty: Contract.contactPhone
+[W-L9] WARN property description empty: Contract.contractCode
+[W-L9] WARN property description empty: Contract.createdAt
+[W-L9] WARN property description empty: Contract.entrustedDate
+[W-L9] WARN property description empty: Contract.id
+[W-L9] WARN property description empty: Contract.inspectionPerson
+[W-L9] WARN property description empty: Contract.inspectionPhone
+[W-L9] WARN property description empty: Contract.inspectionSpecialtyCode
+[W-L9] WARN property description empty: Contract.projectLocation
+[W-L9] WARN property description empty: Contract.projectName
+[W-L9] WARN property description empty: Contract.status
+[W-L9] WARN property description empty: Contract.supervisorUnit
+[W-L9] WARN property description empty: Contract.tenantId
+[W-L9] WARN property description empty: Contract.updatedAt
+[W-L9] WARN property description empty: Contract.witness
+[W-L9] WARN property description empty: Contract.witnessPhone
+[W-L9] WARN property description empty: Contract.witnessUnit
+[W-L8] WARN schema description empty: ContractStatus
+[W-L8] WARN schema description empty: CreateCalculationMethodRequest
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.algorithmType
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.conditions
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.formula
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.inspectionObjectCode
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.inspectionParameterCode
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.remark
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.reportNameCode
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.roundingRule
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.sortOrder
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.specimenCount
+[W-L9] WARN property description empty: CreateCalculationMethodRequest.testingStandardCode
+[W-L8] WARN schema description empty: CreateCatalogEntryRequest
+[W-L9] WARN property description empty: CreateCatalogEntryRequest.code
+[W-L9] WARN property description empty: CreateCatalogEntryRequest.inspectionObjectCode
+[W-L9] WARN property description empty: CreateCatalogEntryRequest.name
+[W-L9] WARN property description empty: CreateCatalogEntryRequest.remark
+[W-L9] WARN property description empty: CreateCatalogEntryRequest.sortOrder
+[W-L8] WARN schema description empty: CreateContractRequest
+[W-L9] WARN property description empty: CreateContractRequest.buildingUnit
+[W-L9] WARN property description empty: CreateContractRequest.clientUnit
+[W-L9] WARN property description empty: CreateContractRequest.constructionUnit
+[W-L9] WARN property description empty: CreateContractRequest.contactPerson
+[W-L9] WARN property description empty: CreateContractRequest.contactPhone
+[W-L9] WARN property description empty: CreateContractRequest.contractCode
+[W-L9] WARN property description empty: CreateContractRequest.entrustedDate
+[W-L9] WARN property description empty: CreateContractRequest.inspectionPerson
+[W-L9] WARN property description empty: CreateContractRequest.inspectionPhone
+[W-L9] WARN property description empty: CreateContractRequest.inspectionSpecialtyCode
+[W-L9] WARN property description empty: CreateContractRequest.projectLocation
+[W-L9] WARN property description empty: CreateContractRequest.projectName
+[W-L9] WARN property description empty: CreateContractRequest.status
+[W-L9] WARN property description empty: CreateContractRequest.supervisorUnit
+[W-L9] WARN property description empty: CreateContractRequest.witness
+[W-L9] WARN property description empty: CreateContractRequest.witnessPhone
+[W-L9] WARN property description empty: CreateContractRequest.witnessUnit
+[W-L8] WARN schema description empty: CreateInspectionObjectRequest
+[W-L9] WARN property description empty: CreateInspectionObjectRequest.code
+[W-L9] WARN property description empty: CreateInspectionObjectRequest.enabled
+[W-L9] WARN property description empty: CreateInspectionObjectRequest.inspectionSpecialtyCode
+[W-L9] WARN property description empty: CreateInspectionObjectRequest.isOfficial
+[W-L9] WARN property description empty: CreateInspectionObjectRequest.isOptionalForQualification
+[W-L9] WARN property description empty: CreateInspectionObjectRequest.name
+[W-L9] WARN property description empty: CreateInspectionObjectRequest.sortOrder
+[W-L9] WARN property description empty: CreateInspectionObjectRequest.sourceProjectName
+[W-L9] WARN property description empty: CreateInspectionObjectRequest.sourceProjectNo
+[W-L8] WARN schema description empty: CreateInspectionParameterRequest
+[W-L9] WARN property description empty: CreateInspectionParameterRequest.aliases
+[W-L9] WARN property description empty: CreateInspectionParameterRequest.canonicalName
+[W-L9] WARN property description empty: CreateInspectionParameterRequest.code
+[W-L9] WARN property description empty: CreateInspectionParameterRequest.methodText
+[W-L9] WARN property description empty: CreateInspectionParameterRequest.name
+[W-L9] WARN property description empty: CreateInspectionParameterRequest.rawName
+[W-L9] WARN property description empty: CreateInspectionParameterRequest.sortOrder
+[W-L9] WARN property description empty: CreateInspectionParameterRequest.sourceType
+[W-L9] WARN property description empty: CreateInspectionParameterRequest.unit
+[W-L8] WARN schema description empty: CreateInspectionReportNameRequest
+[W-L9] WARN property description empty: CreateInspectionReportNameRequest.code
+[W-L9] WARN property description empty: CreateInspectionReportNameRequest.description
+[W-L9] WARN property description empty: CreateInspectionReportNameRequest.extFields
+[W-L9] WARN property description empty: CreateInspectionReportNameRequest.fullName
+[W-L9] WARN property description empty: CreateInspectionReportNameRequest.name
+[W-L9] WARN property description empty: CreateInspectionReportNameRequest.sortOrder
+[W-L9] WARN property description empty: CreateInspectionReportNameRequest.summaryName
+[W-L9] WARN property description empty: CreateInspectionReportNameRequest.templatePath
+[W-L8] WARN schema description empty: CreateInspectionSpecialtyRequest
+[W-L9] WARN property description empty: CreateInspectionSpecialtyRequest.code
+[W-L9] WARN property description empty: CreateInspectionSpecialtyRequest.enabled
+[W-L9] WARN property description empty: CreateInspectionSpecialtyRequest.isOfficial
+[W-L9] WARN property description empty: CreateInspectionSpecialtyRequest.name
+[W-L9] WARN property description empty: CreateInspectionSpecialtyRequest.officialNo
+[W-L9] WARN property description empty: CreateInspectionSpecialtyRequest.sortOrder
+[W-L8] WARN schema description empty: CreateInspectionStandardRequest
+[W-L9] WARN property description empty: CreateInspectionStandardRequest.code
+[W-L9] WARN property description empty: CreateInspectionStandardRequest.name
+[W-L9] WARN property description empty: CreateInspectionStandardRequest.sortOrder
+[W-L9] WARN property description empty: CreateInspectionStandardRequest.sourceDocumentId
+[W-L9] WARN property description empty: CreateInspectionStandardRequest.sourceHash
+[W-L9] WARN property description empty: CreateInspectionStandardRequest.status
+[W-L9] WARN property description empty: CreateInspectionStandardRequest.version
+[W-L8] WARN schema description empty: CreateParamInterfaceRequest
+[W-L9] WARN property description empty: CreateParamInterfaceRequest.code
+[W-L9] WARN property description empty: CreateParamInterfaceRequest.componentPath
+[W-L9] WARN property description empty: CreateParamInterfaceRequest.config
+[W-L9] WARN property description empty: CreateParamInterfaceRequest.description
+[W-L9] WARN property description empty: CreateParamInterfaceRequest.isOfficial
+[W-L9] WARN property description empty: CreateParamInterfaceRequest.name
+[W-L9] WARN property description empty: CreateParamInterfaceRequest.sortOrder
+[W-L8] WARN schema description empty: CreateSampleReceiptRequest
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.buildingUnit
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.categoryCode
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.clientUnit
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.commissionCode
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.commissionDate
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.commissionRegisterCode
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.commissionRegisterDate
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.constructionUnit
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.contractId
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.inspector
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.inspectorPhone
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.judgmentBasis
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.mainEquipment
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.originalRecordNo
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.projectName
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.receivedBy
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.remark
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.sampleSource
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.samplingLocation
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.supervisorUnit
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.testCategory
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.testEndDate
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.testEnvironment
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.testOperator
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.testParameters
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.testStartDate
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.testingBasis
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.witness
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.witnessPhone
+[W-L9] WARN property description empty: CreateSampleReceiptRequest.witnessUnit
+[W-L8] WARN schema description empty: CreateSampleRequest
+[W-L9] WARN property description empty: CreateSampleRequest.age
+[W-L9] WARN property description empty: CreateSampleRequest.arrivalDate
+[W-L9] WARN property description empty: CreateSampleRequest.batchNumber
+[W-L9] WARN property description empty: CreateSampleRequest.brand
+[W-L9] WARN property description empty: CreateSampleRequest.curingCondition
+[W-L9] WARN property description empty: CreateSampleRequest.ext
+[W-L9] WARN property description empty: CreateSampleRequest.grade
+[W-L9] WARN property description empty: CreateSampleRequest.manufacturer
+[W-L9] WARN property description empty: CreateSampleRequest.model
+[W-L9] WARN property description empty: CreateSampleRequest.receiptId
+[W-L9] WARN property description empty: CreateSampleRequest.remark
+[W-L9] WARN property description empty: CreateSampleRequest.representQuantity
+[W-L9] WARN property description empty: CreateSampleRequest.sampleCode
+[W-L9] WARN property description empty: CreateSampleRequest.sampleName
+[W-L9] WARN property description empty: CreateSampleRequest.sampleQuantity
+[W-L9] WARN property description empty: CreateSampleRequest.samplingDate
+[W-L9] WARN property description empty: CreateSampleRequest.specification
+[W-L9] WARN property description empty: CreateSampleRequest.structuralPart
+[W-L9] WARN property description empty: CreateSampleRequest.supplyUnit
+[W-L8] WARN schema description empty: CreateTechnicalRequirementRequest
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.brand
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.clause
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.comparison
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.conditions
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.expression
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.grade
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.inspectionObjectCode
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.inspectionParameterCode
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.judgmentMode
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.judgmentStandardCode
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.maxValue
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.minValue
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.model
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.remark
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.sieve
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.sortOrder
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.sourceHash
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.sourcePage
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.spec
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.targetValue
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.unit
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.valueType
+[W-L9] WARN property description empty: CreateTechnicalRequirementRequest.verificationStatus
+[W-L8] WARN schema description empty: CreateTestRecordRequest
+[W-L9] WARN property description empty: CreateTestRecordRequest.parameterCode
+[W-L9] WARN property description empty: CreateTestRecordRequest.requirement
+[W-L9] WARN property description empty: CreateTestRecordRequest.requirementCode
+[W-L9] WARN property description empty: CreateTestRecordRequest.result
+[W-L9] WARN property description empty: CreateTestRecordRequest.sampleId
+[W-L9] WARN property description empty: CreateTestRecordRequest.standardCode
+[W-L9] WARN property description empty: CreateTestRecordRequest.verdict
+[W-L8] WARN schema description empty: CurrentUser
+[W-L9] WARN property description empty: CurrentUser.displayName
+[W-L9] WARN property description empty: CurrentUser.id
+[W-L9] WARN property description empty: CurrentUser.roleCode
+[W-L9] WARN property description empty: CurrentUser.username
+[W-L8] WARN schema description empty: CurrentUserSession
+[W-L9] WARN property description empty: CurrentUserSession.currentTenantId
+[W-L9] WARN property description empty: CurrentUserSession.tenants
+[W-L9] WARN property description empty: CurrentUserSession.user
+[W-L8] WARN schema description empty: DashboardStats
+[W-L9] WARN property description empty: DashboardStats.contractCount
+[W-L9] WARN property description empty: DashboardStats.funnelByStage
+[W-L9] WARN property description empty: DashboardStats.pendingTaskCount
+[W-L9] WARN property description empty: DashboardStats.qualifiedRateByMaterial
+[W-L9] WARN property description empty: DashboardStats.receiptCount
+[W-L9] WARN property description empty: DashboardStats.reportCountByStatus
+[W-L9] WARN property description empty: DashboardStats.reportOutputByStatus
+[W-L9] WARN property description empty: DashboardStats.sampleCount
+[W-L9] WARN property description empty: DashboardStats.todayTestCount
+[W-L8] WARN schema description empty: ErrorResponse
+[W-L9] WARN property description empty: ErrorResponse.code
+[W-L9] WARN property description empty: ErrorResponse.details
+[W-L9] WARN property description empty: ErrorResponse.message
+[W-L8] WARN schema description empty: ExtFieldDef
+[W-L9] WARN property description empty: ExtFieldDef.key
+[W-L9] WARN property description empty: ExtFieldDef.label
+[W-L9] WARN property description empty: ExtFieldDef.options
+[W-L9] WARN property description empty: ExtFieldDef.required
+[W-L9] WARN property description empty: ExtFieldDef.source
+[W-L9] WARN property description empty: ExtFieldDef.tag
+[W-L9] WARN property description empty: ExtFieldDef.type
+[W-L8] WARN schema description empty: ExtFieldDefSource
+[W-L8] WARN schema description empty: ExtFieldDefType
+[W-L8] WARN schema description empty: FlowAction
+[W-L8] WARN schema description empty: FlowActionRequest
+[W-L9] WARN property description empty: FlowActionRequest.action
+[W-L9] WARN property description empty: FlowActionRequest.ids
+[W-L9] WARN property description empty: FlowActionRequest.operator
+[W-L9] WARN property description empty: FlowActionRequest.reason
+[W-L8] WARN schema description empty: FlowActionResult
+[W-L9] WARN property description empty: FlowActionResult.flowStatus
+[W-L9] WARN property description empty: FlowActionResult.id
+[W-L9] WARN property description empty: FlowActionResult.message
+[W-L9] WARN property description empty: FlowActionResult.ok
+[W-L8] WARN schema description empty: FlowHistoryEntry
+[W-L9] WARN property description empty: FlowHistoryEntry.action
+[W-L9] WARN property description empty: FlowHistoryEntry.at
+[W-L9] WARN property description empty: FlowHistoryEntry.from
+[W-L9] WARN property description empty: FlowHistoryEntry.operator
+[W-L9] WARN property description empty: FlowHistoryEntry.reason
+[W-L9] WARN property description empty: FlowHistoryEntry.to
+[W-L8] WARN schema description empty: FlowStatus
+[W-L8] WARN schema description empty: FrontendBindMeta.FrontendBindSnapshot
+[W-L9] WARN property description empty: FrontendBindMeta.FrontendBindSnapshot.authContext
+[W-L9] WARN property description empty: FrontendBindMeta.FrontendBindSnapshot.tokenKeys
+[W-L8] WARN schema description empty: InspectionBrand
+[W-L9] WARN property description empty: InspectionBrand.code
+[W-L9] WARN property description empty: InspectionBrand.createdAt
+[W-L9] WARN property description empty: InspectionBrand.inspectionObjectCode
+[W-L9] WARN property description empty: InspectionBrand.name
+[W-L9] WARN property description empty: InspectionBrand.remark
+[W-L9] WARN property description empty: InspectionBrand.sortOrder
+[W-L9] WARN property description empty: InspectionBrand.tenantId
+[W-L9] WARN property description empty: InspectionBrand.updatedAt
+[W-L8] WARN schema description empty: InspectionGrade
+[W-L9] WARN property description empty: InspectionGrade.code
+[W-L9] WARN property description empty: InspectionGrade.createdAt
+[W-L9] WARN property description empty: InspectionGrade.inspectionObjectCode
+[W-L9] WARN property description empty: InspectionGrade.name
+[W-L9] WARN property description empty: InspectionGrade.remark
+[W-L9] WARN property description empty: InspectionGrade.sortOrder
+[W-L9] WARN property description empty: InspectionGrade.tenantId
+[W-L9] WARN property description empty: InspectionGrade.updatedAt
+[W-L8] WARN schema description empty: InspectionModel
+[W-L9] WARN property description empty: InspectionModel.code
+[W-L9] WARN property description empty: InspectionModel.createdAt
+[W-L9] WARN property description empty: InspectionModel.inspectionObjectCode
+[W-L9] WARN property description empty: InspectionModel.name
+[W-L9] WARN property description empty: InspectionModel.remark
+[W-L9] WARN property description empty: InspectionModel.sortOrder
+[W-L9] WARN property description empty: InspectionModel.tenantId
+[W-L9] WARN property description empty: InspectionModel.updatedAt
+[W-L8] WARN schema description empty: InspectionObject
+[W-L9] WARN property description empty: InspectionObject.code
+[W-L9] WARN property description empty: InspectionObject.createdAt
+[W-L9] WARN property description empty: InspectionObject.enabled
+[W-L9] WARN property description empty: InspectionObject.inspectionSpecialtyCode
+[W-L9] WARN property description empty: InspectionObject.isOfficial
+[W-L9] WARN property description empty: InspectionObject.isOptionalForQualification
+[W-L9] WARN property description empty: InspectionObject.name
+[W-L9] WARN property description empty: InspectionObject.sortOrder
+[W-L9] WARN property description empty: InspectionObject.sourceProjectName
+[W-L9] WARN property description empty: InspectionObject.sourceProjectNo
+[W-L9] WARN property description empty: InspectionObject.updatedAt
+[W-L8] WARN schema description empty: InspectionParameter
+[W-L9] WARN property description empty: InspectionParameter.aliases
+[W-L9] WARN property description empty: InspectionParameter.canonicalName
+[W-L9] WARN property description empty: InspectionParameter.code
+[W-L9] WARN property description empty: InspectionParameter.createdAt
+[W-L9] WARN property description empty: InspectionParameter.methodText
+[W-L9] WARN property description empty: InspectionParameter.name
+[W-L9] WARN property description empty: InspectionParameter.rawName
+[W-L9] WARN property description empty: InspectionParameter.sortOrder
+[W-L9] WARN property description empty: InspectionParameter.sourceType
+[W-L9] WARN property description empty: InspectionParameter.unit
+[W-L9] WARN property description empty: InspectionParameter.updatedAt
+[W-L8] WARN schema description empty: InspectionParameterSourceType
+[W-L8] WARN schema description empty: InspectionReportName
+[W-L9] WARN property description empty: InspectionReportName.code
+[W-L9] WARN property description empty: InspectionReportName.createdAt
+[W-L9] WARN property description empty: InspectionReportName.description
+[W-L9] WARN property description empty: InspectionReportName.extFields
+[W-L9] WARN property description empty: InspectionReportName.fullName
+[W-L9] WARN property description empty: InspectionReportName.name
+[W-L9] WARN property description empty: InspectionReportName.sortOrder
+[W-L9] WARN property description empty: InspectionReportName.summaryName
+[W-L9] WARN property description empty: InspectionReportName.templatePath
+[W-L9] WARN property description empty: InspectionReportName.updatedAt
+[W-L8] WARN schema description empty: InspectionSpec
+[W-L9] WARN property description empty: InspectionSpec.code
+[W-L9] WARN property description empty: InspectionSpec.createdAt
+[W-L9] WARN property description empty: InspectionSpec.inspectionObjectCode
+[W-L9] WARN property description empty: InspectionSpec.name
+[W-L9] WARN property description empty: InspectionSpec.remark
+[W-L9] WARN property description empty: InspectionSpec.sortOrder
+[W-L9] WARN property description empty: InspectionSpec.tenantId
+[W-L9] WARN property description empty: InspectionSpec.updatedAt
+[W-L8] WARN schema description empty: InspectionSpecialty
+[W-L9] WARN property description empty: InspectionSpecialty.code
+[W-L9] WARN property description empty: InspectionSpecialty.createdAt
+[W-L9] WARN property description empty: InspectionSpecialty.enabled
+[W-L9] WARN property description empty: InspectionSpecialty.isOfficial
+[W-L9] WARN property description empty: InspectionSpecialty.name
+[W-L9] WARN property description empty: InspectionSpecialty.officialNo
+[W-L9] WARN property description empty: InspectionSpecialty.sortOrder
+[W-L9] WARN property description empty: InspectionSpecialty.updatedAt
+[W-L8] WARN schema description empty: InspectionStandard
+[W-L9] WARN property description empty: InspectionStandard.code
+[W-L9] WARN property description empty: InspectionStandard.createdAt
+[W-L9] WARN property description empty: InspectionStandard.name
+[W-L9] WARN property description empty: InspectionStandard.sortOrder
+[W-L9] WARN property description empty: InspectionStandard.sourceDocumentId
+[W-L9] WARN property description empty: InspectionStandard.sourceHash
+[W-L9] WARN property description empty: InspectionStandard.status
+[W-L9] WARN property description empty: InspectionStandard.updatedAt
+[W-L9] WARN property description empty: InspectionStandard.version
+[W-L8] WARN schema description empty: InspectionStandardRole
+[W-L8] WARN schema description empty: InspectionStandardStatus
+[W-L8] WARN schema description empty: LoginRequest
+[W-L9] WARN property description empty: LoginRequest.password
+[W-L9] WARN property description empty: LoginRequest.username
+[W-L8] WARN schema description empty: LoginResponse
+[W-L9] WARN property description empty: LoginResponse.refreshToken
+[W-L9] WARN property description empty: LoginResponse.tenants
+[W-L9] WARN property description empty: LoginResponse.token
+[W-L9] WARN property description empty: LoginResponse.user
+[W-L8] WARN schema description empty: MaterialQualifiedRate
+[W-L9] WARN property description empty: MaterialQualifiedRate.pass
+[W-L9] WARN property description empty: MaterialQualifiedRate.rate
+[W-L9] WARN property description empty: MaterialQualifiedRate.total
+[W-L8] WARN schema description empty: MenuNode
+[W-L9] WARN property description empty: MenuNode.children
+[W-L9] WARN property description empty: MenuNode.icon
+[W-L9] WARN property description empty: MenuNode.id
+[W-L9] WARN property description empty: MenuNode.label
+[W-L9] WARN property description empty: MenuNode.path
+[W-L8] WARN schema description empty: MyTenant
+[W-L9] WARN property description empty: MyTenant.code
+[W-L9] WARN property description empty: MyTenant.name
+[W-L9] WARN property description empty: MyTenant.roleIds
+[W-L9] WARN property description empty: MyTenant.tenantId
+[W-L8] WARN schema description empty: OAuthGrantType
+[W-L8] WARN schema description empty: OAuthResponseType
+[W-L8] WARN schema description empty: ObjectParameterLink
+[W-L9] WARN property description empty: ObjectParameterLink.inspectionObjectCode
+[W-L9] WARN property description empty: ObjectParameterLink.inspectionParameterCode
+[W-L9] WARN property description empty: ObjectParameterLink.qualificationLevel
+[W-L9] WARN property description empty: ObjectParameterLink.remark
+[W-L9] WARN property description empty: ObjectParameterLink.sourcePage
+[W-L8] WARN schema description empty: ObjectReportNameLink
+[W-L9] WARN property description empty: ObjectReportNameLink.inspectionObjectCode
+[W-L9] WARN property description empty: ObjectReportNameLink.remark
+[W-L9] WARN property description empty: ObjectReportNameLink.reportNameCode
+[W-L8] WARN schema description empty: ObjectStandardLink
+[W-L9] WARN property description empty: ObjectStandardLink.inspectionObjectCode
+[W-L9] WARN property description empty: ObjectStandardLink.inspectionStandardCode
+[W-L9] WARN property description empty: ObjectStandardLink.remark
+[W-L9] WARN property description empty: ObjectStandardLink.role
+[W-L8] WARN schema description empty: ParamInterface
+[W-L9] WARN property description empty: ParamInterface.code
+[W-L9] WARN property description empty: ParamInterface.componentPath
+[W-L9] WARN property description empty: ParamInterface.config
+[W-L9] WARN property description empty: ParamInterface.createdAt
+[W-L9] WARN property description empty: ParamInterface.description
+[W-L9] WARN property description empty: ParamInterface.isOfficial
+[W-L9] WARN property description empty: ParamInterface.name
+[W-L9] WARN property description empty: ParamInterface.sortOrder
+[W-L9] WARN property description empty: ParamInterface.updatedAt
+[W-L8] WARN schema description empty: ParamInterfaceLink
+[W-L9] WARN property description empty: ParamInterfaceLink.config
+[W-L9] WARN property description empty: ParamInterfaceLink.inspectionParameterCode
+[W-L9] WARN property description empty: ParamInterfaceLink.paramInterfaceCode
+[W-L9] WARN property description empty: ParamInterfaceLink.reportNameCode
+[W-L8] WARN schema description empty: PermissionSet
+[W-L9] WARN property description empty: PermissionSet.permissions
+[W-L8] WARN schema description empty: QualificationLevel
+[W-L8] WARN schema description empty: ReceiptResult
+[W-L8] WARN schema description empty: RefreshTokenRequest
+[W-L9] WARN property description empty: RefreshTokenRequest.refreshToken
+[W-L8] WARN schema description empty: ReportNameParameterLink
+[W-L9] WARN property description empty: ReportNameParameterLink.inspectionParameterCode
+[W-L9] WARN property description empty: ReportNameParameterLink.remark
+[W-L9] WARN property description empty: ReportNameParameterLink.reportNameCode
+[W-L8] WARN schema description empty: ReportNameStandardLink
+[W-L9] WARN property description empty: ReportNameStandardLink.inspectionStandardCode
+[W-L9] WARN property description empty: ReportNameStandardLink.remark
+[W-L9] WARN property description empty: ReportNameStandardLink.reportNameCode
+[W-L9] WARN property description empty: ReportNameStandardLink.role
+[W-L8] WARN schema description empty: RequirementComparison
+[W-L8] WARN schema description empty: RequirementJudgmentMode
+[W-L8] WARN schema description empty: RequirementValueType
+[W-L8] WARN schema description empty: RequirementVerificationStatus
+[W-L8] WARN schema description empty: Sample
+[W-L9] WARN property description empty: Sample.age
+[W-L9] WARN property description empty: Sample.arrivalDate
+[W-L9] WARN property description empty: Sample.batchNumber
+[W-L9] WARN property description empty: Sample.brand
+[W-L9] WARN property description empty: Sample.createdAt
+[W-L9] WARN property description empty: Sample.curingCondition
+[W-L9] WARN property description empty: Sample.ext
+[W-L9] WARN property description empty: Sample.grade
+[W-L9] WARN property description empty: Sample.id
+[W-L9] WARN property description empty: Sample.manufacturer
+[W-L9] WARN property description empty: Sample.model
+[W-L9] WARN property description empty: Sample.receiptId
+[W-L9] WARN property description empty: Sample.remark
+[W-L9] WARN property description empty: Sample.representQuantity
+[W-L9] WARN property description empty: Sample.sampleCode
+[W-L9] WARN property description empty: Sample.sampleName
+[W-L9] WARN property description empty: Sample.sampleQuantity
+[W-L9] WARN property description empty: Sample.samplingDate
+[W-L9] WARN property description empty: Sample.specification
+[W-L9] WARN property description empty: Sample.structuralPart
+[W-L9] WARN property description empty: Sample.supplyUnit
+[W-L9] WARN property description empty: Sample.tenantId
+[W-L9] WARN property description empty: Sample.updatedAt
+[W-L8] WARN schema description empty: SampleReceipt
+[W-L9] WARN property description empty: SampleReceipt.assigneeId
+[W-L9] WARN property description empty: SampleReceipt.assigneeName
+[W-L9] WARN property description empty: SampleReceipt.buildingUnit
+[W-L9] WARN property description empty: SampleReceipt.categoryCode
+[W-L9] WARN property description empty: SampleReceipt.clientUnit
+[W-L9] WARN property description empty: SampleReceipt.commissionCode
+[W-L9] WARN property description empty: SampleReceipt.commissionDate
+[W-L9] WARN property description empty: SampleReceipt.commissionRegisterCode
+[W-L9] WARN property description empty: SampleReceipt.commissionRegisterDate
+[W-L9] WARN property description empty: SampleReceipt.conclusion
+[W-L9] WARN property description empty: SampleReceipt.constructionUnit
+[W-L9] WARN property description empty: SampleReceipt.contractId
+[W-L9] WARN property description empty: SampleReceipt.createdAt
+[W-L9] WARN property description empty: SampleReceipt.flowHistory
+[W-L9] WARN property description empty: SampleReceipt.flowStatus
+[W-L9] WARN property description empty: SampleReceipt.id
+[W-L9] WARN property description empty: SampleReceipt.inspector
+[W-L9] WARN property description empty: SampleReceipt.inspectorPhone
+[W-L9] WARN property description empty: SampleReceipt.issuedAt
+[W-L9] WARN property description empty: SampleReceipt.judgmentBasis
+[W-L9] WARN property description empty: SampleReceipt.lastSubmittedBy
+[W-L9] WARN property description empty: SampleReceipt.mainEquipment
+[W-L9] WARN property description empty: SampleReceipt.originalRecordNo
+[W-L9] WARN property description empty: SampleReceipt.plannedTestDate
+[W-L9] WARN property description empty: SampleReceipt.projectName
+[W-L9] WARN property description empty: SampleReceipt.receivedBy
+[W-L9] WARN property description empty: SampleReceipt.remark
+[W-L9] WARN property description empty: SampleReceipt.reportCode
+[W-L9] WARN property description empty: SampleReceipt.reportDate
+[W-L9] WARN property description empty: SampleReceipt.result
+[W-L9] WARN property description empty: SampleReceipt.sampleSource
+[W-L9] WARN property description empty: SampleReceipt.samplingLocation
+[W-L9] WARN property description empty: SampleReceipt.supervisorUnit
+[W-L9] WARN property description empty: SampleReceipt.tenantId
+[W-L9] WARN property description empty: SampleReceipt.testCategory
+[W-L9] WARN property description empty: SampleReceipt.testEndDate
+[W-L9] WARN property description empty: SampleReceipt.testEnvironment
+[W-L9] WARN property description empty: SampleReceipt.testOperator
+[W-L9] WARN property description empty: SampleReceipt.testParameters
+[W-L9] WARN property description empty: SampleReceipt.testStartDate
+[W-L9] WARN property description empty: SampleReceipt.testingBasis
+[W-L9] WARN property description empty: SampleReceipt.updatedAt
+[W-L9] WARN property description empty: SampleReceipt.witness
+[W-L9] WARN property description empty: SampleReceipt.witnessPhone
+[W-L9] WARN property description empty: SampleReceipt.witnessUnit
+[W-L8] WARN schema description empty: SpecialtyObjectLink
+[W-L9] WARN property description empty: SpecialtyObjectLink.inspectionObjectCode
+[W-L9] WARN property description empty: SpecialtyObjectLink.inspectionSpecialtyCode
+[W-L9] WARN property description empty: SpecialtyObjectLink.remark
+[W-L8] WARN schema description empty: SsoCallbackRequest
+[W-L9] WARN property description empty: SsoCallbackRequest.code
+[W-L9] WARN property description empty: SsoCallbackRequest.grant_type
+[W-L9] WARN property description empty: SsoCallbackRequest.redirect_uri
+[W-L9] WARN property description empty: SsoCallbackRequest.state
+[W-L8] WARN schema description empty: SsoRedirect
+[W-L9] WARN property description empty: SsoRedirect.authorizeUrl
+[W-L9] WARN property description empty: SsoRedirect.state
+[W-L8] WARN schema description empty: StandardParameterLink
+[W-L9] WARN property description empty: StandardParameterLink.inspectionParameterCode
+[W-L9] WARN property description empty: StandardParameterLink.inspectionStandardCode
+[W-L8] WARN schema description empty: SummaryColumn
+[W-L9] WARN property description empty: SummaryColumn.key
+[W-L9] WARN property description empty: SummaryColumn.label
+[W-L8] WARN schema description empty: SummaryData
+[W-L9] WARN property description empty: SummaryData.columns
+[W-L9] WARN property description empty: SummaryData.rows
+[W-L9] WARN property description empty: SummaryData.summaryName
+[W-L8] WARN schema description empty: SwitchTenantRequest
+[W-L9] WARN property description empty: SwitchTenantRequest.tenantId
+[W-L8] WARN schema description empty: TechnicalRequirement
+[W-L9] WARN property description empty: TechnicalRequirement.brand
+[W-L9] WARN property description empty: TechnicalRequirement.clause
+[W-L9] WARN property description empty: TechnicalRequirement.comparison
+[W-L9] WARN property description empty: TechnicalRequirement.conditions
+[W-L9] WARN property description empty: TechnicalRequirement.createdAt
+[W-L9] WARN property description empty: TechnicalRequirement.expression
+[W-L9] WARN property description empty: TechnicalRequirement.grade
+[W-L9] WARN property description empty: TechnicalRequirement.inspectionObjectCode
+[W-L9] WARN property description empty: TechnicalRequirement.inspectionParameterCode
+[W-L9] WARN property description empty: TechnicalRequirement.judgmentMode
+[W-L9] WARN property description empty: TechnicalRequirement.judgmentStandardCode
+[W-L9] WARN property description empty: TechnicalRequirement.maxValue
+[W-L9] WARN property description empty: TechnicalRequirement.minValue
+[W-L9] WARN property description empty: TechnicalRequirement.model
+[W-L9] WARN property description empty: TechnicalRequirement.remark
+[W-L9] WARN property description empty: TechnicalRequirement.sieve
+[W-L9] WARN property description empty: TechnicalRequirement.sortOrder
+[W-L9] WARN property description empty: TechnicalRequirement.sourceHash
+[W-L9] WARN property description empty: TechnicalRequirement.sourcePage
+[W-L9] WARN property description empty: TechnicalRequirement.spec
+[W-L9] WARN property description empty: TechnicalRequirement.targetValue
+[W-L9] WARN property description empty: TechnicalRequirement.tenantId
+[W-L9] WARN property description empty: TechnicalRequirement.unit
+[W-L9] WARN property description empty: TechnicalRequirement.updatedAt
+[W-L9] WARN property description empty: TechnicalRequirement.valueType
+[W-L9] WARN property description empty: TechnicalRequirement.verificationStatus
+[W-L8] WARN schema description empty: TestRecord
+[W-L9] WARN property description empty: TestRecord.createdAt
+[W-L9] WARN property description empty: TestRecord.id
+[W-L9] WARN property description empty: TestRecord.parameterCode
+[W-L9] WARN property description empty: TestRecord.requirement
+[W-L9] WARN property description empty: TestRecord.requirementCode
+[W-L9] WARN property description empty: TestRecord.result
+[W-L9] WARN property description empty: TestRecord.sampleId
+[W-L9] WARN property description empty: TestRecord.standardCode
+[W-L9] WARN property description empty: TestRecord.tenantId
+[W-L9] WARN property description empty: TestRecord.updatedAt
+[W-L9] WARN property description empty: TestRecord.verdict
+[W-L8] WARN schema description empty: UpdateCalculationMethodRequest
+[W-L9] WARN property description empty: UpdateCalculationMethodRequest.algorithmType
+[W-L9] WARN property description empty: UpdateCalculationMethodRequest.conditions
+[W-L9] WARN property description empty: UpdateCalculationMethodRequest.formula
+[W-L9] WARN property description empty: UpdateCalculationMethodRequest.remark
+[W-L9] WARN property description empty: UpdateCalculationMethodRequest.reportNameCode
+[W-L9] WARN property description empty: UpdateCalculationMethodRequest.roundingRule
+[W-L9] WARN property description empty: UpdateCalculationMethodRequest.sortOrder
+[W-L9] WARN property description empty: UpdateCalculationMethodRequest.specimenCount
+[W-L9] WARN property description empty: UpdateCalculationMethodRequest.testingStandardCode
+[W-L8] WARN schema description empty: UpdateCatalogEntryRequest
+[W-L9] WARN property description empty: UpdateCatalogEntryRequest.inspectionObjectCode
+[W-L9] WARN property description empty: UpdateCatalogEntryRequest.name
+[W-L9] WARN property description empty: UpdateCatalogEntryRequest.remark
+[W-L9] WARN property description empty: UpdateCatalogEntryRequest.sortOrder
+[W-L8] WARN schema description empty: UpdateContractRequest
+[W-L9] WARN property description empty: UpdateContractRequest.buildingUnit
+[W-L9] WARN property description empty: UpdateContractRequest.clientUnit
+[W-L9] WARN property description empty: UpdateContractRequest.constructionUnit
+[W-L9] WARN property description empty: UpdateContractRequest.contactPerson
+[W-L9] WARN property description empty: UpdateContractRequest.contactPhone
+[W-L9] WARN property description empty: UpdateContractRequest.contractCode
+[W-L9] WARN property description empty: UpdateContractRequest.entrustedDate
+[W-L9] WARN property description empty: UpdateContractRequest.inspectionPerson
+[W-L9] WARN property description empty: UpdateContractRequest.inspectionPhone
+[W-L9] WARN property description empty: UpdateContractRequest.inspectionSpecialtyCode
+[W-L9] WARN property description empty: UpdateContractRequest.projectLocation
+[W-L9] WARN property description empty: UpdateContractRequest.projectName
+[W-L9] WARN property description empty: UpdateContractRequest.status
+[W-L9] WARN property description empty: UpdateContractRequest.supervisorUnit
+[W-L9] WARN property description empty: UpdateContractRequest.witness
+[W-L9] WARN property description empty: UpdateContractRequest.witnessPhone
+[W-L9] WARN property description empty: UpdateContractRequest.witnessUnit
+[W-L8] WARN schema description empty: UpdateInspectionObjectRequest
+[W-L9] WARN property description empty: UpdateInspectionObjectRequest.enabled
+[W-L9] WARN property description empty: UpdateInspectionObjectRequest.inspectionSpecialtyCode
+[W-L9] WARN property description empty: UpdateInspectionObjectRequest.isOfficial
+[W-L9] WARN property description empty: UpdateInspectionObjectRequest.isOptionalForQualification
+[W-L9] WARN property description empty: UpdateInspectionObjectRequest.name
+[W-L9] WARN property description empty: UpdateInspectionObjectRequest.sortOrder
+[W-L9] WARN property description empty: UpdateInspectionObjectRequest.sourceProjectName
+[W-L9] WARN property description empty: UpdateInspectionObjectRequest.sourceProjectNo
+[W-L8] WARN schema description empty: UpdateInspectionParameterRequest
+[W-L9] WARN property description empty: UpdateInspectionParameterRequest.aliases
+[W-L9] WARN property description empty: UpdateInspectionParameterRequest.canonicalName
+[W-L9] WARN property description empty: UpdateInspectionParameterRequest.methodText
+[W-L9] WARN property description empty: UpdateInspectionParameterRequest.name
+[W-L9] WARN property description empty: UpdateInspectionParameterRequest.rawName
+[W-L9] WARN property description empty: UpdateInspectionParameterRequest.sortOrder
+[W-L9] WARN property description empty: UpdateInspectionParameterRequest.sourceType
+[W-L9] WARN property description empty: UpdateInspectionParameterRequest.unit
+[W-L8] WARN schema description empty: UpdateInspectionReportNameRequest
+[W-L9] WARN property description empty: UpdateInspectionReportNameRequest.description
+[W-L9] WARN property description empty: UpdateInspectionReportNameRequest.extFields
+[W-L9] WARN property description empty: UpdateInspectionReportNameRequest.fullName
+[W-L9] WARN property description empty: UpdateInspectionReportNameRequest.name
+[W-L9] WARN property description empty: UpdateInspectionReportNameRequest.sortOrder
+[W-L9] WARN property description empty: UpdateInspectionReportNameRequest.summaryName
+[W-L9] WARN property description empty: UpdateInspectionReportNameRequest.templatePath
+[W-L8] WARN schema description empty: UpdateInspectionSpecialtyRequest
+[W-L9] WARN property description empty: UpdateInspectionSpecialtyRequest.enabled
+[W-L9] WARN property description empty: UpdateInspectionSpecialtyRequest.isOfficial
+[W-L9] WARN property description empty: UpdateInspectionSpecialtyRequest.name
+[W-L9] WARN property description empty: UpdateInspectionSpecialtyRequest.officialNo
+[W-L9] WARN property description empty: UpdateInspectionSpecialtyRequest.sortOrder
+[W-L8] WARN schema description empty: UpdateInspectionStandardRequest
+[W-L9] WARN property description empty: UpdateInspectionStandardRequest.name
+[W-L9] WARN property description empty: UpdateInspectionStandardRequest.sortOrder
+[W-L9] WARN property description empty: UpdateInspectionStandardRequest.sourceDocumentId
+[W-L9] WARN property description empty: UpdateInspectionStandardRequest.sourceHash
+[W-L9] WARN property description empty: UpdateInspectionStandardRequest.status
+[W-L9] WARN property description empty: UpdateInspectionStandardRequest.version
+[W-L8] WARN schema description empty: UpdateParamInterfaceRequest
+[W-L9] WARN property description empty: UpdateParamInterfaceRequest.componentPath
+[W-L9] WARN property description empty: UpdateParamInterfaceRequest.config
+[W-L9] WARN property description empty: UpdateParamInterfaceRequest.description
+[W-L9] WARN property description empty: UpdateParamInterfaceRequest.isOfficial
+[W-L9] WARN property description empty: UpdateParamInterfaceRequest.name
+[W-L9] WARN property description empty: UpdateParamInterfaceRequest.sortOrder
+[W-L8] WARN schema description empty: UpdateSampleExtRequest
+[W-L9] WARN property description empty: UpdateSampleExtRequest.ext
+[W-L8] WARN schema description empty: UpdateSampleReceiptRequest
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.buildingUnit
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.categoryCode
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.clientUnit
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.commissionCode
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.commissionDate
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.commissionRegisterCode
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.commissionRegisterDate
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.constructionUnit
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.contractId
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.inspector
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.inspectorPhone
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.judgmentBasis
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.mainEquipment
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.originalRecordNo
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.projectName
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.receivedBy
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.remark
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.sampleSource
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.samplingLocation
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.supervisorUnit
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.testCategory
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.testEndDate
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.testEnvironment
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.testOperator
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.testParameters
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.testStartDate
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.testingBasis
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.witness
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.witnessPhone
+[W-L9] WARN property description empty: UpdateSampleReceiptRequest.witnessUnit
+[W-L8] WARN schema description empty: UpdateSampleRequest
+[W-L9] WARN property description empty: UpdateSampleRequest.age
+[W-L9] WARN property description empty: UpdateSampleRequest.arrivalDate
+[W-L9] WARN property description empty: UpdateSampleRequest.batchNumber
+[W-L9] WARN property description empty: UpdateSampleRequest.brand
+[W-L9] WARN property description empty: UpdateSampleRequest.curingCondition
+[W-L9] WARN property description empty: UpdateSampleRequest.ext
+[W-L9] WARN property description empty: UpdateSampleRequest.grade
+[W-L9] WARN property description empty: UpdateSampleRequest.manufacturer
+[W-L9] WARN property description empty: UpdateSampleRequest.model
+[W-L9] WARN property description empty: UpdateSampleRequest.receiptId
+[W-L9] WARN property description empty: UpdateSampleRequest.remark
+[W-L9] WARN property description empty: UpdateSampleRequest.representQuantity
+[W-L9] WARN property description empty: UpdateSampleRequest.sampleCode
+[W-L9] WARN property description empty: UpdateSampleRequest.sampleName
+[W-L9] WARN property description empty: UpdateSampleRequest.sampleQuantity
+[W-L9] WARN property description empty: UpdateSampleRequest.samplingDate
+[W-L9] WARN property description empty: UpdateSampleRequest.specification
+[W-L9] WARN property description empty: UpdateSampleRequest.structuralPart
+[W-L9] WARN property description empty: UpdateSampleRequest.supplyUnit
+[W-L8] WARN schema description empty: UpdateTechnicalRequirementRequest
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.brand
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.clause
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.comparison
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.conditions
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.expression
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.grade
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.judgmentMode
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.maxValue
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.minValue
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.model
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.remark
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.sieve
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.sortOrder
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.sourceHash
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.sourcePage
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.spec
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.targetValue
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.unit
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.valueType
+[W-L9] WARN property description empty: UpdateTechnicalRequirementRequest.verificationStatus
+[W-L8] WARN schema description empty: UpdateTestRecordRequest
+[W-L9] WARN property description empty: UpdateTestRecordRequest.parameterCode
+[W-L9] WARN property description empty: UpdateTestRecordRequest.requirement
+[W-L9] WARN property description empty: UpdateTestRecordRequest.requirementCode
+[W-L9] WARN property description empty: UpdateTestRecordRequest.result
+[W-L9] WARN property description empty: UpdateTestRecordRequest.sampleId
+[W-L9] WARN property description empty: UpdateTestRecordRequest.standardCode
+[W-L9] WARN property description empty: UpdateTestRecordRequest.verdict
+[W-L6] WARN no error response (only 2xx): GET /api/_frontend-bind/snapshot
+[W-L7] WARN parameter description empty: response_type (GET /api/auth/sso/authorize)
+[W-L7] WARN parameter description empty: client_id (GET /api/auth/sso/authorize)
+[W-L7] WARN parameter description empty: redirect_uri (GET /api/auth/sso/authorize)
+[W-L7] WARN parameter description empty: state (GET /api/auth/sso/authorize)
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/calculation-methods)
+[W-L7] WARN parameter description empty: inspectionParameterCode (GET /api/calculation-methods)
+[W-L7] WARN parameter description empty: inspectionObjectCode (DELETE /api/calculation-methods/{inspectionObjectCode}/{inspectionParameterCode})
+[W-L7] WARN parameter description empty: inspectionParameterCode (DELETE /api/calculation-methods/{inspectionObjectCode}/{inspectionParameterCode})
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/calculation-methods/{inspectionObjectCode}/{inspectionParameterCode})
+[W-L7] WARN parameter description empty: inspectionParameterCode (GET /api/calculation-methods/{inspectionObjectCode}/{inspectionParameterCode})
+[W-L7] WARN parameter description empty: inspectionObjectCode (PUT /api/calculation-methods/{inspectionObjectCode}/{inspectionParameterCode})
+[W-L7] WARN parameter description empty: inspectionParameterCode (PUT /api/calculation-methods/{inspectionObjectCode}/{inspectionParameterCode})
+[W-L7] WARN parameter description empty: page (GET /api/catalog/brands)
+[W-L7] WARN parameter description empty: pageSize (GET /api/catalog/brands)
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/catalog/brands)
+[W-L7] WARN parameter description empty: keyword (GET /api/catalog/brands)
+[W-L7] WARN parameter description empty: code (DELETE /api/catalog/brands/{code})
+[W-L7] WARN parameter description empty: code (PUT /api/catalog/brands/{code})
+[W-L7] WARN parameter description empty: page (GET /api/catalog/grades)
+[W-L7] WARN parameter description empty: pageSize (GET /api/catalog/grades)
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/catalog/grades)
+[W-L7] WARN parameter description empty: keyword (GET /api/catalog/grades)
+[W-L7] WARN parameter description empty: code (DELETE /api/catalog/grades/{code})
+[W-L7] WARN parameter description empty: code (PUT /api/catalog/grades/{code})
+[W-L7] WARN parameter description empty: page (GET /api/catalog/models)
+[W-L7] WARN parameter description empty: pageSize (GET /api/catalog/models)
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/catalog/models)
+[W-L7] WARN parameter description empty: keyword (GET /api/catalog/models)
+[W-L7] WARN parameter description empty: code (DELETE /api/catalog/models/{code})
+[W-L7] WARN parameter description empty: code (PUT /api/catalog/models/{code})
+[W-L7] WARN parameter description empty: page (GET /api/catalog/specs)
+[W-L7] WARN parameter description empty: pageSize (GET /api/catalog/specs)
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/catalog/specs)
+[W-L7] WARN parameter description empty: keyword (GET /api/catalog/specs)
+[W-L7] WARN parameter description empty: code (DELETE /api/catalog/specs/{code})
+[W-L7] WARN parameter description empty: code (PUT /api/catalog/specs/{code})
+[W-L7] WARN parameter description empty: page (GET /api/contracts)
+[W-L7] WARN parameter description empty: pageSize (GET /api/contracts)
+[W-L7] WARN parameter description empty: keyword (GET /api/contracts)
+[W-L7] WARN parameter description empty: status (GET /api/contracts)
+[W-L7] WARN parameter description empty: id (DELETE /api/contracts/{id})
+[W-L7] WARN parameter description empty: id (GET /api/contracts/{id})
+[W-L7] WARN parameter description empty: id (PUT /api/contracts/{id})
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/inspection/links/object-parameter)
+[W-L7] WARN parameter description empty: inspectionParameterCode (GET /api/inspection/links/object-parameter)
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/inspection/links/object-standard)
+[W-L7] WARN parameter description empty: role (GET /api/inspection/links/object-standard)
+[W-L7] WARN parameter description empty: inspectionSpecialtyCode (GET /api/inspection/links/specialty-object)
+[W-L7] WARN parameter description empty: inspectionStandardCode (GET /api/inspection/links/standard-parameter)
+[W-L7] WARN parameter description empty: inspectionParameterCode (GET /api/inspection/links/standard-parameter)
+[W-L7] WARN parameter description empty: page (GET /api/inspection/objects)
+[W-L7] WARN parameter description empty: pageSize (GET /api/inspection/objects)
+[W-L7] WARN parameter description empty: inspectionSpecialtyCode (GET /api/inspection/objects)
+[W-L7] WARN parameter description empty: keyword (GET /api/inspection/objects)
+[W-L7] WARN parameter description empty: code (DELETE /api/inspection/objects/{code})
+[W-L7] WARN parameter description empty: code (PUT /api/inspection/objects/{code})
+[W-L7] WARN parameter description empty: page (GET /api/inspection/parameters)
+[W-L7] WARN parameter description empty: pageSize (GET /api/inspection/parameters)
+[W-L7] WARN parameter description empty: keyword (GET /api/inspection/parameters)
+[W-L7] WARN parameter description empty: sourceType (GET /api/inspection/parameters)
+[W-L7] WARN parameter description empty: code (DELETE /api/inspection/parameters/{code})
+[W-L7] WARN parameter description empty: code (PUT /api/inspection/parameters/{code})
+[W-L7] WARN parameter description empty: page (GET /api/inspection/specialties)
+[W-L7] WARN parameter description empty: pageSize (GET /api/inspection/specialties)
+[W-L7] WARN parameter description empty: keyword (GET /api/inspection/specialties)
+[W-L7] WARN parameter description empty: code (DELETE /api/inspection/specialties/{code})
+[W-L7] WARN parameter description empty: code (PUT /api/inspection/specialties/{code})
+[W-L7] WARN parameter description empty: page (GET /api/inspection/standards)
+[W-L7] WARN parameter description empty: pageSize (GET /api/inspection/standards)
+[W-L7] WARN parameter description empty: keyword (GET /api/inspection/standards)
+[W-L7] WARN parameter description empty: status (GET /api/inspection/standards)
+[W-L7] WARN parameter description empty: code (DELETE /api/inspection/standards/{code})
+[W-L7] WARN parameter description empty: code (PUT /api/inspection/standards/{code})
+[W-L7] WARN parameter description empty: page (GET /api/param-interfaces)
+[W-L7] WARN parameter description empty: pageSize (GET /api/param-interfaces)
+[W-L7] WARN parameter description empty: keyword (GET /api/param-interfaces)
+[W-L7] WARN parameter description empty: inspectionParameterCode (GET /api/param-interfaces/links)
+[W-L7] WARN parameter description empty: paramInterfaceCode (GET /api/param-interfaces/links)
+[W-L7] WARN parameter description empty: code (DELETE /api/param-interfaces/{code})
+[W-L7] WARN parameter description empty: code (GET /api/param-interfaces/{code})
+[W-L7] WARN parameter description empty: code (PUT /api/param-interfaces/{code})
+[W-L7] WARN parameter description empty: page (GET /api/receipts)
+[W-L7] WARN parameter description empty: pageSize (GET /api/receipts)
+[W-L7] WARN parameter description empty: keyword (GET /api/receipts)
+[W-L7] WARN parameter description empty: contractId (GET /api/receipts)
+[W-L7] WARN parameter description empty: flowStatus (GET /api/receipts)
+[W-L7] WARN parameter description empty: filter (GET /api/receipts)
+[W-L7] WARN parameter description empty: id (DELETE /api/receipts/{id})
+[W-L7] WARN parameter description empty: id (GET /api/receipts/{id})
+[W-L7] WARN parameter description empty: id (PUT /api/receipts/{id})
+[W-L7] WARN parameter description empty: id (GET /api/receipts/{id}/history)
+[W-L7] WARN parameter description empty: id (PUT /api/receipts/{id}/task)
+[W-L7] WARN parameter description empty: page (GET /api/report-names)
+[W-L7] WARN parameter description empty: pageSize (GET /api/report-names)
+[W-L7] WARN parameter description empty: keyword (GET /api/report-names)
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/report-names/links/object)
+[W-L7] WARN parameter description empty: reportNameCode (GET /api/report-names/links/object)
+[W-L7] WARN parameter description empty: reportNameCode (GET /api/report-names/links/parameter)
+[W-L7] WARN parameter description empty: inspectionParameterCode (GET /api/report-names/links/parameter)
+[W-L7] WARN parameter description empty: reportNameCode (GET /api/report-names/links/standard)
+[W-L7] WARN parameter description empty: role (GET /api/report-names/links/standard)
+[W-L7] WARN parameter description empty: code (DELETE /api/report-names/{code})
+[W-L7] WARN parameter description empty: code (GET /api/report-names/{code})
+[W-L7] WARN parameter description empty: code (PUT /api/report-names/{code})
+[W-L7] WARN parameter description empty: page (GET /api/samples)
+[W-L7] WARN parameter description empty: pageSize (GET /api/samples)
+[W-L7] WARN parameter description empty: receiptId (GET /api/samples)
+[W-L7] WARN parameter description empty: keyword (GET /api/samples)
+[W-L7] WARN parameter description empty: id (DELETE /api/samples/{id})
+[W-L7] WARN parameter description empty: id (GET /api/samples/{id})
+[W-L7] WARN parameter description empty: id (PUT /api/samples/{id})
+[W-L7] WARN parameter description empty: id (PUT /api/samples/{id}/ext)
+[W-L7] WARN parameter description empty: categoryCode (GET /api/summary)
+[W-L7] WARN parameter description empty: dateFrom (GET /api/summary)
+[W-L7] WARN parameter description empty: dateTo (GET /api/summary)
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/technical-requirements)
+[W-L7] WARN parameter description empty: inspectionParameterCode (GET /api/technical-requirements)
+[W-L7] WARN parameter description empty: judgmentStandardCode (GET /api/technical-requirements)
+[W-L7] WARN parameter description empty: verificationStatus (GET /api/technical-requirements)
+[W-L7] WARN parameter description empty: inspectionObjectCode (DELETE /api/technical-requirements/{inspectionObjectCode}/{inspectionParameterCode}/{judgmentStandardCode})
+[W-L7] WARN parameter description empty: inspectionParameterCode (DELETE /api/technical-requirements/{inspectionObjectCode}/{inspectionParameterCode}/{judgmentStandardCode})
+[W-L7] WARN parameter description empty: judgmentStandardCode (DELETE /api/technical-requirements/{inspectionObjectCode}/{inspectionParameterCode}/{judgmentStandardCode})
+[W-L7] WARN parameter description empty: inspectionObjectCode (GET /api/technical-requirements/{inspectionObjectCode}/{inspectionParameterCode}/{judgmentStandardCode})
+[W-L7] WARN parameter description empty: inspectionParameterCode (GET /api/technical-requirements/{inspectionObjectCode}/{inspectionParameterCode}/{judgmentStandardCode})
+[W-L7] WARN parameter description empty: judgmentStandardCode (GET /api/technical-requirements/{inspectionObjectCode}/{inspectionParameterCode}/{judgmentStandardCode})
+[W-L7] WARN parameter description empty: inspectionObjectCode (PUT /api/technical-requirements/{inspectionObjectCode}/{inspectionParameterCode}/{judgmentStandardCode})
+[W-L7] WARN parameter description empty: inspectionParameterCode (PUT /api/technical-requirements/{inspectionObjectCode}/{inspectionParameterCode}/{judgmentStandardCode})
+[W-L7] WARN parameter description empty: judgmentStandardCode (PUT /api/technical-requirements/{inspectionObjectCode}/{inspectionParameterCode}/{judgmentStandardCode})
+[W-L7] WARN parameter description empty: page (GET /api/test-records)
+[W-L7] WARN parameter description empty: pageSize (GET /api/test-records)
+[W-L7] WARN parameter description empty: sampleId (GET /api/test-records)
+[W-L7] WARN parameter description empty: parameterCode (GET /api/test-records)
+[W-L7] WARN parameter description empty: id (DELETE /api/test-records/{id})
+[W-L7] WARN parameter description empty: id (GET /api/test-records/{id})
+[W-L7] WARN parameter description empty: id (PUT /api/test-records/{id})
+[W-L7] WARN parameter description empty: id (PATCH /api/test-records/{id}/verdict)
+summary: paths=64 ops=120 ERROR=0 WARN=878 RESULT: PASS
+exit=0
