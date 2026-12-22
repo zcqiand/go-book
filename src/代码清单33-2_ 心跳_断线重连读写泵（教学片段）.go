@@ -1,3 +1,4 @@
+// 摘自 lab/ch033/verify 教学片段工程 wsx/client.go L40-85 逐字引录（演进里程碑·写作期引入·非冻结 tag 存量）。
 // readPump 上行泵：读上限+读超时（pong 到来即续窗），超时/断开即注销。
 func (c *Client) readPump() {
 	defer func() {

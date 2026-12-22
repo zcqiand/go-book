@@ -1,3 +1,4 @@
+// 摘自 lab/ch036/search-verify 验证工程 internal/bigram/bigram.go L16-104 节选引录；演进里程碑·非冻结 tag 教学片段。
 // Token 是分词输出的最小单元。
 type Token struct {
 	Text     string // 词元（ASCII 整词已小写化；CJK 为二元 bigram 或退化单字）

@@ -1,3 +1,4 @@
+// 摘自 lab/ch033/verify 教学片段工程 wsx/reconnect.go L59-87 逐字引录（演进里程碑·写作期引入·非冻结 tag 存量）。
 // Start 起重连循环 goroutine（非阻塞）。
 func (c *ReconnectClient) Start() {
 	go func() {

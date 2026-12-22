@@ -1,3 +1,4 @@
+// 摘自写作期补齐提交 a782b6c 后形态 internal/impl/harness/security_headers.go L22-40，节选引录。
 const docsFaceCSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; " +
 	"style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +
 	"object-src 'none'; base-uri 'self'"

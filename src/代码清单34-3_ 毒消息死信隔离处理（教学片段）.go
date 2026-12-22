@@ -1,3 +1,4 @@
+// 摘自 lab/ch034/verify 教学片段工程 taskq/taskq.go L134-179 逐字引录（写作期引入）。
 // DLQEvent NATS max_deliver advisory 载荷（原始 JSON 由调用方逐字留存）。
 type DLQEvent struct {
 	Type       string `json:"type"`

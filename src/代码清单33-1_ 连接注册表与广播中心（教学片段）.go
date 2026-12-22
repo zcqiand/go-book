@@ -1,3 +1,4 @@
+// 摘自 lab/ch033/verify 教学片段工程 wsx/hub.go L30-107 逐字引录（演进里程碑·写作期引入·非冻结 tag 存量）。
 // Hub 连接注册表 + 广播中心。单一 goroutine（Run）拥有 clients 与各 send 通道的关闭权。
 type Hub struct {
 	cfg        Config

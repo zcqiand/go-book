@@ -1,3 +1,4 @@
+// 摘自 lab-management-system-go@v0.2.6-20261210 快照 internal/impl/service/report_flow_service.go L84-105 逐字引录。
 func (s *ReportFlowService) actStageOne(stage, id, action, operator string,
 	reason *string) ActResult {
 	dto, err := s.Receipts.GetReceipt(s.TenantID, id)

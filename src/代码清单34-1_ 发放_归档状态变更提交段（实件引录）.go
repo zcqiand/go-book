@@ -1,3 +1,4 @@
+// 摘自 lab-management-system-go@v0.2.6-20261210 快照 internal/impl/service/report_flow_service.go L52-105 逐字引录。
 func (s *ReportFlowService) Act(stage, action string, ids []string,
 	operator string, reason *string) ([]ActResult, error) {
 	if operator == "" {

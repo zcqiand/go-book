@@ -1,3 +1,4 @@
+// 摘自 saas-identity-platform-go@v0.2.6-20261215 快照 internal/impl/service/me_service.go L82-123 与 L146-171 逐字引录。
 // GetMyMenus 当前用户有效菜单（M04.F04.I08）：member(全量)→member_role→role_menu
 // →sys_menu→按 clientId 分组建树。根 parentId 零 UUID → 键剔除；孤儿（parent 不在
 // 授权集）提升为 root；仅根层按 sort_order 升序，子层不再排序。

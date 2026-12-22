@@ -1,3 +1,4 @@
+// 摘自 lab/ch034/verify 教学片段工程 taskq/taskq.go L66-132 逐字引录（写作期引入）。
 // StartEmbedded 进程内嵌入 nats-server: JetStream 开、随机端口(-1)、文件存储目录 storeDir。
 // 同一 storeDir 重启即恢复全部持久化流状态（面一 kill 重启实测的基础）。
 func StartEmbedded(storeDir string) (*server.Server, *nats.Conn, error) {

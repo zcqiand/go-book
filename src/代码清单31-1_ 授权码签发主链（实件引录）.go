@@ -1,3 +1,4 @@
+// 摘自 saas-identity-platform-go@v0.2.6-20261215 快照 internal/impl/service/oauth/authorize.go L32-64，逐字引录。
 // Call 校验链 → 落 oauth_code → {code, state}。
 func (s *AuthorizeService) Call() (map[string]any, error) {
 	if s.ResponseType != "code" {

@@ -1,3 +1,4 @@
+// 摘自 lab-management-system-go@v0.2.6-20261210 快照 internal/impl/service/auth_service.go L262-276，逐字引录。
 func (s *AuthService) SsoAuthorize(businessRedirect, frontendState string) (map[string]any, error) {
 	if businessRedirect == "" {
 		return nil, familyerrors.ErrBadRequest("missing redirect_uri")

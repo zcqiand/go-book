@@ -1,3 +1,4 @@
+// 摘自 lab-management-system-go@v0.2.6-20261210 快照 internal/impl/service/auth_service.go L112-147，逐字引录。
 // Refresh 刷新 token（M01.F05.I04）：lab refresh 验签 → 内嵌 saas rt 续 → 水合会话。
 // 1.B⑯② 租户保留链（nextjs 6517279 镜像）：修前只读 RT claim，每次刷新静默重置
 // 回快照首租户（switch-tenant 已选租户被冲掉）；现走 ①Authorization 头 access

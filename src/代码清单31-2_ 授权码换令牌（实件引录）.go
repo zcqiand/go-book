@@ -1,3 +1,4 @@
+// 摘自 saas-identity-platform-go@v0.2.6-20261215 快照 internal/impl/service/oauth/token.go L68-103，逐字引录。
 func (s *TokenService) exchangeCode() (map[string]any, error) {
 	if s.Code == "" {
 		return nil, invalid("INVALID_REQUEST", "code is required")

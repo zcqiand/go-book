@@ -1,3 +1,4 @@
+// 摘自 lab/ch035/verify 验证工程 manager.go L62-114 与 L151-156 节选引录；演进里程碑·非冻结 tag 教学片段。
 // Get 两级读链。返回值口径（教学面，三态必读）：
 //   payload != nil, hit=true,  err=nil        → 正向缓存命中（L1 或 L2，零回源）
 //   payload == nil, hit=true,  err=ErrNotFound → 负缓存命中（穿透防护生效，零回源）

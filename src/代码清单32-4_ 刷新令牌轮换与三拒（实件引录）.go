@@ -1,3 +1,4 @@
+// 摘自 saas-identity-platform-go@v0.2.6-20261215 快照 internal/impl/service/oauth/token.go L111-154，逐字引录。
 func (s *TokenService) rotateRefresh() (map[string]any, error) {
 	if s.RefreshToken == "" {
 		return nil, invalid("INVALID_REQUEST", "refreshToken is required")

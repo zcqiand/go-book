@@ -1,3 +1,4 @@
+// 摘自 lab-management-system-go@v0.2.6-20261210 快照 internal/impl/saas/idp_client.go L124-144，逐字引录。
 // Token OAuth §4.1.3/§6 code 换 token 或 refresh_token 续（tenantId=default 租户）。
 func (c *HTTPClient) Token(ctx context.Context, req TokenRequest) (*TokenResponse, error) {
 	body := map[string]any{

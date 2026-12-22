@@ -1,3 +1,4 @@
+// 摘自 lab/ch034/verify 教学片段工程 taskq/taskq.go L181-248 逐字引录（写作期引入）。
 // IdemProcessor 幂等消费处理器（业务去重键 = Task.ID）。
 //   - PoisonKeys 内的 ID 永远 NakWithDelay 重投（毒消息，驱动 max-deliver 耗尽 → 死信 advisory）
 //   - FailFirstDelivery: 每个键首次投递模拟处理失败（NakWithDelay），驱动「失败→延迟重投」序列

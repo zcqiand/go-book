@@ -1,3 +1,4 @@
+// 摘自 saas-identity-platform-go@v0.2.6-20261215 快照 internal/impl/service/tenant_role_menus_service.go L63-116 逐字引录。
 func (s *TenantRoleMenusService) Set(tenantID, roleID string, menuIDs []string) (map[string]any, error) {
 	role, err := s.locateRole(tenantID, roleID)
 	if err != nil {
