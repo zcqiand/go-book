@@ -1,0 +1,28 @@
+@@ -11,6 +11,7 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"strconv"
++	"strings"
+ 	"time"
+ )
+@@ -126,18 +127,12 @@ func Verify(token string) (map[string]any, error) {
+ 	return claims, nil
+ }
++// splitSegments 按 '.' 切 token 三段。旧实现逐 rune append 拼 []rune 再转 string，
++// 每次验签三段各一次 rune 切片扩张+转换（ch029 pprof 实测本函数 alloc_space 101.10MB flat，
++// 本仓源码单项最大）；标准库 strings.Split 语义逐点等价（'.' 只以单字节出现在合法 UTF-8 中）：
++// 空串→[""]、段数恒 ≥1、尾点→空尾段，Verify 的 len!=3 判定不受扰。
+ func splitSegments(tok string) []string {
+-	segs := []string{}
+-	cur := []rune{}
+-	for _, r := range tok {
+-		if r == '.' {
+-			segs = append(segs, string(cur))
+-			cur = []rune{}
+-			continue
+-		}
+-		cur = append(cur, r)
+-	}
+-	return append(segs, string(cur))
++	return strings.Split(tok, ".")
+ }

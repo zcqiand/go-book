@@ -1,5 +1,6 @@
-src/代码清单*
+
 !src/
+extracted_code_manifest.json
 *.exe
 lab/**/bin/
 lab/**/obj/

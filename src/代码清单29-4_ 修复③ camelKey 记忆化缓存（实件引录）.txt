@@ -1,0 +1,42 @@
+@@ -10,6 +10,8 @@ import (
+ 	"encoding/json"
+ 	"net/http"
+ 	"strings"
++	"sync"
++	"sync/atomic"
+ )
+@@ -41,7 +43,36 @@ func Camelize(v any) any {
+ 	}
+ }
++// camelKeyCache — camelKey 记忆化缓存（ch029 修复实录③）。camelKey 是纯函数（同输入恒同输出），
++// 键空间=service 层 map 字面量与 DTO 的固定 snake 键集合（有限集，无用户可控键路径），可安全缓存；
++// 护栏=总量 camelKeyCacheMax 封顶（超限只算不存，防动态路径意外混入任意键撑爆内存）。
++// pprof 实测 Camelize alloc cum 132.55MB，其中 camelKey 的 Split+ToUpper+Builder 分配为主，
++// 缓存后同键仅首次计算；map 重建本身是「不修改入参、丢 nil 键」契约的一部分，不在此消。
++var (
++	camelKeyCache     sync.Map // map[string]string（string→string）
++	camelKeyCacheSize atomic.Int64
++)
++
++const camelKeyCacheMax = 8192
++
+ func camelKey(k string) string {
++	if c, ok := camelKeyCache.Load(k); ok {
++		return c.(string)
++	}
++	if !strings.Contains(k, "_") {
++		// 无下划线键旧实现 Builder 拼接结果与原串逐字节相同（i==0 原样写出），直返原串零分配
++		return k
++	}
++	c := camelKeyCompute(k)
++	if camelKeyCacheSize.Load() < camelKeyCacheMax {
++		if _, loaded := camelKeyCache.LoadOrStore(k, c); !loaded {
++			camelKeyCacheSize.Add(1)
++		}
++	}
++	return c
++}
++
++func camelKeyCompute(k string) string {
+ 	parts := strings.Split(k, "_")
+ 	var b strings.Builder

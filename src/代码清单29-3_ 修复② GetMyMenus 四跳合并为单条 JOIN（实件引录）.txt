@@ -1,0 +1,49 @@
+-// GetMyMenus 当前用户有效菜单（M04.F04.I08）：member(全量)→member_role→role_menu
+-// →sys_menu→按 clientId 分组建树。根 parentId 零 UUID → 键剔除；孤儿（parent 不在
+-// 授权集）提升为 root；仅根层按 sort_order 升序，子层不再排序。
++// GetMyMenus 当前用户有效菜单（M04.F04.I08）：member→member_role→role_menu
++// →sys_menu 四跳授权链（ch029 修复实录②：原四段串行查询合并为单条 INNER JOIN，
++// DB 往返 4→1；四跳依赖链只能单向喂参，禁并行化，合并方向即压往返条数）。
++// 授权语义逐条保真：member 全量（member.status 不过滤）、menu_id 去重
++// （原 Distinct Pluck → SELECT DISTINCT sys_menu.*，主键 id 在列集内等价）、
++// 悬空 menu_id（role_menu 指向已删菜单）由 INNER JOIN 自然滤除、零授权链路
++// （无 membership/无角色/无菜单）与原三处空集早退同样返回空 map。
++// 分组建树不变：按 clientId 分组；根 parentId 零 UUID → 键剔除；孤儿（parent
++// 不在授权集）提升为 root；仅根层按 sort_order 升序，子层不再排序。
+ func (s *MeService) GetMyMenus(userID string) (map[string]any, error) {
+-	var memberIDs []string
+-	if err := s.DB.Model(&entity.TenantMember{}).Where("user_id = ?", userID).
+-		Pluck("id", &memberIDs).Error; err != nil {
+-		return nil, err
+-	}
+-	if len(memberIDs) == 0 {
+-		return map[string]any{}, nil
+-	}
+-	var roleIDs []string
+-	if err := s.DB.Model(&entity.TenantMemberRole{}).Where("member_id IN ?", memberIDs).
+-		Pluck("role_id", &roleIDs).Error; err != nil {
+-		return nil, err
+-	}
+-	if len(roleIDs) == 0 {
+-		return map[string]any{}, nil
+-	}
+-	var menuIDs []string
+-	if err := s.DB.Model(&entity.SysRoleMenu{}).Where("role_id IN ?", roleIDs).
+-		Distinct().Pluck("menu_id", &menuIDs).Error; err != nil {
+-		return nil, err
+-	}
+-	if len(menuIDs) == 0 {
+-		return map[string]any{}, nil
+-	}
+ 	var menus []entity.SysMenu
+-	if err := s.DB.Where("id IN ?", menuIDs).Find(&menus).Error; err != nil {
++	if err := s.DB.
++		Select("sys_menu.*").
++		Joins("JOIN sys_role_menu ON sys_role_menu.menu_id = sys_menu.id").
++		Joins("JOIN tenant_member_role ON tenant_member_role.role_id = sys_role_menu.role_id").
++		Joins("JOIN tenant_member ON tenant_member.id = tenant_member_role.member_id").
++		Where("tenant_member.user_id = ?", userID).
++		Distinct().
++		Find(&menus).Error; err != nil {
+ 		return nil, err
+ 	}

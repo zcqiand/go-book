@@ -1,0 +1,60 @@
+  {
+    "case_id": "L-model",
+    "domain": "model",
+    "endpoint": "/api/catalog/models",
+    "payload": "合法:code+name+FK(obj-valid-obj)",
+    "http_status": 200,
+    "response_body": "{\"code\":\"md-ok-97385395\",\"createdAt\":\"2026-12-16T09:43:15+08:00\",\"inspectionObjectCode\":\"obj-valid-obj\",\"name\":\"合法项\",\"re",
+    "expectation": "200 基线可达",
+    "verdict": "accepted"
+  },
+  {
+    "case_id": "D1-model",
+    "domain": "model",
+    "endpoint": "/api/catalog/models",
+    "payload": "缺 name",
+    "http_status": 400,
+    "response_body": "{\"code\":\"BAD_REQUEST\",\"message\":\"code and name are required\"}\n",
+    "expectation": "期望拒(400)",
+    "verdict": "rejected"
+  },
+  {
+    "case_id": "D2-model",
+    "domain": "model",
+    "endpoint": "/api/catalog/models",
+    "payload": "name 1000 字符超长",
+    "http_status": 200,
+    "response_body": "{\"code\":\"md-long-97385395\",\"createdAt\":\"2026-12-16T09:43:15+08:00\",\"inspectionObjectCode\":\"obj-valid-obj\",\"name\":\"超超超超超超",
+    "expectation": "期望观察(无列限→可能误收)",
+    "verdict": "accepted"
+  },
+  {
+    "case_id": "D3-model",
+    "domain": "model",
+    "endpoint": "/api/catalog/models",
+    "payload": "code 含空格/特殊字符",
+    "http_status": 200,
+    "response_body": "{\"code\":\"md bad!!97385395\",\"createdAt\":\"2026-12-16T09:43:15+08:00\",\"inspectionObjectCode\":\"obj-valid-obj\",\"name\":\"格式脏项\",",
+    "expectation": "期望观察(无格式校验→可能误收)",
+    "verdict": "accepted"
+  },
+  {
+    "case_id": "D4-model",
+    "domain": "model",
+    "endpoint": "/api/catalog/models",
+    "payload": "code 重复(撞 md-ok-97385395)",
+    "http_status": 500,
+    "response_body": "{\"code\":\"INTERNAL\",\"message\":\"internal error\"}\n",
+    "expectation": "期望拒(观察状态码风格)",
+    "verdict": "rejected"
+  },
+  {
+    "case_id": "D5-model",
+    "domain": "model",
+    "endpoint": "/api/catalog/models",
+    "payload": "FK 指向不存在对象",
+    "http_status": 500,
+    "response_body": "{\"code\":\"INTERNAL\",\"message\":\"internal error\"}\n",
+    "expectation": "期望拒(观察状态码风格)",
+    "verdict": "rejected"
+  },
