@@ -1,0 +1,106 @@
+-- ch036 B1 面实测：隔离库初始化（x029_ch036_verify @ 127.0.0.1:54321）
+-- 表结构来源：lab-management-system-go 冻结 tag v0.2.6-20261210 的
+-- internal/gen/entity/{contracts,sample_receipts,samples}.go（DB-First 反推实体，
+-- schema SSOT = lab shared drizzle schema；仓内无迁移 SQL，实体即结构唯一盘面依据）。
+-- 类型按实体字段映射：string->text，*string->text NULL，time.Time->timestamptz，
+-- jsonb 列按实体 tag type:jsonb。
+
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
+CREATE TABLE contracts (
+    id                          text PRIMARY KEY,
+    contract_code               text NOT NULL,
+    client_unit                 text NOT NULL,
+    project_name                text NOT NULL,
+    project_location            text,
+    construction_unit           text NOT NULL,
+    inspection_specialty_code   text,
+    building_unit               text,
+    supervisor_unit             text,
+    inspection_person           text,
+    inspection_phone            text,
+    witness_unit                text NOT NULL,
+    witness                     text NOT NULL,
+    witness_phone               text,
+    contact_person              text,
+    contact_phone               text,
+    entrusted_date              text,
+    status                      text NOT NULL,
+    created_at                  timestamptz NOT NULL DEFAULT now(),
+    updated_at                  timestamptz NOT NULL DEFAULT now(),
+    tenant_id                   text NOT NULL
+);
+
+CREATE TABLE sample_receipts (
+    id                          text PRIMARY KEY,
+    contract_id                 text NOT NULL,
+    commission_code             text NOT NULL,
+    commission_date             text NOT NULL,
+    commission_register_code    text,
+    commission_register_date    text,
+    category_code               text NOT NULL,
+    project_name                text,
+    client_unit                 text,
+    building_unit               text,
+    supervisor_unit             text,
+    construction_unit           text,
+    witness_unit                text,
+    sampling_location           text,
+    witness                     text,
+    witness_phone               text,
+    inspector                   text,
+    inspector_phone             text,
+    received_by                 text NOT NULL,
+    sample_source               text NOT NULL,
+    test_category               text NOT NULL,
+    test_environment            text,
+    main_equipment              text,
+    test_operator               text,
+    test_start_date             text,
+    test_end_date               text,
+    original_record_no          text,
+    remark                      text,
+    judgment_basis              jsonb,
+    testing_basis               jsonb,
+    test_parameters             jsonb,
+    ext                         jsonb,
+    flow_status                 text NOT NULL,
+    flow_history                jsonb,
+    last_submitted_by           text,
+    assignee_id                 text,
+    assignee_name               text,
+    planned_test_date           text,
+    report_code                 text,
+    report_date                 text,
+    conclusion                  text,
+    result                      text,
+    issued_at                   timestamptz,
+    created_at                  timestamptz NOT NULL DEFAULT now(),
+    updated_at                  timestamptz NOT NULL DEFAULT now(),
+    tenant_id                   text NOT NULL,
+    retest_mode                 text NOT NULL
+);
+
+CREATE TABLE samples (
+    id                  text PRIMARY KEY,
+    receipt_id          text NOT NULL,
+    sample_code         text NOT NULL,
+    sample_name         text,
+    model               text,
+    specification       text,
+    grade               text,
+    brand               text,
+    manufacturer        text,
+    structural_part     text,
+    represent_quantity  text,
+    sample_quantity     text,
+    batch_number        text,
+    supply_unit         text,
+    arrival_date        text,
+    sampling_date       text,
+    ext                 jsonb,
+    remark              text,
+    created_at          timestamptz NOT NULL DEFAULT now(),
+    updated_at          timestamptz NOT NULL DEFAULT now(),
+    tenant_id           text NOT NULL
+);
