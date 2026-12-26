@@ -1,6 +1,6 @@
 # Go 从入门到实践 - 代码清单
 
-简体中文 | [English](README.md)
+[English](README.md) | [日本語](README.ja.md) | 简体中文 | [繁體中文](README.zh-TW.md) | [Deutsch](README.de.md) | [Español](README.es.md)
 
 ## 关于本书
 
